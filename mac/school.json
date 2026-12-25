@@ -3,11 +3,11 @@
   "id": "school.sideline.mac",
   "address": "sideline://localhost/",
   "repository": "cnbville/sideline-school",
-  "about": "An American football school for friends.\nThe Archivo font is used under the SIL Open Font License.",
+  "about": "An American football school for friends.",
   "menu": [
     [["Home", "home", "1"], ["Courses", "courses", "2"], ["Play", "play", "3"], ["Class", "class", "4"], ["Library", "library", "5"], ["You", "you", "6"]],
-    [["Full Game", "call-full", "g"], ["Two-Minute Drill", "call-two", "t"], ["Against a Friend", "live", "f"], ["Today's Five", "daily", "d"], ["All Drills", "train", "l"], ["Film Room", "watch", ""]],
+    [["Full Game", "call-full", "g"], ["Two-Minute Drill", "call-two", "t"], ["Against a Friend", "live", "f"], ["Today's Five", "daily", "d"], ["All Drills", "train", "l"], ["Film Room", "watch"]],
     [["Play Designer", "designer", "e"], ["Call Sheet", "sheet", "k"]],
-    [["Search", "search", ""], ["This Week", "plan", ""], ["Notebook", "notebook", ""], ["Game Log", "gamelog", ""], ["The Interview", "interview", ""]]
+    [["Search", "search"], ["This Week", "plan"], ["Notebook", "notebook"], ["Game Log", "gamelog"], ["The Interview", "interview"]]
   ]
 }

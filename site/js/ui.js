@@ -54,6 +54,8 @@ function toast(msg) {
   const el = $("#toast"); el.innerHTML = `<span class="st-toast"></span>`; el.firstChild.textContent = msg;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.innerHTML = ""; }, 2600);
 }
+// a message that can wait for the one on the screen
+const toastLater = msg => { if ($("#toast").firstChild) setTimeout(() => toastLater(msg), 500); else toast(msg); };
 /* ---------- for screen readers ---------- */
 // spoken after a part of the page was redrawn
 const say = text => { const el = $("#say"); el.textContent = ""; setTimeout(() => { el.textContent = String(text).replace(/\*\*/g, ""); }, 80); };
@@ -116,5 +118,5 @@ const calm = (key, f) => { if (!pressing) return f(); waiting.set(key, f); if (!
 const freed = () => { pressing = false; if (waiting.size) setTimeout(flush); };
 window.addEventListener("pointerdown", () => { pressing = true; }, true); for (const t of ["pointerup", "pointercancel"]) window.addEventListener(t, freed, true);
 window.addEventListener("blur", freed); window.addEventListener("pointermove", e => { if (pressing && !e.buttons) freed(); }, true);
-window.UI = { calm, goOnline, stayOn, $, $$, esc, md, pct, num, plural, capital, score, clockText, spotText, downText, ORD, art: (id, cls) => F.art(id, cls), icon, toast, say, nameAnswers, meter, gradePill, meaning, closeTip, setFace };
+window.UI = { calm, goOnline, stayOn, $, $$, esc, md, pct, num, plural, capital, score, clockText, spotText, downText, ORD, art: (id, cls) => F.art(id, cls), icon, toast, toastLater, say, nameAnswers, meter, gradePill, meaning, closeTip, setFace };
 })();
