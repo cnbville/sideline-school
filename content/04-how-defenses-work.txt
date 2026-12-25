@@ -268,7 +268,7 @@ story: 3rd & 2. They have three wide receivers, a tight end and a back. Both a r
 S: def-s2 | Third and fourteen | def | 1
 sit: 1 3:30 0-0 3&14 @66 to 3-3
 story: 3rd & 14. Their quarterback is good under pressure. What is the calm answer?
-+ Rush three or four, drop the rest, tackle in front of the line to gain :: Offenses make 3rd & 11 or more only 10 to 16% of the time against that.
++ Rush three or four, drop the rest, tackle short of the first down :: Offenses make 3rd & 11 or more only 10 to 16% of the time against that.
 - Send six men and leave nobody deep :: The one way to lose this down is a big play.
 ~ Five rushers with a safety deep :: Can work. It also gives him the holes he needs. The numbers prefer patience.
 S: def-s3 | Tight ends everywhere | def | 1

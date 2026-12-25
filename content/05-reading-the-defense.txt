@@ -280,7 +280,7 @@ field: {form:"gun22", call:"c0", los:60, togo:6, hide:["zones","man"], norush:1}
 story: Nobody deep. Your best receiver is alone on the right side with one cornerback in front of him. What is the call?
 + Slant or fade to him, ball out in two seconds :: One man beaten, and there is nobody behind him.
 ~ Quick out for the first down :: Safe, and probably 6 yards. You leave the big prize on the table.
-- Play-action shot :: The fake takes a second you do not have.
+- Play-action and a deep throw :: The fake takes a second you do not have.
 S: read-s7 | Do you kill it? | off | 2
 sit: 1 2:45 3-0 2&4 @57 to 3-3
 story: You called power. The box is seven against your seven blockers. The quarterback asks if he should kill it. Six seconds on the play clock.

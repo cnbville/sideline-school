@@ -154,7 +154,8 @@ H: Layer 3: the secondary
 D: Cornerback (C) = Covers the wide receivers near the sidelines. The loneliest job in football.
 D: Nickel (N) = An extra cornerback who covers the slot receiver. Named after the 5-cent coin, because he is the fifth man in the back.
 D: Safety (FS, SS) = Stands deepest. The last man between a big play and a touchdown.
-F: {form:"gun22", call:"c3", hide:["zones","man"], norush:1, los:35} :: The dark squares: ends and tackles in front, two linebackers and a nickel behind them, two cornerbacks outside, two safeties in the back.
+Together they are called the **defensive backs**.
+F: {form:"gun22", call:"c3", hide:["zones","man"], norush:1, los:35} :: The dark squares: ends and tackles in front, two linebackers and a nickel behind them, two cornerbacks outside. One safety stands deep, the other one closer to the line.
 H: What they do on a pass
 On every pass some defenders **rush** the quarterback, and the others **cover** the receivers. The usual split is 4 rushers and 7 in coverage. If five or more come, it is called a **blitz**. More rushers mean less time for the quarterback, and fewer defenders behind them.
 Q: The defense sends 6 players after the quarterback. How many are left to cover the receivers? | 4 | *5 | 6 :: 11 minus 6. Each rusher is one man less in coverage. That is the price of a blitz.
@@ -213,6 +214,7 @@ TABLE: What happened | The clock
 cap: Late in each half the sideline becomes stronger: in the last 2 minutes before halftime and the last 5 minutes of the game, going out of bounds stops the clock until the next snap.
 H: Two clocks
 Besides the game clock there is the **play clock**. The offense has 40 seconds from the end of one play to start the next. If it is too slow, it loses 5 yards. A team that leads lets those 40 seconds melt away. In NFL games about 38 seconds pass between two plays when the clock keeps running.
+At the very end the quarterback of the leading team often just takes the ball and touches the ground with a knee. That is a **kneel-down**: the play is over, almost nothing can go wrong, and the clock runs on.
 H: Timeouts and the two-minute warning
 Each team has **3 timeouts per half**. A timeout stops the clock. Unused timeouts from the first half are gone after halftime. The clock also stops once by itself with two minutes left in each half: the **two-minute warning**.
 Q: Your team leads by 4 with 1:50 left and has the ball. The other team has no timeouts. What do you want? | Throw long passes | *Stay in bounds and keep the clock running | Score as fast as possible :: Every second that runs is a second they do not get.

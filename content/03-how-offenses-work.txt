@@ -81,7 +81,7 @@ F: {form:"bunch", los:35, nodef:1} :: **Bunch:** three receivers packed together
 F: {form:"empty", los:35, nodef:1} :: **Empty:** five receivers and nobody beside the quarterback. Everybody can run a route, but only five men protect.
 F: {form:"iform", los:35, nodef:1} :: **I formation:** fullback and running back in one line. An old friend for power runs.
 F: {form:"ace", los:35, nodef:1} :: **Ace:** two tight ends, one back. The same on both sides, so a run can go either way.
-Q: You want to run a quick throw against a defense that plays tight man coverage. Which formation makes life hard for the defenders? | I formation | *Bunch | Goal line :: The three receivers start so close that defenders get in each other's way.
+Q: You want a quick throw against a defense that plays tight man to man. Which formation makes life hard for the defenders? | I formation | *Bunch | Goal line :: The three receivers start so close that defenders get in each other's way.
 H: Wide or tight
 **Splits** are the distances between the players. Wide receivers near the sideline pull the defense apart and make room inside. Receivers close to the line leave room outside: more space for routes that break toward the sideline, and extra blockers for runs.
 T(tip) Think in space :: Ask of every formation: where is the open grass? Empty makes space in the middle. Tight formations make space outside. The play then goes where the space is.
@@ -297,7 +297,7 @@ sit: 2 7:15 10-7 3&4 @52 to 3-3
 story: Third and 4 near midfield. You expect zone coverage with space underneath. What do you call?
 + Stick: the tight end turns at 6 yards, a teammate runs to the flat :: Quick, past the sticks, and one defender has to choose between two men.
 ~ Inside zone :: Runs on 3rd & 4 surprise people sometimes, but passes are the better bet from 3 yards on.
-- Yankee, a deep shot with a run fake :: Slow to develop, and you need four yards, not forty.
+- Yankee, a deep throw after a fake run :: Slow to develop, and you need four yards, not forty.
 S: off-s3 | They rush six | off | 2
 sit: 3 5:40 13-17 2&9 @58 to 3-3
 story: This defense has sent five or six men on every 2nd & long today. Which call fits?

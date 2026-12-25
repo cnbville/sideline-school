@@ -1,7 +1,7 @@
 # basics
 Down = One try to move the ball. An offense gets 4 downs to gain 10 yards.
 First down = A fresh set of 4 tries. You get it when you reach the line to gain.
-Line to gain = The spot you must reach for a new first down. On TV it is the yellow line. @zero-downs
+Line to gain | marker = The spot you must reach for a new first down. On TV it is the yellow line. @zero-downs
 Line of scrimmage = The line where the ball lies before a play. Nobody may cross it before the snap. On TV it is the blue line.
 Snap = The moment the center gives the ball back to the quarterback. The play starts.
 Touchdown = Carrying or catching the ball in the other team's end zone. Worth 6 points.
@@ -20,6 +20,7 @@ Turnover = Losing the ball to the other team by an interception or a fumble.
 Interception = A pass caught by the defense.
 Fumble = Dropping the ball while carrying it. Whoever falls on it gets it.
 Sack = Tackling the quarterback behind the line before he throws.
+Complete pass | completion = A pass that a teammate catches inside the field.
 Incomplete pass = A pass that nobody catches. The ball goes back to the old spot and the clock stops.
 Possession = Having the ball.
 Drive = All plays of one team from getting the ball until losing it or scoring.
@@ -62,7 +63,7 @@ Nickel = The fifth defensive back, who covers the slot receiver. Also the name o
 Dime = A group with six defensive backs, for passing downs.
 Free safety = The deepest defender. He sees everything and helps everywhere.
 Strong safety = The safety who comes closer to the line and helps against the run.
-Defensive back = Cornerbacks, safeties and nickels together. @off-personnel
+Defensive back = Cornerbacks, safeties and nickels together. @zero-defense
 Secondary = All defensive backs as a group. @zero-defense
 Gunner = A fast player at the edge who races down the field to stop the punt returner.
 Returner = The man who catches kicks and runs them back.
@@ -121,7 +122,7 @@ Toss = A short pitch to the back who runs outside.
 Jet sweep = A receiver in full motion takes the ball and runs around the end.
 Zone read = The quarterback watches one unblocked defender, then hands off or keeps the ball.
 Quarterback sneak = The quarterback dives forward right behind the center. The best play for 1 yard.
-Kneel-down = The quarterback touches the ground with a knee to run out the clock.
+Kneel-down | kneel down | kneel = The quarterback touches the ground with a knee to run out the clock.
 Pull = A lineman leaves his place and blocks somewhere else.
 Double team = Two blockers on one defender.
 Kick-out block = Pushing the outside defender toward the sideline.
@@ -244,7 +245,8 @@ Aiming point = The spot a runner runs at before he makes his cut.
 Yards after contact = What a runner gains after the first hit. About 2 yards a carry in the NFL. @po-rb
 
 # coverages
-Man coverage = Each defender follows one receiver.
+Man coverage | man to man | man-to-man = Each defender follows one receiver. @def-man-zone
+Underneath = The short area, in front of the deep defenders. @def-one-high
 Zone coverage = Each defender guards an area and watches the quarterback.
 Cover 0 = Man coverage with nobody deep.
 Cover 1 = Man coverage with one deep safety. @def-one-high
@@ -263,6 +265,7 @@ Prevent = Everybody very deep, to stop one long touchdown. Good for the last pla
 Shadow = One cornerback follows the same receiver everywhere.
 
 # pressure
+Rusher | pass rusher = A defender who runs at the quarterback on a pass. @zero-defense
 Blitz = Rushing five or more defenders.
 Zero blitz = An all-out blitz with nobody deep. @def-pressure
 Fire zone = Five rushers with a zone behind: three deep and three short.
@@ -346,6 +349,7 @@ Offsetting = Both teams fouled. The down is played again.
 Automatic first down = Some defensive fouls give a new first down whatever the distance was.
 
 # league
+Rookie = A player in his first season in the NFL.
 Conference = Half of the NFL: AFC or NFC, 16 teams each.
 Division = Four teams that play each other twice a year.
 Wild card = A playoff place for a team that did not win its division.

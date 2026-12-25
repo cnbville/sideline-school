@@ -30,12 +30,12 @@ function block(b, i) {
 const EVERYDAY = new Set("alignment block box call center check catch clock contain corner cover cross down draw drive drop edge end field flag flat force formation front game gap go goal guard hole hook hot huddle key kick lane leverage level line look man mesh motion nose out over pass pistol play pocket post press pressure protection read release return rush route run safety sack screen script seam season series set shell shift side slant slot snap spot spread spy stack stem strength string stick swing switch tackle tag target tell tempo trap trips under wheel window wing zone".split(" ")), MOST = 7;
 // These have a second meaning in plain English ("you will", "four quarters", "he pulls the safety away"). t is the word as written, b and a what stands before and after it.
 const NAME = (t, b, a) => /^[A-Z]/.test(t) && !/^ ([A-Z]|(he|it|they|you|we|the|this|that|your|there|his|a)\b)/.test(a), CAPITAL = t => /^[A-Z]/.test(t);
-const SENSE = { system: () => false, pitch: (t, b, a) => !/^ (count)\b/.test(a), scrape: t => !/s$/.test(t), texas: (t, b, a) => !/\b(at|of|in|from) $/.test(b) && !/^ (won|wins|ran|beat|had|and Oklahoma)\b/.test(a), power: (t, b, a) => !/^ sweep\b/.test(a), will: NAME, sam: NAME, mike: NAME, quarters: CAPITAL, kill: CAPITAL, empty: CAPITAL, split: t => t === "Splits", holding: (t, b, a) => !/^ (the|a|on|onto|his|it|them|this|up|back)\b/.test(a), toss: CAPITAL, technique: t => /s$/i.test(t), drag: (t, b, a) => !/^ (the|his|their|a)\b/.test(a), pull: (t, b, a) => !/^ (the|a|him|them|it|his|safeties|defenders|coverage|away|up|down|back)\b/.test(a) };
+const SENSE = { system: () => false, "man coverage": (t, b) => !/\bfrom $/.test(b), pitch: (t, b, a) => !/^ (count)\b/.test(a), scrape: t => !/s$/.test(t), texas: (t, b, a) => !/\b(at|of|in|from) $/.test(b) && !/^ (won|wins|ran|beat|had|and Oklahoma)\b/.test(a), power: (t, b, a) => !/^ sweep\b/.test(a), will: NAME, sam: NAME, mike: NAME, quarters: CAPITAL, kill: CAPITAL, empty: CAPITAL, split: t => t === "Splits", holding: (t, b, a) => !/^ (the|a|on|onto|his|it|them|this|up|back)\b/.test(a), toss: CAPITAL, technique: t => /s$/i.test(t), drag: (t, b, a) => !/^ (the|his|their|a)\b/.test(a), pull: (t, b, a) => !/^ (the|a|him|them|it|his|safeties|defenders|coverage|away|up|down|back)\b/.test(a) };
 const meant = (g, t, b, a) => { const f = SENSE[g.term.toLowerCase()]; return !f || f(t, b, a); };
 let known = null, finder = null;
 function glossary() {
   if (known) return known; known = new Map();
-  (window.School.glossary || []).forEach(g => { const t = g.term.toLowerCase(); [t, t.replace(/\s*\(.*?\)/, ""), ...(g.term.match(/\(([A-Z]{2,4})\)/) || []).slice(1).map(k => k.toLowerCase())].forEach(k => { if (k && !known.has(k)) known.set(k, g); }); });
+  (window.School.glossary || []).forEach(g => { const t = g.term.toLowerCase(); [t, t.replace(/\s*\(.*?\)/, ""), ...(g.term.match(/\(([A-Z]{2,4})\)/) || []).slice(1).map(k => k.toLowerCase()), ...(g.also || [])].forEach(k => { if (k && !known.has(k)) known.set(k, g); }); });
   return known;
 }
 const lookUp = s => { const G = glossary(); s = s.toLowerCase().trim().replace(/[.,:;!?]+$/, ""); return [s, s.replace(/s$/, ""), s.replace(/es$/, ""), s.replace(/ies$/, "y")].map(k => G.get(k)).find(Boolean); };
@@ -44,6 +44,8 @@ function link(text, g, soft) {
   x.onclick = () => { window.UI.meaning(x, g); if (x.closest("#w-band")) window.Watch.hold(); }; // a film waits meanwhile
   x.onmousedown = e => e.preventDefault(); return x; // the mouse does not take the keyboard away from the page: space still goes on with a film or a game
 }
+// a line never starts with the comma or the period after a word: it moves into the word, without the dots under it
+function hold(x) { const n = x.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,:;!?)]+/); if (!m) return; const i = document.createElement("i"); i.textContent = m[0]; n.data = n.data.slice(m[0].length); x.append(i); }
 // links the first use of each known word in these passages; "seen" holds the words that need no link any more
 function softLinks(parts, seen, left, skip) {
   const keys = finder ? [] : [...glossary().keys()].filter(k => !EVERYDAY.has(k)); if (!finder && !keys.length) return;
@@ -55,7 +57,7 @@ function softLinks(parts, seen, left, skip) {
       const at = from + m.index + m[1].length, text = m[2] + (m[3] || ""), g = lookUp(text), short = g && /^[A-Z]{2,4}$/.test(g.term);
       from = at + text.length;
       if (!g || seen.has(g) || (short && !text.startsWith(g.term)) || skip(g) || !meant(g, text, node.data.slice(0, at), node.data.slice(from))) continue;
-      seen.add(g); left--; const rest = node.splitText(at); node = rest.splitText(text.length); rest.replaceWith(link(text, g, true)); from = 0;
+      seen.add(g); left--; const rest = node.splitText(at); node = rest.splitText(text.length); const x = link(text, g, true); rest.replaceWith(x); hold(x); from = 0;
     }
   }
 }
@@ -66,7 +68,7 @@ function linkWords(root, blocks, basics) {
   const seen = new Set(blocks.filter(b => b.t === "terms").flatMap(b => b.items.map(x => lookUp(x.term))).filter(Boolean));
   $$(".lead b, .body b, .numbered p b, .callout p b, .note b", root).forEach(b => {
     if (b.closest(".mount")) return; const g = lookUp(b.textContent); if (!g || seen.has(g)) return; seen.add(g);
-    b.replaceWith(link(b.textContent, g));
+    const x = link(b.textContent, g); b.replaceWith(x); hold(x);
   });
   softLinks($$(".lead, p.body, ul.body li, .numbered p, .callout p, figure > .note", root).filter(x => !x.closest(".mount")), seen, MOST, basics ? () => false : learned);
 }
