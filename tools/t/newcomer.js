@@ -49,6 +49,17 @@ const ok = (t, c, x) => { if (!c) { bad++; console.log("BAD ", t, x === undefine
     for (const h of ["exam-zero", "placement", "live"]) { await go(p, h); ok(h + ": a word leads out of it", !await say("Quarterback")); await p.keyboard.press("Escape"); } await go(p, "train"); const own = await say("Quarterback"); ok("elsewhere it does lead to the lesson", /^#lesson-/.test(own), own); await p.keyboard.press("Escape"); await go(p, own.slice(1)); ok("but not on the page of that lesson", !await say("Quarterback")); await done(p);
   });
 
+  part("names in tables", async () => {
+    // every play and every defense says what it is and where it is taught
+    let p = await open(0); const all = await p.evaluate(async () => {
+      const P = window.Plays, ids = [P.PASS, P.RUN, P.DEF].flatMap(Object.keys), s = document.createElement("section"); s.innerHTML = ids.map(k => `<table><tr><td data-name="${k}">${window.Coach.nameOf(k)}</td></tr></table>`).join(""); document.querySelector("#view").append(s); await new Promise(r => setTimeout(r, 40));
+      return [...s.querySelectorAll("td")].map((td, i) => { const x = td.querySelector(".gl"); if (x) x.click(); const m = document.querySelector(".meaning"), a = m && m.querySelector("a"); const got = [ids[i], x ? x.textContent : "", m ? m.querySelector("p").textContent : "", a ? a.hash.slice(8) : ""]; if (x) x.click(); return got; });
+    }); if (process.argv.includes("--list")) all.forEach(x => console.log(x.join(" | "))); ok("every play and every defense has a meaning", all.length > 45 && all.every(x => x[1] && x[2].length > 10), all.filter(x => !x[1] || x[2].length <= 10)); ok("and nearly all of them a lesson", all.filter(x => !x[3]).length < 3, all.filter(x => !x[3]));
+    // the scouting report of a season has the first use of each, and none for somebody who knows the school
+    const report = async p => { await go(p, "season"); await p.click('[data-side="both"]'); await p.click("#sea-begin"); await p.waitForTimeout(200); return p.evaluate(() => [...document.querySelectorAll(".sea-rep table")].map(t => [...t.querySelectorAll(".gl")].map(x => x.textContent))); };
+    const now = await report(p); ok("the names in the scouting report open", now.length === 2 && now[0].length === 5 && now[1].length > 5 && now.every(t => new Set(t).size === t.length), now); await done(p); p = await open(999); const old = await report(p); ok("and stay plain for somebody who knows them", !old.flat().length, old); await done(p);
+  });
+
   part("how many words", async () => {
     // six in a paragraph for a newcomer, three for others, and nothing about the first course once it is known
     const TEXT = "The quarterback is in the end zone. A touchdown is six points and a punt is not. The defense shows Cover 3, the Mike blitzes, and the hitch is open against man coverage before a safety gets there.";

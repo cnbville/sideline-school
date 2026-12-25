@@ -74,10 +74,18 @@ function linkWords(root, blocks, basics) {
 }
 // The same for everything that a page says to explain something: answers, the coach, films, tools, the library. Pages write those at any time, so this follows the
 // page. Somebody who is still in the first course gets more words, and those of that course as well
-const SAYS = ".feedback p, .verdict p, .verdicts p, .st-verdict span, .story, .lookline, .w-cap, .ds-list p, #ds-say, .sig p, p.body, p.note", QUIET = ".keys, .arg-key, .sheet-say, .go-online, .cl-gate", said = new WeakMap(), page = $("#view");
+const SAYS = ".feedback p, .verdict p, .verdicts p, .st-verdict span, .story, .lookline, .w-cap, .ds-list p, #ds-say, .sig p, .scout li > *, .sea-plan li p, p.body, p.note", QUIET = ".keys, .arg-key, .sheet-say, .go-online, .cl-gate", said = new WeakMap(), page = $("#view");
 const isNew = () => !window.Page.C[0].lessons.every(l => window.Page.knows(l.id));
+// A name in a table opens its meaning when it is marked: data-name is a play, a defense or a word of the glossary. What the glossary leaves out, the playbook knows
+const TAUGHT = { fade: "read-beaters", yankee: "off-fakes", leak: "off-fakes", papop: "off-fakes", slip: "off-fakes", bubble: "off-fakes", blitz1: "def-pressure", drop8: "co-attack-coverage", goal: "def-fronts" };
+const named = k => { const P = window.Plays, x = P.play(k) || P.DEF[k], n = x ? window.Coach.nameOf(k) : k; return lookUp(n) || x && { term: n, def: `${P.PLAIN[k] ? P.PLAIN[k] + ". " : ""}${x.say}`, lesson: TAUGHT[k] || "off-pass-concepts" }; };
+function names(fresh) {
+  const seen = new Map(); $$("[data-name]", page).forEach(e => {
+    const g = named(e.dataset.name), t = e.closest("table") || page, L = seen.get(t) || seen.set(t, new Set()).get(t); e.removeAttribute("data-name"); if (!g || L.has(g.term) || !fresh && (!g.lesson || window.Page.knows(g.lesson))) return; L.add(g.term); e.replaceChildren(link(e.textContent, g, true));
+  });
+}
 function explain() {
-  if (!window.Page) return; const parts = $$(SAYS, page).filter(p => said.get(p) !== p.textContent), by = new Map(); if (!parts.length) return; const fresh = isNew();
+  if (!window.Page) return; const fresh = isNew(); names(fresh); const parts = $$(SAYS, page).filter(p => said.get(p) !== p.textContent), by = new Map(); if (!parts.length) return;
   parts.forEach(p => { said.set(p, p.textContent); if (p.closest(QUIET) || p.closest(".blocks") && !p.closest(".mount")) return; const g = p.closest(".feedback, .verdict, .w-cap, .ds-list, .sig, section") || p; by.set(g, [...(by.get(g) || []), p]); });
   by.forEach((list, g) => { const on = $$(".gl", g); softLinks(list, new Set(on.map(x => lookUp(x.textContent))), Math.max(0, (fresh ? 6 : 3) - on.length), fresh ? () => false : learned); });
 }

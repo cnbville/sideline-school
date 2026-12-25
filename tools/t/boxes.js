@@ -3,6 +3,8 @@
 // node tools/t/boxes.js [http://localhost:8099] [desk|air|window|tablet|phone|narrow|small] [--part=1/3] [--only=regex]     Needs a server that serves site/. The same file is in the poker and the football school.
 const { chromium } = require("playwright"); const args = process.argv.slice(2), url = args.find(a => /^http/.test(a)) || "http://localhost:8099", opt = k => (args.find(a => a.startsWith(`--${k}=`)) || "").split("=").slice(1).join("=");
 const SIZES = { desk: [1440, 789], air: [1200, 657], window: [984, 614], tablet: [820, 1180], phone: [390, 780], narrow: [360, 740], small: [340, 640] }, names = Object.keys(SIZES).filter(k => args.includes(k)), sizes = names.length ? names : ["air", "phone"], [part, of] = (opt("part") || "1/1").split("/").map(Number), only = new RegExp(opt("only") || ".");
+// pages that change while somebody goes on: what to press there, one after the other. Every state is looked at
+const STEPS = { season: ['[data-side="both"]', "#sea-begin", '#sea-film [data-side="d"]', "#sea-q [data-i]"], "call-drive": [".pcard", '[data-go="snap"]', '[data-go="skip"]'], "call-defense": [".pcard", '[data-go="snap"]', '[data-go="skip"]'] };
 // what sticks out on the page as it stands
 const look = () => {
   const out = [], root = document.querySelector("#view") || document.body, vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden"; }, name = e => `${e.tagName.toLowerCase()}.${String(e.className && e.className.baseVal === undefined ? e.className : "").trim().split(/\s+/).slice(0, 3).join(".")}`, own = e => [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).map(n => n.textContent.trim()).join(" ");
@@ -13,8 +15,8 @@ const look = () => {
     // a longer text one word wide: every word on a line of its own
     if (e.tagName !== "TH" && cs.display !== "inline" && t.split(/\s+/).length >= 6 && r.width < 70 && r.height > 130) say("narrow", e, `${Math.round(r.width)} wide, ${Math.round(r.height)} high`);
   }
-  // every line of text with the place it takes on the screen. Words that open their meaning belong to the sentence around them
-  const T = [], block = e => { while (e && (e.closest(".gl") || /^(inline|contents)$/.test(getComputedStyle(e).display))) e = e.parentElement; return e; }, walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  // every line of text with the place it takes on the screen. Words that open their meaning and buttons in a sentence belong to the text around them
+  const T = [], block = e => { while (e && (e.closest(".gl, p > button, p > a") || /^(inline|contents)$/.test(getComputedStyle(e).display))) e = e.parentElement; return e; }, walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const n = walk.currentNode, e = n.parentElement; if (!n.textContent.trim() || e.closest("svg, script, style, option, [aria-hidden=true], .sr, .visually-hidden") || !e.checkVisibility()) continue; const cs = getComputedStyle(e); if (cs.visibility === "hidden" || +cs.opacity === 0) continue;
     let left = -1e9, right = 1e9, moves = false, dots = false; for (let p = e; p && p !== root; p = p.parentElement) { const c = getComputedStyle(p); if (c.textOverflow === "ellipsis") dots = true; if (/auto|scroll/.test(c.overflowX) && p.scrollWidth > p.clientWidth + 1) moves = true; if (c.overflowX !== "visible" && !moves) { const r = p.getBoundingClientRect(); left = Math.max(left, r.left); right = Math.min(right, r.right); } } if (moves) continue;
@@ -34,6 +36,7 @@ const look = () => {
     for (let i = 0; i < queue.length; i++) {
       const x = queue[i]; if (!only.test(x)) continue; await p.evaluate(x => { location.hash = x; }, x); await p.waitForTimeout(/^(lesson|exam|drill|decisions)/.test(x) ? 45 : 90); n++;
       const check = async w => { const L = await p.evaluate(look); L.forEach(l => { bad++; if (bad < 60) console.log(`${size} ${x}${w}: ${l}`); }); }; await check("");
+      for (const s of STEPS[x] || []) { await p.waitForTimeout(430); await p.locator("#view " + s).locator("visible=true").first().click().catch(() => {}); await p.waitForTimeout(120); await check(" after " + s); }
       if (/^(drill|exam|decisions|daily|placement)/.test(x)) for (let k = 0; k < 3; k++) { const o = p.locator("#view [data-i]:enabled, #view [data-g]:enabled").first(); if (!await o.count()) break; await p.waitForTimeout(430); await o.click().catch(() => {}); await p.waitForTimeout(60); await check(` answer ${k + 1}`); const m = p.locator("#view [data-next]").first(); if (!await m.count()) break; await m.click().catch(() => {}); await p.waitForTimeout(60); }
       if (/^lesson/.test(x)) { const s = p.locator("#start-check"); if (await s.count()) { await s.click().catch(() => {}); await p.waitForTimeout(460); const o = p.locator("#check [data-i]:enabled").first(); if (await o.count()) { await o.click().catch(() => {}); await p.waitForTimeout(50); } await check(" check"); } }
       const more = await p.evaluate(() => [...document.querySelectorAll('#view a[href^="#"]')].map(a => a.getAttribute("href").slice(1))); more.forEach(m => { if (m && !seen.has(m) && !/^lesson|^(post|vote|hand)-/.test(m)) { seen.add(m); if (part === 1) queue.push(m); } });
