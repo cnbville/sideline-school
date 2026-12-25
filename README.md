@@ -103,6 +103,7 @@ node tools/t/habits.js                 # the report on you, and the game against
 node tools/t/cards.js                  # the printed cards as files, and whether their tables fit the engine
 node tools/monkey.js full 40 [phone]   # random calls in a game: drive two off def full cup week any mirror
 node tools/t/season.js all 1 [phone]   # whole seasons by clicking: off def both all, with reloads in between
+node tools/t/scouting.js 20 1         # the scouting questions of 20 seasons: three answers each, and the habit really is what stands out
 node tools/t/league.js 40 1            # computer coaches against each other, compared with the NFL
 node tools/t/playbook.js               # draw a play, put it on a call sheet, call it in a game
 node tools/t/ask.js                    # the coach, with a stand-in for Claude

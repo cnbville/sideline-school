@@ -14,6 +14,7 @@
 1 game-full | node tools/monkey.js full 10
 1 game-phone | node tools/monkey.js two 10 phone
 1 odd | node tools/t/odd.js 10 1
+1 scouting | node tools/t/scouting.js
 1 ask | node tools/t/ask.js
 1 online | node tools/t/online.js
 1 update | node tools/t/update.js

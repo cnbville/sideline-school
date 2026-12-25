@@ -67,13 +67,23 @@ function table(S) {
 const record = (S, id) => { const x = table(S).find(t => t.id === id); return x ? `${x.w}\u2013${x.l}${x.t ? `\u2013${x.t}` : ""}` : ""; };
 
 /* ---------- the film: four games of one opponent, counted ---------- */
+// how far the habit is ahead of every other line. Below zero, something else looks stranger than what this team is known for
+const CLEAR = .07, ahead = (rows, style, c) => { const t = tellOf(style); if (!G.TELLS[t]) return 1; const row = rows.find(x => x.k === rowOf(t)); return row.gap.v - Math.max(...rows.filter(x => x !== row).map(x => x.gap.v)) - (row.gap.c === c ? 0 : 1); };
+// what the habit changes most, if there were no luck in it
+const known = (side, style) => { const t = tellOf(style); if (!G.TELLS[t]) return ""; const k = rowOf(t); if (side === "d") return gapD(measure(defAt(k, style)), k).c; const m = offAt(k, style); return gapO(passOf(m), topOf(m)[0], k).c; };
 function film(S, id) {
-  const T = S.teams[id], r = G.rng(mix(S.seed, "film", id, S.w)), out = { id, def: [], off: [], trick: G.defOf(T.def).trick, plays: {}, calls: {} };
-  SITS.forEach(([k, name, yls, , , n0]) => {
-    const n = Math.max(8, Math.round(n0 * (.86 + r() * .28))), D = {}, O = {}; for (let i = 0; i < n; i++) { const s = stateAt(k, i), d = G.pick(G.defenseMix(s, T.def), r), o = G.pick(G.offenseMix(s, T.off), r); D[d] = (D[d] || 0) + 1; O[o] = (O[o] || 0) + 1; out.calls[d] = (out.calls[d] || 0) + 1; out.plays[o] = (out.plays[o] || 0) + 1; }
-    const f = m => { const o = {}; for (const x in m) o[x] = m[x] / n; return o; }, dm = f(D), om = f(O), m = measure(dm), top = topOf(om).slice(0, 2), pass = passOf(om), L = measure(league(k, "d")), lo = league(k, "o"); void yls;
-    out.def.push({ k, name, n, ...m, lg: L, top: topOf(dm)[0], gap: gapD(m, k) }); out.off.push({ k, name, n, pass, lg: passOf(lo), top, lgTop: top[0] ? lo[top[0][0]] || 0 : 0, gap: gapO(pass, top[0], k) });
-  }); return out;
+  const T = S.teams[id], mixes = SITS.map(([k, , yls]) => yls.map((_, i) => { const s = stateAt(k, i); return [G.defenseMix(s, T.def), G.offenseMix(s, T.off)]; }));
+  const reel = go => {
+    const r = G.rng(mix(S.seed, "film", id, S.w, ...(go ? [go] : []))), out = { def: [], off: [], plays: {}, calls: {} };
+    SITS.forEach(([k, name, , , , n0], j) => {
+      const n = Math.max(8, Math.round(n0 * (.86 + r() * .28))), D = {}, O = {}; for (let i = 0; i < n; i++) { const [dm, om] = mixes[j][i % mixes[j].length], d = G.pick(dm, r), o = G.pick(om, r); D[d] = (D[d] || 0) + 1; O[o] = (O[o] || 0) + 1; out.calls[d] = (out.calls[d] || 0) + 1; out.plays[o] = (out.plays[o] || 0) + 1; }
+      const f = m => { const o = {}; for (const x in m) o[x] = m[x] / n; return o; }, dm = f(D), om = f(O), m = measure(dm), top = topOf(om).slice(0, 2), pass = passOf(om), L = measure(league(k, "d")), lo = league(k, "o");
+      out.def.push({ k, name, n, ...m, lg: L, top: topOf(dm)[0], gap: gapD(m, k) }); out.off.push({ k, name, n, pass, lg: passOf(lo), top, lgTop: top[0] ? lo[top[0][0]] || 0 : 0, gap: gapO(pass, top[0], k) });
+    }); return out;
+  };
+  // 14 snaps can look strange by pure luck. The report asks what stands out, so it takes four games in which the habit does
+  const clear = (side, rows, style) => { const c = known(side, style); let best = null, lead = -9; for (let go = 0; go < 40 && lead < CLEAR; go++) { const f = reel(go), x = ahead(f[rows], style, c); if (x > lead) { lead = x; best = f; } } return best; }, d = clear("d", "def", T.def), o = clear("o", "off", T.off);
+  return { id, trick: G.defOf(T.def).trick, def: d.def, calls: d.calls, off: o.off, plays: o.plays };
 }
 
 /* ---------- three questions about the report ---------- */
@@ -91,8 +101,8 @@ function questions(S, id) {
   id = id || foe(S); if (!id) return []; const f = film(S, id), T = S.teams[id], out = [], nm = nameOf(id), add = (kind, side) => {
     const r = G.rng(mix(S.seed, "q", S.w, id, kind, side)), t = tellOf(side === "o" ? T.def : T.off), rows = side === "o" ? f.def : f.off, k = rowOf(t), row = rows.find(x => x.k === k), tell = G.TELLS[t];
     if (kind === "tell") {
-      const near = shuffled(rows.filter(x => x.k !== k && x.gap.v < row.gap.v - .07).sort((a, b) => b.gap.v - a.gap.v).slice(0, 4), r).slice(0, 2), opts = shuffled([row, ...near], r), c = row.gap.c, got = side === "o" ? row[c] : c === "pass" ? row.pass : row.top[0][1], lg = side === "o" ? row.lg[c] : c === "pass" ? row.lg : row.lgTop;
-      const what = side === "o" ? low((COLS.find(x => x[0] === c) || COLS[0])[1]) : c === "pass" ? "" : Co.nameOf(row.top[0][0]); return out.push({ kind, side, q: `Read the ${side === "o" ? "defense" : "offense"} table. Where do the ${nm.split(" ").pop()} give themselves away?`, options: opts.map(x => x.name), answer: opts.indexOf(row), row: k, why: `${cap(where(k))} they ${tell.short}. ${c === "pass" ? `Passes on ${pct(got)} of ${row.n} snaps` : `${cap(what)}: ${pct(got)} of ${row.n} snaps`}, and the league is at ${pct(lg)}. No other line is that far from normal.` });
+      const rest = rows.filter(x => x !== row).sort((a, b) => b.gap.v - a.gap.v), calm = rest.filter(x => x.gap.v < row.gap.v - CLEAR), near = shuffled(calm.length > 1 ? calm.slice(0, 4) : rest.slice(-2), r).slice(0, 2), opts = shuffled([row, ...near], r), c = row.gap.c, got = side === "o" ? row[c] : c === "pass" ? row.pass : row.top[0][1], lg = side === "o" ? row.lg[c] : c === "pass" ? row.lg : row.lgTop;
+      const what = side === "o" ? low((COLS.find(x => x[0] === c) || COLS[0])[1]) : c === "pass" ? "" : Co.nameOf(row.top[0][0]); return out.push({ kind, side, q: `Read the ${side === "o" ? "defense" : "offense"} table. Where do the ${nm.split(" ").pop()} give themselves away?`, options: opts.map(x => x.name), answer: opts.indexOf(row), row: k, why: `${cap(where(k))} they ${tell.short}. ${c === "pass" ? `Passes on ${pct(got)} of ${row.n} snaps` : `${cap(what)}: ${pct(got)} of ${row.n} snaps`}, and the league is at ${pct(lg)}.${rest[0].gap.v < row.gap.v ? " No other line is that far from normal." : ""}` });
     }
     if (kind === "answer") { const c = choices(S, id, side, k, r); if (!c.good || c.bad.length < 2) return; const o = shuffled([c.good, ...c.bad], r); return out.push({ kind, side, q: side === "o" ? `${cap(where(k))} against them: which play do you want ready?` : `They have the ball, ${low(sitName(k))}. Which defense do you want ready?`, plays: o.map(x => x.id), options: o.map(x => Co.nameOf(x.id)), answer: o.indexOf(c.good), row: k, why: side === "o" ? whyO(c.good.id, c.bel) : whyD(c.good.id, c.bel, true) }); }
     const c = choices(S, id, side, "1", r, "one bad"); if (!c.bad || c.good.length < 2) return; const o = shuffled([c.bad, ...c.good], r); out.push({ kind, side, q: side === "o" ? "And on 1st & 10: which of these three stays at home this week?" : "And on 1st & 10: which of these three calls stays at home this week?", plays: o.map(x => x.id), options: o.map(x => Co.nameOf(x.id)), answer: o.indexOf(c.bad), row: "1", why: side === "o" ? whyO(c.bad.id, c.bel) : whyD(c.bad.id, c.bel, false) });
