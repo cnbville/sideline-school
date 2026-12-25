@@ -3,7 +3,7 @@
 // On a Mac it runs in the real Safari and needs nothing else (GitHub does that, see .github/workflows/safari.yml):
 //   node tools/t/webkit.js site [folder for pictures or -] [width x height] [part: learn, draw, two, files, voice, pages]
 // On Linux it runs in WebKit for Linux: xvfb-run -a node tools/t/webkit.js site. Needs the packages webkit2gtk-driver and libwebkit2gtk-4.1-0.
-const { spawn, execFileSync } = require("child_process"), http = require("http"), fs = require("fs"), path = require("path"), os = require("os");
+const { spawn } = require("child_process"), http = require("http"), fs = require("fs"), path = require("path"), os = require("os");
 const [dir, out_, size = "1280x900", only] = process.argv.slice(2), out = out_ && out_ !== "-" ? out_ : "", root = path.resolve(dir), [W, H] = size.split("x").map(Number), wait = ms => new Promise(f => setTimeout(f, ms));
 const MAC = process.platform === "darwin", BROWSER = "/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser", TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png", ".txt": "text/plain" };
 const C = "zero watch offense defense reading situations numbers offcoach defcoach gameday".split(" "), now = Date.now(), PASSED = { v: 1, epoch: 0, name: "Test Coach", certs: Object.fromEntries(C.map(c => [c, now])), exams: Object.fromEntries(C.map(c => [c, { best: 80, tries: 1 }])), job: now, jobs: { off: [now, 12], def: [now, 14] } };
@@ -21,7 +21,8 @@ const site = http.createServer((q, r) => { const f = path.join(root, decodeURICo
   const run = (f, ...args) => ask("POST", S + "/execute/sync", { script: `return (${f}).apply(null, arguments)`, args });
   const go = async h => { await run(h => { location.hash = h; }, h); await wait(300); }, open = async h => { await ask("POST", S + "/url", { url: URL0 + (h ? "#" + h : "") }); await until(() => !!document.querySelector("#view h1")); await wait(150); }, again = async () => { await ask("POST", S + "/refresh"); await until(() => !!document.querySelector("#view h1")); await wait(250); };
   const until = async (f, ms = 12000) => { const end = Date.now() + ms; while (Date.now() < end) { if (await run(f).catch(() => 0)) return true; await wait(80); } return false; };
-  const shot = async n => { if (!out) return; fs.mkdirSync(out, { recursive: true }); await wait(350); const f = path.join(out, "wk-" + n + ".png"); if (MAC) execFileSync("screencapture", ["-x", f]); /* Safari's own picture is black without a graphics chip */ else fs.writeFileSync(f, Buffer.from(await ask("GET", S + "/screenshot"), "base64")); };
+  // on GitHub's Macs these pictures are empty: Safari draws only the background there, even of a white page with one word on it. mac/test.py takes pictures of the app
+  const shot = async n => { if (!out) return; fs.mkdirSync(out, { recursive: true }); await wait(350); fs.writeFileSync(path.join(out, "wk-" + n + ".png"), Buffer.from(await ask("GET", S + "/screenshot"), "base64")); };
   // real clicks and typing on the first visible element that matches
   const find = async sel => Object.values(await ask("POST", S + "/element", { using: "css selector", value: sel }))[0], click = async sel => ask("POST", `${S}/element/${await find(sel)}/click`);
   // a part of a drawing has no box of its own for the driver, so the mouse goes to its middle

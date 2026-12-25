@@ -54,7 +54,8 @@ function slot(el) { where = el; const can = t && t.soundButton; if (el) el.hidde
 const ODD = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Hysterical|Jester|Junior|Kathy|Organ|Pipe Organ|Princess|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/, GOOD = /^(Ava|Zoe|Evan|Nathan|Joelle|Noelle|Allison|Samantha|Susan|Tom|Alex|Daniel|Serena|Kate|Jamie|Karen|Moira|Tessa|Google US|Google UK|Microsoft (Aria|Jenny|Guy|Zira|Mark))/;
 function pick() {
   if (window.claude || !S || !window.SpeechSynthesisUtterance || silent) return; const rank = v => (/premium/i.test(v.name) ? 40 : /enhanced|natural/i.test(v.name) ? 30 : 0) + (GOOD.test(v.name) ? 20 : 0) + (v.localService ? 4 : 0) + (/US$/i.test(v.lang) ? 2 : /GB$/i.test(v.lang) ? 1 : 0) - (ODD.test(v.name) ? 90 : 0);
-  local = S.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)).sort((a, b) => rank(b) - rank(a))[0] || null; const k = local ? "browser" : ""; if (k !== kind) { kind = k; changed(); }
+  // a Mac loads its list anew when it speaks for the first time, and for a moment the list is empty: the voice stays
+  const best = S.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)).sort((a, b) => rank(b) - rank(a))[0]; if (!best && local) return; local = best || null; const k = local ? "browser" : ""; if (k !== kind) { kind = k; changed(); }
 }
 let spoke = false;
 function browserSays(R) {
