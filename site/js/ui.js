@@ -64,15 +64,25 @@ let partId = 0;
 const nameAnswers = el => { const o = $(".opts", el); o.setAttribute("role", "group"); o.setAttribute("aria-labelledby", $$(":scope > :is(.art,.spot-top,.sb,.q)", el).map(x => x.id = "part-" + ++partId).join(" ")); };
 /* ---------- the meaning of a word, next to the word ---------- */
 let tip = null;
-function closeTip(focus) { if (!tip) return; const t = tip; tip = null; t.el.remove(); t.at.removeAttribute("aria-expanded"); document.removeEventListener("pointerdown", t.out, true); document.removeEventListener("keydown", t.key, true); if (focus) t.at.focus({ preventScroll: true }); }
+function closeTip(focus) { if (!tip) return; const t = tip; tip = null; t.el.remove(); t.at.removeAttribute("aria-expanded"); t.gone.disconnect(); document.removeEventListener("pointerdown", t.out, true); document.removeEventListener("keydown", t.key, true); if (focus) t.at.focus({ preventScroll: true }); }
 function meaning(at, g) {
   const again = tip && tip.at === at; closeTip(); if (again) return;
   const el = document.createElement("div"), r = at.getBoundingClientRect(), w = Math.min(320, innerWidth - 32); el.className = "meaning";
   el.style.cssText = `width:${w}px;left:${Math.max(16, Math.min(innerWidth - w - 16, r.left - 12)) + scrollX}px;top:${r.bottom + scrollY + 10}px`; document.body.append(el);
-  const b = document.createElement("b"), p = document.createElement("p"); b.textContent = g.term; p.innerHTML = md(g.def); el.append(b, p); at.setAttribute("aria-expanded", "true"); say(`${g.term}: ${g.def}`);
+  const b = document.createElement("b"), p = document.createElement("p"); b.textContent = g.term; p.innerHTML = md(g.def); el.append(b, p);
+  // where the school teaches the word, unless that is the page we are on or leaving would end a test or a game with a friend
+  const l = g.lesson && window.Page.byId[g.lesson], a = l && location.hash !== "#lesson-" + l.id && !/^#(exam|placement|interview|live)/.test(location.hash) && document.createElement("a"); if (a) { a.className = "plainlink"; a.href = "#lesson-" + l.id; a.textContent = "Lesson: " + l.title; el.append(a); }
+  at.setAttribute("aria-expanded", "true"); say(`${g.term}: ${g.def}`);
   // above the word when there is no room below it
   const h = el.offsetHeight, over = r.top - h - 10; if (r.bottom + 10 + h > innerHeight - $(".phonebar").offsetHeight && over > 8) el.style.top = over + scrollY + "px";
-  tip = { el, at, out: e => { if (!el.contains(e.target) && e.target !== at) closeTip(); }, key: e => { if (e.key === "Escape") closeTip(true); } };
+  tip = { el, at, out: e => { if (!el.contains(e.target) && e.target !== at) closeTip(); }, key: e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === "Escape") return closeTip(true); const on = document.activeElement, here = on === at || el.contains(on);
+    // the box stands at the end of the page, the keyboard goes there and back
+    if (e.key === "Tab") { if (on === a) { e.preventDefault(); closeTip(true); } else if (a && !e.shiftKey && (here || on === document.body)) { e.preventDefault(); a.focus({ preventScroll: true }); } return; }
+    // any other key that does something is meant for the page: a film or a game goes on, and the box does not stay behind
+    if (/^(Enter| )$/.test(e.key) ? !here : e.key.length === 1 || /^Arrow(Left|Right)$/.test(e.key)) closeTip();
+  }, gone: new MutationObserver(() => { if (!at.isConnected) closeTip(); }) }; // the page has moved on by itself
+  tip.gone.observe(document.body, { childList: true, subtree: true });
   document.addEventListener("pointerdown", tip.out, true); document.addEventListener("keydown", tip.key, true);
 }
 const meter = (label, frac, right) => `<div class="st-meter"><span>${esc(label)}</span><span class="t"><i style="width:${Math.round(frac * 100)}%"></i></span><b>${right}</b></div>`;

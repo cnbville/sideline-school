@@ -101,7 +101,7 @@ Defenders: `DE NT DT CB N W M S J FS SS LB DB`. Offense: `X H Y Z RB FB QB`.
 
 ## Other files in `content/`
 
-- `glossary.txt`: `Term = meaning`, one per line. A line with `# group` starts a new group of words.
+- `glossary.txt`: `Term = meaning`, one per line. A line with `# group` starts a new group of words. The box with a meaning also names the lesson that teaches the word: the first one that has it in a list of words, in bold or as its title. Where that is the wrong one, end the line with `@lesson-id`.
 - `numbers.js`: the tables of the Library, each with its source.
 - `watch.js`: the ten films. Each scene is a play with words, a question or a picture.
 - `interview.js`: questions, answers and the contract.

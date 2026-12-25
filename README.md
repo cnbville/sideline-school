@@ -47,7 +47,7 @@ Every push to `main` becomes a new version. GitHub tests it, builds it, tries it
 | `own.js`, `duel.js` | Plays the student draws; the rules of a game between two people |
 | `field.js`, `snaps.js`, `signals.js`, `chart.js` | The drawn field, one snap told and reviewed, the referee, charts |
 | `ui.js`, `store.js`, `paper.js` | Icons, messages, scoreboard; progress, plan and notebook, on the device and on claude.ai; PDFs and pictures |
-| `lesson.js`, `drills.js`, `widgets*.js` | Lessons and exams, drills, the small tools |
+| `lesson.js`, `drills.js`, `widgets*.js` | Lessons and exams, drills and today's five, the small tools. `lesson.js` also links the football words in everything that a page says to explain something (`SAYS` lists where) |
 | `games.js`, `lobby.js` | The games with report and review, the Play page |
 | `designer.js`, `sheet.js`, `tools.js` | Play designer, call sheet, the page with both |
 | `cards.js` | Eight pages to print. Their tables are in `site/content/cards.js`, made by `tools/build-cards.js` |
@@ -96,6 +96,7 @@ node tools/t/boxes.js air phone        # text that does not fit its box, on ever
 node tools/t/online.js                 # the link of the online school, and that nothing private is in the source
 node tools/t/update.js                 # updates in the Mac app: what the page shows, and when it switches
 node tools/t/who.js                    # the help for somebody who has never seen a game
+node tools/t/newcomer.js               # football words that explain themselves on every page, and today's five about nothing but what was learned
 node tools/t/new13.js                  # course 13, its four tools, search and the news row
 node tools/t/habits.js                 # the report on you, and the game against yourself
 node tools/t/cards.js                  # the printed cards as files, and whether their tables fit the engine

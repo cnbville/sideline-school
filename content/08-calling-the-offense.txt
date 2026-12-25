@@ -371,7 +371,7 @@ story: You ran power three times to the right. The backside linebacker now cross
 S: co-s5 | Number 97 | off | 2
 sit: 2 4:45 10-10 1&10 @60 to 3-3
 story: Their best rusher has beaten your right tackle three times. What do you do on the next passing plays?
-+ Quick throws, a tight end on his side, and a screen over his head :: Time, help and a surprise. You use three tools before he gets another clean shot.
++ Quick throws, a tight end on his side, and a screen over his head :: Time, help and a surprise. You use three tools before he gets to your quarterback again.
 ~ Keep seven men in to block every time :: He is under control, and you have only three routes left. Good for a shot, bad for a plan.
 - Tell the tackle to try harder :: He was trying.
 S: co-s6 | Something new | off | 3
