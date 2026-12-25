@@ -1,0 +1,4 @@
+// Every page of the school that does not need an answer first, one list for all tests. It runs in the page: await p.evaluate(require("../pages.js"))
+module.exports = () => ["home", "courses", "play", "train", "watch", "tools", "class", "library", "you", "daily", "placement", "plan", "notebook", "live", "designer", "sheet", "gamelog", "setup", "season", "interview", "contract", "habits", "cards", "search",
+  ...["formations", "plays", "coverages", "penalties", "numbers", "tools", "glossary", "sources"].map(x => "library-" + x), ...[...window.Bench.CALC, ...window.Bench.BOARD].map(x => "tool-" + x[0]), ...window.School.courses.flatMap(c => ["course-" + c.id, "exam-" + c.id, "decisions-" + c.id]),
+  ...window.School.courses.flatMap(c => c.lessons.map(l => "lesson-" + l.id)), ...window.Drills.LIST.map(d => "drill-" + d.id), ...Object.keys(window.Games.GAMES).map(g => "call-" + g), ...window.School.watch.map(w => "watch-" + w.id)];

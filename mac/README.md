@@ -9,6 +9,7 @@ The app is a window with the Mac's own web engine around the site, and an update
 | `build.py` | Builds the app, the .dmg, the .zip, `school.pack` and `update.json` |
 | `test.py` | Tries the finished app on a real Mac, with a small server in the place of GitHub |
 | `arrive.py` | After a release: installs the version before it on one of GitHub's Macs and waits until it shows the new one |
+| `painted.py` | A walk through every page in the finished app on a real Mac: each text has to be on the screen. The web engine of a Mac can leave out parts of a page without an error. GitHub does it whenever a stylesheet changes (`painted.yml`), and `tools/pictures.py` takes the pictures out of its log. It comes from the blackjack school (cnbville/showdown-21) |
 | `icon.html`, `icon.js`, `icon.png` | The icon. `node mac/icon.js` draws the page as the picture |
 | `DS_Store`, `dsstore.py` | How the window of the disk image looks |
 | `fonts/` | Archivo, so that the school looks right without internet. SIL Open Font License, see `fonts/OFL.txt` |
