@@ -4,6 +4,26 @@ A school for American football, made for a group of friends: from never having w
 
 It is a plain static site without a framework: open `site/index.html` in a browser, and the school works, also without internet. This is a hobby project for learning. It has nothing to do with the NFL or its teams.
 
+## Get the Mac app
+
+**[Download Sideline School](https://github.com/cnbville/sideline-school/releases/latest/download/Sideline-School.dmg)** (macOS 13 or newer, Apple silicon and Intel)
+
+1. Open the file and drag Sideline School into Applications. If an older one is there, replace it. Your progress stays.
+2. Open it. Apple has not checked this app, so macOS stops it the first time. Go to System Settings > Privacy & Security, scroll down and press **Open Anyway**. This is needed only once.
+
+You only do this one time. From then on the app updates itself.
+
+## Updates
+
+Every push to `main` becomes a new version. GitHub tests it, builds it, tries it on a Mac and releases it, which takes about five minutes. The installed apps look for a new version when they start, when you come back to their window, and every 15 minutes while they are open. When nobody is in the middle of something, the new version is simply there. Otherwise an **Update** button shows up at the top, and the switch comes with the next page. Progress stays.
+
+- **A fix is out, but not on your Mac yet?** Sideline School > Check for Updates…
+- **A push went wrong?** Revert it with another push. Apps only move forward, so the reverted state goes out as a new version.
+- **Did it go out?** The [Actions](https://github.com/cnbville/sideline-school/actions) page shows every step, and [Releases](https://github.com/cnbville/sideline-school/releases) every version. If a test fails, nothing is released.
+- **Who can change the app?** Everybody who can push here, because the apps run what is released here. So keep two-factor login on for every account with access.
+
+`VERSION` holds the first two numbers of the version, and the third one counts by itself. A change that only touches `.md` files makes no release. How the app works inside is in [mac/README.md](mac/README.md).
+
 ## Folders
 
 | Folder | What is in it |
@@ -11,7 +31,8 @@ It is a plain static site without a framework: open `site/index.html` in a brows
 | `site/` | The finished site. `site/content/` is made from `content/`, everything else is changed here |
 | `content/` | The lessons as text, one file per course, plus words, number tables, films and the interview |
 | `tools/` | Format description, build step, tests, and in `data/` the scripts that computed the numbers from NFL play data |
-| `mac/` | What the Mac app needs besides the site: its name, menu, icon and font |
+| `mac/` | The Mac app, which updates itself |
+| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`) |
 
 ## What is where in `site/js/`
 
@@ -38,7 +59,7 @@ It is a plain static site without a framework: open `site/index.html` in a brows
 | `listen.js` | Lessons read out loud: turns a lesson into passages, says downs, scores and times the way people do, waits at questions. The same file is in the poker school |
 | `plan.js`, `gamelog.js` | Weekly plan, charting a real game on TV |
 | `job.js` | The interview and the contract |
-| `desk.js` | Installing the online school as an app from the Claude app |
+| `update.js`, `desk.js` | What the page shows about updates in the Mac app (the same file is in the poker school); installing the online school as an app from the Claude app |
 | `app.js` | Pages, navigation, Home, Courses, Library, You |
 
 The first five rows are the engine. Those files also run in Node, without a page: `require("./site/js/game.js")`.
@@ -72,6 +93,7 @@ node tools/t/links.js                  # linked words open the meaning they have
 node tools/t/parts.js                  # code that asks a missing part of the page for its buttons, on every page
 node tools/t/boxes.js air phone        # text that does not fit its box, on every page, in every drill and lesson check (also desk tablet small, --part=1/3)
 node tools/t/online.js                 # the link of the online school, and that nothing private is in the source
+node tools/t/update.js                 # updates in the Mac app: what the page shows, and when it switches
 node tools/t/new13.js                  # course 13, its four tools, search and the news row
 node tools/t/habits.js                 # the report on you, and the game against yourself
 node tools/t/cards.js                  # the printed cards as files, and whether their tables fit the engine
@@ -90,8 +112,11 @@ node tools/t/odd.js 25 1               # odd situations by the hundred: rules, c
 node tools/t/back.js site              # going back to the place you left, skip button, headings, also with: phone
 node tools/t/press.js site             # type into a field, then press a button straight away: no press gets lost
 node tools/t/desk.js                   # installing as an app, with a stand-in for the Claude app
-xvfb-run -a node tools/t/webkit.js site out/webkit 1280x900 [learn|draw|two]   # the engine of Safari on Linux, with a real mouse (needs webkit2gtk-driver)
+node tools/t/webkit.js site out/safari 1280x900 [learn,draw,two,files,voice,pages]   # on a Mac, in the real Safari. On Linux: xvfb-run -a in front (needs webkit2gtk-driver)
+python3 mac/build.py && python3 mac/test.py   # on a Mac: build the app and try it. Your own progress is left alone
 ```
+
+GitHub runs the last two on its Macs, with macOS 15 and 26, Apple silicon and Intel.
 
 Not tried at all: an iPhone, a real screen reader, real answers from Claude, the real voice of the online school, and several real accounts in one class.
 

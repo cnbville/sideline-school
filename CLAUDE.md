@@ -5,14 +5,17 @@ A school for American football: a static site in `site/`, the lesson texts in `c
 ## How a change reaches people
 1. Change the texts in `content/`, the rest in `site/`.
 2. `npm run build`, then `npm test`. After larger changes `npm run test:all`.
-3. Push to `main`. GitHub tests it, builds the Mac app, tries it on a Mac and makes a release. Every installed app fetches it by itself.
+3. Push to `main`. GitHub tests it, builds the Mac app, tries it on a Mac and makes a release. Every installed app fetches it by itself. To try something on GitHub's Macs without a release, push it to a branch `try/...`.
 4. The online school on claude.ai does not follow by itself. Publish the changed files of `site/` there too.
 
 ## Rules
 - This repository is public. No names of real students, no link of the online school, no keys. `tools/t/online.js` looks for that.
 - Never rename what progress hangs on: the storage keys that start with `sideline-`, the address `sideline://localhost/` and the app's id `school.sideline.mac`. People would lose their progress.
+- The installed app can be older than the pages in it. A page has to ask whether something in the app is there before it uses it (`mac/README.md`).
+- No CSS columns with glass cards in them: Safari does not draw the second column.
+- A canvas that becomes a file needs `willReadFrequently: true`. Without it the file is empty on a Mac without a graphics chip.
 - The look follows the Showtime design system. `site/showtime.css` is its stylesheet: use its parts, do not edit it.
 - One class name, one use. Put new style rules under the page they belong to. A name that was used twice once squeezed every drill into a narrow strip, and one that was changed in the page but not in the code let a tool take over all buttons. `tools/t/boxes.js` and `tools/t/parts.js` find both.
-- Texts: short friendly sentences, digits for numbers, no dashes between thoughts, no hype. Coaches, officials, players and readers are "they".
+- Texts: short friendly sentences, digits for numbers, no dashes between thoughts, no hype. Coaches, officials and readers are "they".
 - Never invent a statistic. Every number is computed from NFL plays or has a source, and says so. Rules are those of the 2026 season: check the kickoff, the clock and the dates every spring.
 - A call is graded by how it does against the likely defenses, not by its result.

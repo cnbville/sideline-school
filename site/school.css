@@ -326,12 +326,12 @@ a.courserow:hover{transform:translateY(-4px)}
 
 
 .lib-room{padding-top:36px}
-.toolgrid{columns:2 420px;column-gap:var(--space-5)}.toolgrid > section{break-inside:avoid;margin-bottom:var(--space-5)}
+/* two stacks side by side. Not CSS columns: Safari does not draw glass cards in the second one */
+:is(.toolgrid,.you-grid){display:grid;grid-template-columns:repeat(auto-fit, minmax(min(400px,100%), 1fr));gap:var(--space-5);align-items:start}:is(.toolgrid,.you-grid) > div{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
 .search{display:grid;gap:6px;max-width:420px}.search .st-label{text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg2)}
 .you-head{position:relative;display:grid;gap:8px;padding-block:14px 8px}.you-head > div{display:grid;gap:10px;max-width:520px}.you-head p{color:var(--fg2)}
 .you-head .st-outline{position:absolute;right:0;top:0;font-size:clamp(140px, 20vw, 230px);z-index:-1}
 .app-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center}.app-row img{display:block;width:76px;height:76px}
-.you-grid{columns:2 400px;column-gap:var(--space-5)}.you-grid > *{break-inside:avoid;margin-bottom:var(--space-5)}
 .habit{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(120px,1fr);gap:18px;align-items:stretch}.habit .st-tiles{grid-template-columns:1fr;gap:8px}.habit .st-tiles b{font-size:26px}
 @media (max-width:520px){.habit{grid-template-columns:1fr}.habit .st-tiles{grid-template-columns:repeat(3, minmax(0,1fr))}}
 .heat{display:grid;grid-template-columns:repeat(7, 1fr);gap:6px;align-content:center}
