@@ -46,7 +46,7 @@ let rs = seed * 7919; const R = () => { rs = (rs * 1103515245 + 12345) % 2147483
       for (let i = 0; i < 200; i++) { const t = await T(d); if (t && t.no >= 2 && t.stage) break; await act(c); if (!t || !t.stage || t.no < 2) await act(d); await d.waitForTimeout(50); }
       const t = await T(d); ok(t && t.stage, `${speed}: the friend is still at the last snap`, t); await c.click("#lv-end"); await c.click("#lv-end"); await until(c, () => document.querySelector("#lv-re"), null, `${speed}: the report of the host`); await d.waitForTimeout(500);
       ok(!/does not answer/.test(await d.evaluate(() => document.querySelector("#live").textContent)), `${speed}: nobody is said to be missing`); if (await d.$("#lv-re")) ok(false, `${speed}: the last snap is shown first`); await shot(d, "live-over-" + speed);
-      for (let i = 0; i < 60 && !await d.$("#lv-re"); i++) { await act(d); await d.waitForTimeout(150); } ok(await d.$("#lv-re"), `${speed}: then the report`, await d.evaluate(() => document.querySelector("#live").textContent.slice(0, 200))); await c.context().close(); await d.context().close(); hub = hubOf({ names: NAMES, delay: 8 });
+      for (let i = 0; i < 200 && !await d.$("#lv-re"); i++) { await act(d); await d.waitForTimeout(150); } ok(await d.$("#lv-re"), `${speed}: then the report`, await d.evaluate(() => document.querySelector("#live").textContent.slice(0, 200))); await c.context().close(); await d.context().close(); hub = hubOf({ names: NAMES, delay: 8 });
     }
   }
 

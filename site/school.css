@@ -83,7 +83,7 @@ html.mac .lesson-side{top:calc(86px + var(--strip))}
 @media (max-width:760px){.strip{grid-template-columns:1fr;gap:10px}}
 .shelf-nav{display:flex;align-items:center;gap:8px}.st-shelf-head{align-items:center}
 .st-icon-btn.sm{width:36px;height:36px}
-@media (max-width:760px){.shelf-nav button{display:none}}
+@media (max-width:760px){.shelf-nav .st-icon-btn{display:none}}
 .st-shelf{min-width:0;padding-block:0}
 .st-rail{scroll-padding-left:2px;padding-left:2px;margin-right:calc((100% - 100vw) / 2);padding-right:calc((100vw - 100%) / 2)}
 .st a.st-poster{display:block;width:clamp(158px, 15vw, 196px);color:#fff}
@@ -142,6 +142,9 @@ a.courserow:hover{transform:translateY(-4px)}
 /* ---------- rooms: lessons and drills ---------- */
 /* clip, so that moving to a question scrolls the page and never the inside of the room */
 .st-room,.st-hero{overflow:clip}
+/* the soft lights of a room, painted with the same fall-off that the blur of showtime.css gives them. A Mac can cut such a big blur off along a straight line, and a picture that only moves costs it less */
+.st-room > i:nth-of-type(n){--c:var(--accent);--r:30vmax;width:calc(2 * var(--r) + 432px);height:calc(2 * var(--r) + 432px);margin:-216px;border-radius:0;filter:none;background:radial-gradient(circle, var(--c) calc(var(--r) - 230px), color-mix(in srgb, var(--c) 96.5%, transparent) calc(var(--r) - 180px), color-mix(in srgb, var(--c) 90.5%, transparent) calc(var(--r) - 135px), color-mix(in srgb, var(--c) 80%, transparent) calc(var(--r) - 90px), color-mix(in srgb, var(--c) 63.5%, transparent) calc(var(--r) - 45px), color-mix(in srgb, var(--c) 44.5%, transparent) var(--r), color-mix(in srgb, var(--c) 26.5%, transparent) calc(var(--r) + 45px), color-mix(in srgb, var(--c) 13%, transparent) calc(var(--r) + 90px), color-mix(in srgb, var(--c) 5.3%, transparent) calc(var(--r) + 135px), color-mix(in srgb, var(--c) 1.7%, transparent) calc(var(--r) + 180px), transparent calc(var(--r) + 216px))}
+.st-room > i:nth-of-type(2){--c:var(--accent-2);--r:25vmax}.st-room > i:nth-of-type(3){--c:color-mix(in oklab, var(--accent) 60%, #fff);--r:20vmax}
 .page-room{padding-block:24px 88px;min-height:calc(100vh - 66px)}
 @media (max-width:760px){.page-room{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}}
 .crumbs{display:flex;align-items:center;gap:14px;justify-content:space-between}
@@ -153,6 +156,8 @@ a.courserow:hover{transform:translateY(-4px)}
 .lesson-side{position:sticky;top:86px;display:grid;gap:var(--space-5)}
 /* one column: what you will learn comes first, the course list last */
 @media (max-width:960px){.lesson-grid{grid-template-columns:minmax(0,1fr);gap:24px}.lesson-side{display:contents}.lesson-side > :first-child{order:-1}}
+/* no single word left over on a line of its own */
+.side-feed b{text-wrap:balance}.goals li{text-wrap:pretty}
 .blocks{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;font-size:17px;line-height:1.55}
 .blocks .lead{font-size:clamp(20px, 2.2vw, 24px);line-height:1.38;font-weight:500;max-width:34em}
 .blocks .body{max-width:62ch;color:var(--fg2)}.blocks .body b{color:var(--fg)}
@@ -183,7 +188,7 @@ a.courserow:hover{transform:translateY(-4px)}
 .goals{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--fg2);font-size:14px}.goals.big{font-size:16px;max-width:60ch}.goals b{color:var(--fg)}
 /* a word with a meaning */
 .st button.gl{display:inline;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--fg);text-align:inherit;text-decoration:underline dotted color-mix(in oklab, var(--fg) 55%, transparent);text-decoration-thickness:1.5px;text-underline-offset:.22em}
-.st button.gl.soft{font-weight:inherit;color:inherit}
+.st button.gl.soft{font-weight:inherit;color:inherit}.st .gl i{display:inline-block;font-style:normal;text-decoration:none}
 .st button.gl:hover,.st button.gl[aria-expanded]{text-decoration-style:solid}
 .meaning{position:absolute;z-index:80;transition:none;padding:14px 16px;border-radius:var(--radius-md);background:var(--lift);color:var(--fg);box-shadow:0 20px 50px rgba(0,0,0,.5), inset 0 0 0 1px var(--edge);display:grid;gap:4px;font-size:15px;line-height:1.45;animation:st-rise .25s var(--ease) both}
 .meaning b{font-weight:800}.meaning p{color:var(--fg2)}.meaning p b{color:var(--fg)}

@@ -32,7 +32,7 @@ Every push to `main` becomes a new version. GitHub tests it, builds it, tries it
 | `content/` | The lessons as text, one file per course, plus words, number tables, films and the interview |
 | `tools/` | Format description, build step, tests, and in `data/` the scripts that computed the numbers from NFL play data |
 | `mac/` | The Mac app, which updates itself |
-| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`), and after a release an installed app that has to pick it up by itself (`arrives.yml`) |
+| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`), every page of the app as it is painted on the screen (`painted.yml`), and after a release an installed app that has to pick it up by itself (`arrives.yml`) |
 
 ## What is where in `site/js/`
 
@@ -92,11 +92,12 @@ node tools/t/pages.js                  # every page on computer, phone and small
 node tools/t/clicks.js 40 1 [phone]    # random clicks on the pages around the games and lessons
 node tools/t/links.js                  # linked words open the meaning they have in that sentence
 node tools/t/parts.js                  # code that asks a missing part of the page for its buttons, on every page
-node tools/t/boxes.js air phone        # text that does not fit its box, on every page, in every drill and lesson check (also desk tablet small, --part=1/3)
+node tools/t/boxes.js air phone        # text that does not fit its box, is cut off or touches another one, on every page, in every drill and lesson check (also desk window tablet narrow small, --part=1/3)
 node tools/t/online.js                 # the link of the online school, and that nothing private is in the source
 node tools/t/update.js                 # updates in the Mac app: what the page shows, and when it switches
 node tools/t/who.js                    # the help for somebody who has never seen a game
 node tools/t/newcomer.js               # football words that explain themselves on every page, and today's five about nothing but what was learned
+node tools/t/early.js                  # no question and no decision uses a football word before a lesson has mentioned it
 node tools/t/new13.js                  # course 13, its four tools, search and the news row
 node tools/t/habits.js                 # the report on you, and the game against yourself
 node tools/t/cards.js                  # the printed cards as files, and whether their tables fit the engine
@@ -117,9 +118,10 @@ node tools/t/press.js site             # type into a field, then press a button 
 node tools/t/desk.js                   # installing as an app, with a stand-in for the Claude app
 node tools/t/webkit.js site out/safari 1280x900 [learn,draw,two,files,voice,pages]   # on a Mac, in the real Safari. On Linux: xvfb-run -a in front (needs webkit2gtk-driver)
 python3 mac/build.py && python3 mac/test.py   # on a Mac: build the app and try it. Your own progress is left alone
+python3 mac/build.py && python3 mac/painted.py   # on a Mac: every page of the app, and whether each text is really painted
 ```
 
-GitHub runs the last two on its Macs, with macOS 15 and 26, Apple silicon and Intel.
+GitHub runs the last three on its Macs, the second one with macOS 15 and 26, Apple silicon and Intel. `tools/pages.js` is the list of pages for the tests that open them all.
 
 Not tried at all: an iPhone, a real screen reader, real answers from Claude, the real voice of the online school, and several real accounts in one class.
 

@@ -19,6 +19,7 @@
 1 update | node tools/t/update.js
 1 who | node tools/t/who.js
 1 newcomer | node tools/t/newcomer.js
+1 early | node tools/t/early.js
 1 snaps | node tools/t/snaps.js 20
 2 boxes-air-1 | node tools/t/boxes.js air --part=1/3
 2 boxes-air-2 | node tools/t/boxes.js air --part=2/3
@@ -26,6 +27,10 @@
 2 boxes-phone-1 | node tools/t/boxes.js phone --part=1/3
 2 boxes-phone-2 | node tools/t/boxes.js phone --part=2/3
 2 boxes-phone-3 | node tools/t/boxes.js phone --part=3/3
+2 boxes-window-1 | node tools/t/boxes.js window --part=1/2
+2 boxes-window-2 | node tools/t/boxes.js window --part=2/2
+2 boxes-narrow-1 | node tools/t/boxes.js narrow --part=1/2
+2 boxes-narrow-2 | node tools/t/boxes.js narrow --part=2/2
 2 pages-small-1 | node tools/t/pages.js small --part=1/2
 2 pages-small-2 | node tools/t/pages.js small --part=2/2
 2 pages-tablet-1 | node tools/t/pages.js tablet --part=1/2

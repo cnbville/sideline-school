@@ -1,7 +1,8 @@
-// Looks for text that does not fit its box: buttons and cards squeezed so far that words stick out, and text in a strip only a few letters wide.
-// node tools/t/boxes.js [http://localhost:8099] [desk|air|tablet|phone|small] [--part=1/3] [--only=regex]     Needs a server that serves site/. The same file is in the poker and the football school.
+// Looks for text that does not fit its box: buttons and cards squeezed so far that words stick out, text in a strip only a few letters wide,
+// two texts that touch each other, and text that is cut off at the edge of its card.
+// node tools/t/boxes.js [http://localhost:8099] [desk|air|window|tablet|phone|narrow|small] [--part=1/3] [--only=regex]     Needs a server that serves site/. The same file is in the poker and the football school.
 const { chromium } = require("playwright"); const args = process.argv.slice(2), url = args.find(a => /^http/.test(a)) || "http://localhost:8099", opt = k => (args.find(a => a.startsWith(`--${k}=`)) || "").split("=").slice(1).join("=");
-const SIZES = { desk: [1440, 789], air: [1200, 657], tablet: [820, 1180], phone: [390, 780], small: [340, 640] }, names = Object.keys(SIZES).filter(k => args.includes(k)), sizes = names.length ? names : ["air", "phone"], [part, of] = (opt("part") || "1/1").split("/").map(Number), only = new RegExp(opt("only") || ".");
+const SIZES = { desk: [1440, 789], air: [1200, 657], window: [984, 614], tablet: [820, 1180], phone: [390, 780], narrow: [360, 740], small: [340, 640] }, names = Object.keys(SIZES).filter(k => args.includes(k)), sizes = names.length ? names : ["air", "phone"], [part, of] = (opt("part") || "1/1").split("/").map(Number), only = new RegExp(opt("only") || ".");
 // what sticks out on the page as it stands
 const look = () => {
   const out = [], root = document.querySelector("#view") || document.body, vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden"; }, name = e => `${e.tagName.toLowerCase()}.${String(e.className && e.className.baseVal === undefined ? e.className : "").trim().split(/\s+/).slice(0, 3).join(".")}`, own = e => [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).map(n => n.textContent.trim()).join(" ");
@@ -12,6 +13,14 @@ const look = () => {
     // a longer text one word wide: every word on a line of its own
     if (e.tagName !== "TH" && cs.display !== "inline" && t.split(/\s+/).length >= 6 && r.width < 70 && r.height > 130) say("narrow", e, `${Math.round(r.width)} wide, ${Math.round(r.height)} high`);
   }
+  // every line of text with the place it takes on the screen. Words that open their meaning belong to the sentence around them
+  const T = [], block = e => { while (e && (e.closest(".gl") || /^(inline|contents)$/.test(getComputedStyle(e).display))) e = e.parentElement; return e; }, walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const n = walk.currentNode, e = n.parentElement; if (!n.textContent.trim() || e.closest("svg, script, style, option, [aria-hidden=true], .sr, .visually-hidden") || !e.checkVisibility()) continue; const cs = getComputedStyle(e); if (cs.visibility === "hidden" || +cs.opacity === 0) continue;
+    let left = -1e9, right = 1e9, moves = false, dots = false; for (let p = e; p && p !== root; p = p.parentElement) { const c = getComputedStyle(p); if (c.textOverflow === "ellipsis") dots = true; if (/auto|scroll/.test(c.overflowX) && p.scrollWidth > p.clientWidth + 1) moves = true; if (c.overflowX !== "visible" && !moves) { const r = p.getBoundingClientRect(); left = Math.max(left, r.left); right = Math.min(right, r.right); } } if (moves) continue;
+    const card = e.closest(".st-panel, .st-glass, .drill"), g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) { if (r.width < 2) continue; const over = Math.max(r.right - right, left - r.left), box = card && card.getBoundingClientRect(); if (over > 1.5 && (!dots || n.textContent.trim().length < 11)) say("cut off", e, `${Math.round(over)} too much`); else if (box && r.left < box.right && r.right > box.right + 1.5) say("leaves its card", e, `by ${Math.round(r.right - box.right)}`); T.push({ l: r.left, r: Math.min(r.right, right), t: r.top, b: r.bottom, k: block(e), s: n.textContent.trim().slice(0, 24), e }); }
+  }
+  T.sort((a, b) => a.t - b.t); T.forEach((a, i) => { for (let j = i + 1; j < T.length && T[j].t < a.b; j++) { const c = T[j]; if (a.k !== c.k && Math.min(a.r, c.r) - Math.max(a.l, c.l) > -2.5 && Math.min(a.b, c.b) - Math.max(a.t, c.t) > Math.min(a.b - a.t, c.b - c.t) / 2) say("touches", a.e, `"${c.s}"`); } });
   for (const e of root.querySelectorAll(".st-panel, .drill, section")) { if (!vis(e) || e.closest("[aria-hidden=true], .st-rail")) continue; const r = e.getBoundingClientRect(), p = e.parentElement.getBoundingClientRect(); if (r.width < 150 && p.width > 320 && (e.textContent || "").trim().length > 40) say("strip", e, `${Math.round(r.width)} in ${Math.round(p.width)}`); }
   return out;
 };
