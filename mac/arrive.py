@@ -36,4 +36,5 @@ if __name__ == '__main__':
         if time.time() > end: sys.exit(f'After 5 minutes the apps are still offered {build.newest()["version"]} and not {new}')
         time.sleep(5)
     print(f'{old} is installed, {new} is the newest', flush=True); install(old)
-    start('first start', f'started {old}', f'newest {new}', *([f'kept {new}', f'started {new}'] if old != new else [])); start('second start', f'started {new}', f'newest {new}'); print('all good')
+    # "shows", not "started": a new version that is there before the first page is ready is shown at once
+    start('first start', f'shows {old}', f'newest {new}', *([f'kept {new}', f'started {new}'] if old != new else [])); start('second start', f'started {new}', f'newest {new}'); print('all good')
