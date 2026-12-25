@@ -57,7 +57,7 @@ const site = http.createServer((q, r) => { const f = path.join(root, decodeURICo
     async voice() {
       await put({ v: 1 }); const v = await run(() => window.speechSynthesis ? speechSynthesis.getVoices().map(v => v.name + " " + v.lang).filter(n => / en/.test(n)) : null); console.log("     English voices: " + (v ? v.length + ", " + v.slice(0, 6).join(", ") : "none")); if (!v || !v.length) return;
       await open("lesson-" + await run(() => window.School.courses[0].lessons[0].id)); await run(() => { window.spoken = []; const f = speechSynthesis.speak.bind(speechSynthesis); speechSynthesis.speak = u => { u.addEventListener("start", () => window.spoken.push("start " + u.text)); u.addEventListener("end", () => window.spoken.push("end")); u.addEventListener("error", e => window.spoken.push("error " + e.error)); f(u); }; });
-      await click("#listen button"); await until(() => window.spoken.some(x => x === "end"), 25000); const t = await run(() => window.spoken); ok("the lesson is read out loud", t.some(x => /^start ./.test(x)) && t.includes("end"), t.slice(0, 6)); console.log("     " + String(t.slice(0, 3)).slice(0, 200)); await shot("voice"); await clean();
+      await click("#listen"); await until(() => window.spoken.some(x => x === "end"), 25000); const t = await run(() => window.spoken); ok("the lesson is read out loud", t.some(x => /^start ./.test(x)) && t.includes("end"), t.slice(0, 6)); console.log("     " + String(t.slice(0, 3)).slice(0, 200)); await shot("voice"); await clean();
     },
     // every page once
     async pages() {
