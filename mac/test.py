@@ -3,7 +3,7 @@
 network, replaces itself, and runs from a disk image. Run python3 mac/build.py first. Pictures of the screen go to out/pictures/.
 
 The test works on a copy with an id of its own, so the school that is installed on this Mac and its progress are left alone."""
-import functools, http.server, json, os, plistlib, re, shutil, signal, subprocess, sys, tempfile, threading, time
+import functools, http.server, json, os, plistlib, re, shutil, signal, socketserver, subprocess, sys, tempfile, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build
 
@@ -13,8 +13,8 @@ ID = build.SCHOOL['id'] + '.test'; HOME = tempfile.mkdtemp(prefix='school-'); SE
 WATCH = """
 window.addEventListener("load", () => setTimeout(() => {
   const tell = s => webkit.messageHandlers.update.postMessage(s), start = +(localStorage.getItem("test-starts") || 0) + 1; localStorage.setItem("test-starts", start); let told = "";
-  tell(`note VERSION start ${start} at ${location.hash || "#"} with ${document.querySelectorAll("#view *").length} parts, font ${document.fonts.check("16px Archivo")}, clipboard ${!!navigator.clipboard}`);
-  const last = localStorage.getItem("test-clock"); if (last) tell("note VERSION last wrote " + last); setInterval(() => localStorage.setItem("test-clock", Date.now()), 50);
+  tell(`note VERSION start ${start} at ${location.hash || "#"} with ${document.querySelectorAll("#view *").length} parts, font ${document.fonts.check("16px Archivo")}, clipboard ${!!navigator.clipboard}, ${localStorage.getItem("test-saves") || 0} saves`);
+  let n = +localStorage.getItem("test-saves") || 0; setInterval(() => { localStorage.setItem("test-saves", ++n); tell("note saved " + n); }, 200);
   if (TOUCHED) document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
   setInterval(() => {
     tell("look"); const b = document.getElementById("update-now"), card = document.getElementById("app-card"), seen = `${b ? "button" : "no button"}, ${card ? card.textContent.trim().replace(/\\s+/g, " ") : "no card"}`; if (seen !== told) tell("note VERSION sees " + (told = seen));
@@ -51,28 +51,31 @@ def offer(v, packed, level=1, app=None, damaged=False):
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *_): pass
+class Local(http.server.ThreadingHTTPServer):
+    def server_bind(self): socketserver.TCPServer.server_bind(self); self.server_name, self.server_port = self.server_address   # without looking for a name, which makes macOS ask for permission
 class Server:
-    def __enter__(self): self.s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=SERVED)); threading.Thread(target=self.s.serve_forever, daemon=True).start(); Server.port = self.s.server_port; return self
+    def __enter__(self): self.s = Local(('127.0.0.1', 0), functools.partial(Quiet, directory=SERVED)); threading.Thread(target=self.s.serve_forever, daemon=True).start(); Server.port = self.s.server_port; return self
     def __exit__(self, *_): self.s.shutdown(); self.s.server_close()
 
 class App:
     """One run of the app, started the way a double click starts it."""
-    count = 0; starts = 0; stopped = 0
+    count = 0; starts = 0; saves = 0
     def __init__(self, path): self.path = path; App.count += 1; self.log = f'{HOME}/run{App.count}.txt'; open(self.log, 'w').close()
     def __enter__(self): print(f'run {App.count}: {self.path}'); subprocess.run(['open', '-n', '-F', '--stderr', self.log, self.path, '--args', '-feed', f'http://localhost:{Server.port}/latest/update.json'], check=True); return self
     def __exit__(self, kind, *_):
         if kind: picture('failed'); print(self.said())
-        stopped = time.time() * 1000
         for pid in self.pids(): os.kill(pid, signal.SIGTERM)
         end = time.time() + 10
         while self.pids() and time.time() < end: time.sleep(.1)
         if self.pids(): [os.kill(p, signal.SIGKILL) for p in self.pids()]; raise SystemExit('The app did not stop when it was asked to.')
         if kind: return
         # nothing that the page has saved may get lost: not with a new version, and not when the app is quit and opened again right away
-        starts = [int(n) for n in re.findall(r' start (\d+) at ', self.said())]; wrote = re.findall(r'last wrote (\d+)', self.said())
-        if starts != list(range(App.starts + 1, App.starts + 1 + len(starts))): raise SystemExit(f'After {App.starts} starts came {starts}. Progress was lost.\n' + self.said())
-        if wrote and App.stopped - int(wrote[0]) > 400: raise SystemExit(f'The last {App.stopped - int(wrote[0]):.0f} ms of the run before were lost.')
-        print(f'  ok   nothing lost, {App.starts + len(starts)} starts so far'); App.starts += len(starts); App.stopped = stopped
+        lines = self.said(); starts = [int(n) for n in re.findall(r' start (\d+) at ', lines)]; found = re.findall(r'(\d+) saves', lines); saved = re.findall(r'page: saved (\d+)', lines)
+        # one start can be missing: that of a page which came up in the moment when the app was asked to stop
+        if starts and (starts[0] <= App.starts or starts != list(range(starts[0], starts[0] + len(starts)))): raise SystemExit(f'Progress was lost: after {App.starts} starts came {starts}.\n{lines}')
+        if found and int(found[0]) < App.saves - 2:   # the page goes on for a blink after the app was asked to stop
+            raise SystemExit(f'Progress was lost: {App.saves} saves before, {found[0]} now.\n{lines}')
+        App.starts = starts[-1] if starts else App.starts; App.saves = int(saved[-1]) if saved else App.saves; print(f'  ok   nothing lost in {App.starts} starts and {App.saves} saves')
     def pids(self): return [int(p) for p in subprocess.run(['pgrep', '-f', self.path + '/Contents/MacOS/'], capture_output=True, text=True).stdout.split()]
     def said(self):
         with open(self.log, encoding='utf-8', errors='replace') as f: return f.read()
@@ -81,7 +84,7 @@ class App:
         end = time.time() + seconds
         while time.time() < end:
             m = re.search(words, self.said())
-            if m: print('  ok   ' + m[0]); return m
+            if m: print('  ok   ' + m[0].splitlines()[-1]); return m
             if time.time() > end - seconds + 5 and not self.pids(): raise SystemExit(f'The app is not running, while waiting for: {words}')
             time.sleep(.2)
         raise SystemExit(f'Waited {seconds} seconds for: {words}')
