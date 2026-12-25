@@ -289,7 +289,7 @@ St.on(what => {
 let day = St.dayKey(); const newDay = () => { if (document.hidden || St.dayKey() === day) return; day = St.dayKey(); if (["home", "train", "you", "plan"].includes(shown)) { const y = scrollY; route(true); scrollTo(0, y); } };
 document.addEventListener("visibilitychange", newDay); window.addEventListener("focus", newDay); setInterval(newDay, 60000);
 // a double click or a held key counts once: the next button has only just appeared under the pointer
-let pressed = 0; const inRound = e => !!e.target.closest && !!e.target.closest("#drill button, #check button");
+let pressed = -1e9; const inRound = e => !!e.target.closest && !!e.target.closest("#drill button, #check button");
 document.addEventListener("click", e => { if (!e.detail || !inRound(e)) return; const t = performance.now(); if (t - pressed < 400) { e.preventDefault(); e.stopPropagation(); } else pressed = t; }, true);
 document.addEventListener("keydown", e => { if (e.repeat && (e.key === "Enter" || e.key === " ") && inRound(e)) e.preventDefault(); }, true);
 // number keys answer questions
