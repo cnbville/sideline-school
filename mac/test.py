@@ -71,7 +71,7 @@ class App:
         if kind: return
         # nothing that the page has saved may get lost: not with a new version, and not when the app is quit and opened again right away
         lines = self.said(); starts = [int(n) for n in re.findall(r' start (\d+) at ', lines)]; found = re.findall(r'(\d+) saves', lines); saved = re.findall(r'page: saved (\d+)', lines)
-        # one start can be missing: that of a page which came up in the moment when the app was asked to stop
+        # a start that was stopped before the page could report it leaves a gap; a number that comes again is lost progress
         if starts and (starts[0] <= App.starts or starts != list(range(starts[0], starts[0] + len(starts)))): raise SystemExit(f'Progress was lost: after {App.starts} starts came {starts}.\n{lines}')
         if found and int(found[0]) < App.saves - 2:   # the page goes on for a blink after the app was asked to stop
             raise SystemExit(f'Progress was lost: {App.saves} saves before, {found[0]} now.\n{lines}')

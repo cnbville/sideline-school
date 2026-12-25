@@ -327,7 +327,7 @@ static NSString *sha256(NSData *data) {
   NSString *what = text(message.body);
   if ([what isEqual:@"started"]) {
     if (!_started) { _started = YES; note(@"started %@", _pack.version); [_updater works:_pack]; [NSUserDefaults.standardUserDefaults setObject:_pack.version forKey:@"shown"]; }
-    [self tellPage];   // also when the same version was only loaded again
+    [self tellPage];   // also when the same version was loaded again
   } else if ([what isEqual:@"look"]) [_updater look];
   else if ([what isEqual:@"use"]) [self use];
   else if ([what isEqual:@"download"]) [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:setting(@"SchoolDownload")]];

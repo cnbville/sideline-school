@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   mac:
@@ -23,8 +23,3 @@ jobs:
       - run: npm run build
       - run: python3 mac/build.py
       - run: python3 mac/test.py
-      - if: always()
-        run: |
-          cd out/pictures; for f in *.png; do sips -Z 1500 -s format jpeg "$f" --out "${f%.png}.jpg" > /dev/null; done
-          git init -q -b "pictures/${{ matrix.on }}"; git add *.jpg; git -c user.name=test -c user.email=test@localhost commit -q -m "Pictures of the last test"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "pictures/${{ matrix.on }}"
