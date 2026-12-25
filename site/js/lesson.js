@@ -73,6 +73,8 @@ function linkWords(root, blocks, basics) {
 function mountBlocks(root, blocks, basics) {
   linkWords(root, blocks, basics);
   $$(".fieldspot", root).forEach(el => { const b = blocks[+el.dataset.b]; picture(el, b.t === "pair" ? b.fields[+el.dataset.k] : b.field); });
+  // in the first courses every picture says who is who
+  if (basics) $$("figure", root).forEach(f => { const pics = $$(".fieldspot svg.fd", f), who = pics.length ? window.Who.list(pics) : null, note = $(":scope > .note", f); if (who) f.insertBefore(who, note ? note.nextSibling : null); });
   $$(".mount", root).forEach(el => { const b = blocks[+el.dataset.b]; if (b.t === "widget") window.Widgets.mount(el, b.id, b); else if (b.t === "quiz") quiz(el, b); else spot(el, b); });
 }
 
@@ -120,5 +122,7 @@ function check(el, lesson, onDone) {
   const show = () => quiz(el, Q[i], { head: `<h2>Lesson check <small>Question ${i + 1} of ${Q.length}</small></h2>${dots()}`, nextLabel: i + 1 < Q.length ? "Next question" : "See my result", done: ok => { marks.push(ok); if (ok) right++; else { missed.push(`Question ${i + 1}: ${Q[i].q}`); window.Store.missed(lesson.id + ":" + i); } const m = $(".marks", el); if (m) m.outerHTML = dots(); }, next: () => { i++; if (i < Q.length) { show(); const f = $("[data-i]", el); if (f) f.focus({ preventScroll: true }); } else onDone(Math.round(right / Q.length * 100), right, Q.length, missed); } });
   show();
 }
-window.Lesson = { block, mountBlocks, picture, quiz, spot, check, words, KIND };
+// a word of the list as a button that explains it, or nothing when the list does not have it
+const word = t => { const g = lookUp(t); return g ? link(g.term.replace(/\s*\(.*?\)/, ""), g) : null; };
+window.Lesson = { word, block, mountBlocks, picture, quiz, spot, check, words, KIND };
 })();

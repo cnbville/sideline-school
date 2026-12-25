@@ -56,11 +56,12 @@ function pick() {
   if (window.claude || !S || !window.SpeechSynthesisUtterance || silent) return; const rank = v => (/premium/i.test(v.name) ? 40 : /enhanced|natural/i.test(v.name) ? 30 : 0) + (GOOD.test(v.name) ? 20 : 0) + (v.localService ? 4 : 0) + (/US$/i.test(v.lang) ? 2 : /GB$/i.test(v.lang) ? 1 : 0) - (ODD.test(v.name) ? 90 : 0);
   local = S.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)).sort((a, b) => rank(b) - rank(a))[0] || null; const k = local ? "browser" : ""; if (k !== kind) { kind = k; changed(); }
 }
+let spoke = false;
 function browserSays(R) {
   if (cur !== R || R.held) return; R.how = "browser"; const u = R.u = new window.SpeechSynthesisUtterance(R.lines[R.i]), mine = () => cur === R && R.u === u; u.voice = local; u.lang = local.lang; u.rate = rate;
-  // some computers list voices and then stay silent
+  // some computers list voices and then stay silent. The first words may take a while, because the computer has to load the voice
   const gone = () => { clearTimeout(R.guard); if (!mine()) return; R.u = null; S.cancel(); if (!R.heard) { silent = true; kind = ""; changed(); } if (R.o.quiet && R.heard) R.o.quiet("The voice did not come through. The captions go on without it."); captions(R); };
-  R.guard = setTimeout(gone, 4000); u.onstart = u.onboundary = () => { clearTimeout(R.guard); R.heard = true; }; u.onerror = gone;
+  R.guard = setTimeout(gone, spoke ? 4000 : 8000); u.onstart = u.onboundary = () => { clearTimeout(R.guard); R.heard = spoke = true; }; u.onerror = gone;
   u.onend = () => { clearTimeout(R.guard); if (!mine()) return; R.u = null; if (++R.i >= R.lines.length) return finish(R); show(R); if (cur === R) R.timer = setTimeout(() => browserSays(R), 320); }; S.speak(u);
 }
 

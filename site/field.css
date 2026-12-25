@@ -45,3 +45,10 @@
 .up{fill:none;stroke:var(--hot);stroke-width:4;stroke-linecap:round}.up-p{fill:var(--hot)}
 .fd.un .nm{font-size:16px;stroke-width:4px}.fd.un .nm.big{font-size:21px}
 .field.unit .fd-pic{width:100%;max-width:max(300px, calc((min(100vh, 860px) - 190px) * var(--fr, 1)));margin-inline:auto}.field.unit .fd-bar{width:100%;max-width:560px;margin-inline:auto}
+/* who is who: the list under a picture, and the man whose name is shown */
+.who{font-size:15px;line-height:1.4}.who summary{cursor:pointer;width:max-content;line-height:36px;font-weight:600;color:var(--fg2)}.who summary:hover{color:var(--fg)}
+.who-in{display:grid;grid-template-columns:repeat(auto-fit, minmax(min(270px,100%), 1fr));gap:18px 32px;padding:10px 0 4px}.who h3{margin-bottom:10px;font-size:15px}
+.who ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:11px 12px}.who li{grid-column:1/-1;display:grid;grid-template-columns:82px minmax(0,1fr);grid-template-columns:subgrid;gap:12px;align-items:start;color:var(--fg2)}.who li b{display:block;color:var(--fg)}
+.who-tags{display:flex;flex-wrap:wrap;gap:4px;padding-top:2px}.who-tags i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--of);color:var(--of-ink);font-style:normal;font-weight:800;font-size:11.500px;font-stretch:80%}.who-tags i:empty{background:#c9d2cd}.who-tags .sq{border-radius:5px}
+.who-tags .d,.who-tags .d:empty{border-radius:7px;background:var(--df);color:var(--df-ink);box-shadow:inset 0 0 0 1.500px rgba(255,255,255,.85)}
+.fieldspot .pl{cursor:help}.pl[aria-expanded="true"] .pl-b{stroke:var(--hot);stroke-width:3.500}

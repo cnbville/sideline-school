@@ -26,6 +26,12 @@ const FORMS = {
 };
 // personnel groups: running backs first, tight ends second; the rest of the five are wide receivers
 const PERS = { "11": "1 back, 1 tight end, 3 receivers", "12": "1 back, 2 tight ends, 2 receivers", "21": "2 backs, 1 tight end, 2 receivers", "22": "2 backs, 2 tight ends, 1 receiver", "10": "1 back, 4 receivers", "13": "1 back, 3 tight ends, 1 receiver", "00": "5 receivers" };
+// every play in a few words, for somebody who does not know its name yet
+const PLAIN = {
+  iz: "Run up the middle", oz: "Run to the outside", duo: "Run straight ahead", power: "Run with an escort", counter: "Fake step, then run", draw: "Fake pass, then run", toss: "Toss it wide and run", jet: "A receiver runs", read: "Hand off or keep it", sneak: "Dive for one yard", trap: "Surprise run inside", kneel: "Let the clock run",
+  slants: "Quick throw inside", stick: "Quick throw, 6 yards", hitches: "Short, anywhere", outs: "Quick to the sideline", snag: "Short, three choices", fade: "High ball, one on one", curlflat: "Medium, outside", mesh: "Two men cross, short", smash: "Short or deep outside", flood: "Three men, one side", levels: "Short or medium inside", dagger: "Medium, inside", ycross: "Tight end runs across", mills: "Deep down the middle", verts: "Four men go deep", texas: "Short to the runner", hail: "Long throw and hope",
+  boot: "Fake run, then throw", yankee: "Fake run, go deep", leak: "Fake run, hidden man", papop: "Fake run, short throw", glance: "Run or quick throw", slip: "Throw over the rush", bubble: "Quick throw sideways"
+};
 const ROLE = { X: "Split end", Z: "Flanker", H: "Slot receiver", Y: "Tight end", U: "Second tight end", FB: "Fullback", RB: "Running back", QB: "Quarterback", LT: "Left tackle", LG: "Left guard", C: "Center", RG: "Right guard", RT: "Right tackle" };
 
 /* ---------- routes. Each gives the points to run through, and "c": how far along the path the ball arrives (yards run) ---------- */
@@ -256,7 +262,7 @@ const box = def => def.filter(q => Math.abs(q.x) <= 9 && q.y <= 5.6);
 function legal(on, all) { const n = on.length + 5, L = on.filter(q => q.x < 0), T = on.filter(q => q.x > 0); return { n, ok: n >= 7, covered: [...L.sort((a, b) => a.x - b.x).slice(1), ...T.sort((a, b) => b.x - a.x).slice(1)].map(q => q.id) }; }
 
 // looked up with words from outside, so they hold nothing but their own names
-[PASS, RUN, OWN, DEF, FORMS, OLDF, OLDP, OLDD, ROLE, R, ROUTE_NAMES].forEach(o => Object.setPrototypeOf(o, null));
-const api = { HALF, EDGE, OL, LINE, FORMS, PERS, ROLE, R, ROUTE_NAMES, ROUTE_STAT, PASS, RUN, OWN, DEF, OLDF, OLDP, OLDD, DEEP, UNDER3, UNDER4, UNDER5, route, offense, defense, matchUp, box, sides, legal, isPass, isRun, play, drawn, form: formOf, front: frontOf, clampX, mirror };
+[PASS, RUN, OWN, DEF, FORMS, OLDF, OLDP, OLDD, ROLE, PLAIN, R, ROUTE_NAMES].forEach(o => Object.setPrototypeOf(o, null));
+const api = { HALF, EDGE, OL, LINE, FORMS, PERS, ROLE, PLAIN, R, ROUTE_NAMES, ROUTE_STAT, PASS, RUN, OWN, DEF, OLDF, OLDP, OLDD, DEEP, UNDER3, UNDER4, UNDER5, route, offense, defense, matchUp, box, sides, legal, isPass, isRun, play, drawn, form: formOf, front: frontOf, clampX, mirror };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Plays = api;
 })(typeof window === "undefined" ? globalThis : window);

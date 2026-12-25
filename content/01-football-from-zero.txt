@@ -7,7 +7,7 @@ sum: Two teams fight over territory, one short burst at a time.
 goals: Say in one sentence what each team wants | Know what a play is and when it ends | Tell the offense from the defense
 L: American football is a fight over **ground**. One team has the ball and tries to move it down the field. The other team tries to stop them.
 Each team has 11 players on the field. The team with the ball is the **offense**. The team without it is the **defense**. At each end of the field lies an **end zone**. Carry the ball into the other team's end zone, or catch it there, and you score a **touchdown**.
-F: {play:"iz", call:"c3", los:35, togo:10, view:{x0:-26.65,x1:26.65,y0:-9.6,y1:16}, norush:1, hide:["zones","man"]} :: The light circles are the offense. They attack toward the top of the picture. The dark squares are the defense. Press play to see one play from start to end.
+F: {play:"iz", call:"c3", los:35, view:{x0:-26.65,x1:26.65,y0:-9.6,y1:16}, norush:1, hide:["zones","man"]} :: The light circles are the offense. They attack toward the top of the picture. The dark squares are the defense, and the ball starts on the blue line. Press play to see one play from start to end. The letters stand for positions. You learn them in lessons 5 and 6, and until then a tap on a player tells you who he is.
 H: The game comes in short bursts
 Football does not flow like soccer or basketball. It is played in short bursts called **plays**. A play lasts about 5 seconds. Then everybody stops, both teams talk, and the next play starts from the spot where the last one ended.
 That break is what makes football special. Before every single play, both teams choose a plan in secret. It is chess with very large pieces. The people who choose those plans are the **coordinators**, and by the end of this school you will think like one.
@@ -15,7 +15,7 @@ That break is what makes football special. Before every single play, both teams 
 2. The line-up :: Both teams line up face to face. The imaginary line between them, where the ball lies, is the **line of scrimmage**.
 3. The snap :: The player in the middle of the offense, the **center**, passes the ball back between his legs. This is the **snap**. Now the play is live.
 4. The play :: The offense runs with the ball or throws it.
-5. The whistle :: The play ends when the player with the ball is tackled, runs out of bounds, or scores, or when a throw hits the ground.
+5. The whistle :: The play ends when a defender brings the player with the ball to the ground. That is a **tackle**. It also ends when he steps over the edge of the field, when he scores, or when a throw hits the ground.
 H: Two ways to move
 - **Run:** a player carries the ball forward. Safe, steady, usually a few yards.
 - **Pass:** the **quarterback** throws the ball to a teammate farther down the field. More yards, more risk.
@@ -49,7 +49,7 @@ Every result changes two numbers. The down goes up by one. The distance goes dow
 X: From one play to the next = new distance = old distance − yards gained :: 1st & 10, gain 6: now it is 2nd & 4 ;; 2nd & 4, lose 3: now it is 3rd & 7 ;; 3rd & 7, gain 7 or more: 1st & 10 again
 Q: It is 2nd & 7 and the runner gains 4 yards. What comes next? | 2nd & 3 | *3rd & 3 | 1st & 10 | 3rd & 7 :: One more try is gone, and 7 minus 4 leaves 3 yards.
 H: Why third down matters
-On fourth down most teams do not use their last try. They kick the ball away instead, because a failed fourth down hands the other team the ball right there. That makes **third down** the last real chance on most drives.
+On fourth down most teams do not use their last try. They kick the ball away instead, because a failed fourth down hands the other team the ball right there. All the plays from getting the ball until losing it or scoring are called a **drive**, and on most drives **third down** is the last real chance.
 B: How often NFL teams made it on 3rd down | % | 1 yard to go=69 | 3 yards=51 | 5 yards=44 | 7 yards=36 | 10 yards=28 | 11 to 15 yards=20
 cap: Computed from all NFL games, 2023 to 2025.
 T(tip) The first thing to learn from this school :: Look at the bars. Third and short works, third and long mostly fails. So a good offense wins on 1st and 2nd down, long before third down comes.
@@ -80,7 +80,7 @@ H: Why the place matters
 The same play is worth more or less depending on where you are. Near your own goal line a mistake can cost you points right away. Near theirs there is less room to throw, because the back of the end zone works like one more defender. Later you will learn numbers for this. For now remember three areas:
 - **Backed up:** inside your own 10. Be careful.
 - **The open field:** between the two 20s. Everything is possible.
-- **The red zone:** inside their 20. Here drives turn into 7 points, 3 points, or nothing.
+- **The red zone:** inside their 20. Here a drive ends with 7 points, 3 points or nothing.
 T(rule) The other half is worth yards too :: Teams that started a drive on their own 20 to 25 scored 1.6 points on average. Teams that started past midfield, on the other team's 40 to 50, scored 2.5. Every yard counts, even without a touchdown.
 C: The commentator says "first down on their own 25". How far is the end zone? | 25 yards | *75 yards | 50 yards :: Their own 25 is 25 yards from the end zone they protect, so 75 from the one they attack.
 C: What is the red zone? | Your own last 20 yards | *The last 20 yards before the end zone you attack | The area outside the sidelines :: Inside the 20 the field gets short and the points get close.
@@ -109,7 +109,7 @@ X: How long is the kick? = yard line + 17 :: The ball lies on their 30 ;; Add 10
 Q: The offense is stuck on the other team's 25 on 4th & 9. How long is the field goal? | 25 yards | 35 yards | *42 yards :: 25 plus 17 is 42. That goes in about 84 times out of 100.
 H: The rare one
 A **safety** happens when the player with the ball is tackled in his own end zone. The defense gets 2 points, and it gets the ball too. That is why teams get nervous when they start on their own 2-yard line.
-T(tip) Think in scores :: Commentators talk about a "one-score game". One possession can bring at most 8 points: a touchdown plus two. So a team that is behind by 8 or less needs only one good drive. Behind by 9 it needs two.
+T(tip) Think in scores :: Commentators talk about a "one-score game". One drive can bring at most 8 points: a touchdown plus two. So a team that is behind by 8 or less needs only one good drive. Behind by 9 it needs two.
 C: How many points is a touchdown worth before anything else happens? | 7 | *6 | 3 :: Six. The seventh comes from the kick afterward.
 C: A team has 10 points. What is the most likely way? | Five safeties | *One touchdown with the extra point, and one field goal | Two touchdowns :: 6 plus 1 plus 3 makes 10.
 C: Your team is behind by 8. How many good drives does it need at least? | *One | Two | Three :: A touchdown plus a two-point conversion makes 8.
@@ -208,7 +208,7 @@ TABLE: What happened | The clock
 | Complete pass, tackled in bounds | Keeps running
 | Incomplete pass | Stops until the next snap
 | Runner goes out of bounds | Stops, then usually starts again on the referee's signal
-| Touchdown, field goal, change of possession | Stops
+| Touchdown, field goal, or the other team gets the ball | Stops
 | Timeout | Stops until the next snap
 cap: Late in each half the sideline becomes stronger: in the last 2 minutes before halftime and the last 5 minutes of the game, going out of bounds stops the clock until the next snap.
 H: Two clocks

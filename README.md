@@ -52,10 +52,11 @@ Every push to `main` becomes a new version. GitHub tests it, builds it, tries it
 | `designer.js`, `sheet.js`, `tools.js` | Play designer, call sheet, the page with both |
 | `cards.js` | Eight pages to print. Their tables are in `site/content/cards.js`, made by `tools/build-cards.js` |
 | `scout.js` | The report on you: how often they guess your next call, what gives you away, your answers; and the team that calls what you call |
-| `search.js`, `news.js` | Search across the school; the row "New in the school" on the home page (new cards at the top, another ID) |
+| `search.js`, `news.js` | Search across the school; the row "New in the school" on the home page (new cards go to the top, with the version they come with) |
 | `class.js`, `live.js` | Shared snaps, plays and sheets, votes, weekly challenge; the game against a friend |
 | `ask.js`, `voice.js`, `watch.js` | Questions to Claude, the voice, the films |
 | `vocab.js` | The drill "Know the words", made from the glossary. The same file is in the poker school |
+| `who.js` | Who is who: a tap on a player in a picture says who he is, and the first three courses list everybody under a picture |
 | `listen.js` | Lessons read out loud: turns a lesson into passages, says downs, scores and times the way people do, waits at questions. The same file is in the poker school |
 | `plan.js`, `gamelog.js` | Weekly plan, charting a real game on TV |
 | `job.js` | The interview and the contract |
@@ -94,6 +95,7 @@ node tools/t/parts.js                  # code that asks a missing part of the pa
 node tools/t/boxes.js air phone        # text that does not fit its box, on every page, in every drill and lesson check (also desk tablet small, --part=1/3)
 node tools/t/online.js                 # the link of the online school, and that nothing private is in the source
 node tools/t/update.js                 # updates in the Mac app: what the page shows, and when it switches
+node tools/t/who.js                    # the help for somebody who has never seen a game
 node tools/t/new13.js                  # course 13, its four tools, search and the news row
 node tools/t/habits.js                 # the report on you, and the game against yourself
 node tools/t/cards.js                  # the printed cards as files, and whether their tables fit the engine

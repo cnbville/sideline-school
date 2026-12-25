@@ -64,7 +64,7 @@ function home() {
       <a class="s-daily" href="#daily"><span class="st-label">Today's five</span><b>${today == null ? "Ready to play" : `${num(today)} out of 5`}</b><small>${today != null ? "New questions tomorrow" : started ? "Five quick questions, the same for all your friends" : "Best after the first lessons. All your friends get the same five"}</small></a>
     </section>
     ${window.Season.card()}<section id="home-plan" class="stack"></section>
-    ${window.News.shelf()}
+    ${fresh ? "" : window.News.shelf()}
     ${shelf("Courses", `${d} of ${total} lessons done`, C.map(poster).join(""), "rail-courses")}
     ${shelf("Drills", "", drills().map(drillCard).join(""), "rail-drills")}
     <section id="home-live" class="stack"></section>
@@ -182,7 +182,7 @@ function train() {
 function drill(id, courseId) {
   const d = window.Drills.LIST.find(x => x.id === id); if (!d) return go("train"); const c = courseId && courseById[courseId]; light(c ? c.color : d.color, c ? c.color2 : "#17804a");
   const top = c ? back("course-" + c.id, c.title) : back("train", "Drills");
-  view.innerHTML = room(`<div class="crumbs">${top}</div><header class="page-head slim"><h1>${esc(d.title)}</h1><p>${c ? esc("From the course " + c.title) : esc(d.sub)}</p></header>${id === "spots" ? `<div class="st-chips" role="group" aria-label="Course">${[["", "All courses"], ...C.filter(x => (x.spots || []).length).map(x => [x.id, x.title])].map(([v, t]) => `<button type="button" data-c="${v}" aria-pressed="${v === (courseId || "")}">${esc(t)}</button>`).join("")}</div>` : ""}<div id="drill"></div>`, "page-room narrow");
+  view.innerHTML = room(`<div class="crumbs">${top}</div><header class="page-head slim"><h1>${esc(d.title)}</h1><p>${c ? esc("From the course " + c.title) : esc(d.sub)}</p>${d.from && id !== "words" && !knows(d.from) ? `<p class="note">New to this? The lesson <a class="plainlink" href="#lesson-${d.from}">${esc(byId[d.from].title)}</a> explains it.</p>` : ""}</header>${id === "spots" ? `<div class="st-chips" role="group" aria-label="Course">${[["", "All courses"], ...C.filter(x => (x.spots || []).length).map(x => [x.id, x.title])].map(([v, t]) => `<button type="button" data-c="${v}" aria-pressed="${v === (courseId || "")}">${esc(t)}</button>`).join("")}</div>` : ""}<div id="drill"></div>`, "page-room narrow");
   $$("[data-c]", view).forEach(b => b.onclick = () => { location.hash = b.dataset.c ? "decisions-" + b.dataset.c : "drill-spots"; }); chosen(); window.Drills.run($("#drill"), id, { course: courseId, exam: id === "review" ? retry : "", reach: reached() });
 }
 function daily() { light("#a71930", "#1f4fbf"); view.innerHTML = room(`<div class="crumbs">${back("home", "Home")}</div><header class="page-head slim"><h1>Today's five</h1><p>${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p></header><div id="drill"></div>`, "page-room narrow"); window.Drills.daily($("#drill")); }

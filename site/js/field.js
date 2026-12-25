@@ -43,7 +43,7 @@ const unitTag = q => q.n ? String(q.n) : /^G[LR]$/.test(q.id) ? "G" : /^J/.test(
 function token(q, i, o) {
   const cls = `pl ${q.d ? "df" : "of"} ${q.ol ? "ol" : ""} ${o.mark && (o.mark.includes(q.id) || o.mark.includes(q.id + (q.x < 0 ? ":L" : ":R"))) && !(o.markSide && (o.markSide === "d") !== !!q.d) ? "mk" : ""} ${o.dim && o.dim.includes(q.d ? "d" : "o") ? "dm" : ""}`, t = o.tags && q.id in o.tags ? o.tags[q.id] : o.unit ? unitTag(q) : q.ol ? "" : LABEL[q.id] || q.id;
   const shape = q.d ? '<rect class="pl-b" x="-9" y="-9" width="18" height="18" rx="5"/>' : q.id === "C" ? '<rect class="pl-b" x="-8.4" y="-8.4" width="16.8" height="16.8" rx="2.5"/>' : `<circle class="pl-b" r="${q.ol ? 8.8 : 9.8}"/>`;
-  return `<g class="${cls}" data-p="${i}" transform="translate(${X(q.x)} ${Y(q.y)})${o.k && o.k !== 1 ? ` scale(${o.k})` : ""}">${shape}${t ? `<text y="${t.length > 1 ? 3.6 : 4.3}" class="${t.length > 1 ? "two" : ""}">${t}</text>` : ""}</g>`;
+  return `<g class="${cls}" data-p="${i}" data-id="${q.d ? "d" : "o"}:${q.id}" transform="translate(${X(q.x)} ${Y(q.y)})${o.k && o.k !== 1 ? ` scale(${o.k})` : ""}">${shape}${t ? `<text y="${t.length > 1 ? 3.6 : 4.3}" class="${t.length > 1 ? "two" : ""}">${t}</text>` : ""}</g>`;
 }
 const BALL = '<g class="bl"><ellipse class="bl-s" rx="4.4" ry="3"/><g class="bl-i"><ellipse rx="4" ry="6"/><path d="M0-2.600V2.600M-1.300-1.200H1.300M-1.300.2H1.300M-1.300 1.600H1.300"/></g></g>';
 
@@ -99,7 +99,7 @@ function layers(s, b, v) {
 const losOf = s => s.los != null ? s.los : s.unit === "fg" ? 75 : 35;
 function svg(s, o) {
   o = o || {}; const b = o.b || build(s), v = viewOf(s, b), L = layers(s, b, v), los = losOf(s), opts = { mark: s.mark, markSide: s.markSide, dim: s.dim, tags: s.tags, unit: s.unit, k: b.k };
-  const all = [...b.off, ...b.def]; return `<svg class="fd ${o.cls || ""}${s.unit ? " un" : ""}" viewBox="${X(v.x0)} ${Y(v.y1)} ${X(v.x1 - v.x0)} ${X(v.y1 - v.y0)}" role="img" aria-label="${esc(s.alt || tell(s, b))}">${turf(v, los, { togo: s.togo, lines: s.nolos ? false : undefined })}<g class="ly-z">${L.z}</g><g class="ly-r">${L.r}</g><g class="ly-p">${all.map((q, i) => token(q, i, opts)).join("")}</g><g class="ly-b" ${b.off.length ? "" : "hidden"} transform="translate(0 0)">${BALL}</g><g class="ly-m">${L.m}</g></svg>`;
+  const all = [...b.off, ...b.def]; return `<svg class="fd ${o.cls || ""}${s.unit ? " un" : ""}" viewBox="${X(v.x0)} ${Y(v.y1)} ${X(v.x1 - v.x0)} ${X(v.y1 - v.y0)}" ${s.unit ? `data-unit="${s.unit}" ` : ""}role="img" aria-label="${esc(s.alt || tell(s, b))}">${turf(v, los, { togo: s.togo, lines: s.nolos ? false : undefined })}<g class="ly-z">${L.z}</g><g class="ly-r">${L.r}</g><g class="ly-p">${all.map((q, i) => token(q, i, opts)).join("")}</g><g class="ly-b" ${b.off.length ? "" : "hidden"} transform="translate(0 0)">${BALL}</g><g class="ly-m">${L.m}</g></svg>`;
 }
 
 /* ---------- running it ---------- */
@@ -119,7 +119,7 @@ function mount(el, s, o) {
     const over = s.unit && s.unit !== "fg" ? 0 : Math.max(0, p[1] - (y1 - 5)), c = over; if (Math.abs(c - camera) > .05) { camera = c; pic.setAttribute("viewBox", `${X(v.x0)} ${Y(y1 + c)} ${X(v.x1 - v.x0)} ${X(y1 - y0)}`); if (c > 0 && !pic.dataset.long) { pic.dataset.long = 1; const los = losOf(s), big = document.createElementNS("http://www.w3.org/2000/svg", "g"); big.innerHTML = turf({ ...v, y1: Math.min(112 - los, Math.max(y1 + 5, top() + 6)) }, los, { togo: s.togo }); pic.insertBefore(big, pic.querySelector(".ly-z")); } }
     pic.classList.toggle("moving", t > .05); if (range) range.value = Math.round(t / T.dur * 1000);
   }
-  const paint = () => { if (btn) { const done = T && t >= T.dur - .01; btn.innerHTML = ic(on ? "pause" : done ? "again" : "play"); btn.setAttribute("aria-label", on ? "Pause" : done ? "Run it again" : "Run the play"); } };
+  const paint = () => { pic.classList.toggle("on", on); if (btn) { const done = T && t >= T.dur - .01; btn.innerHTML = ic(on ? "pause" : done ? "again" : "play"); btn.setAttribute("aria-label", on ? "Pause" : done ? "Run it again" : "Run the play"); } };
   function step(now) { if (!on) return; if (!wrap.isConnected) return stop(); t = Math.min(T.dur, t + Math.min(.05, (now - last) / 1000) * rate); last = now; draw(); if (t >= T.dur) { on = false; live.delete(api); paint(); if (o.onEnd) o.onEnd(); return; } raf = requestAnimationFrame(step); }
   function play() { ready(); if (t >= T.dur - .01) { t = 0; camera = -1; } live.forEach(x => { if (x !== api) x.stop(); }); live.add(api); on = true; last = performance.now(); paint(); raf = requestAnimationFrame(step); }
   function stop() { on = false; cancelAnimationFrame(raf); live.delete(api); paint(); }

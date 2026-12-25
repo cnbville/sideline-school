@@ -17,6 +17,7 @@
 1 ask | node tools/t/ask.js
 1 online | node tools/t/online.js
 1 update | node tools/t/update.js
+1 who | node tools/t/who.js
 1 snaps | node tools/t/snaps.js 20
 2 boxes-air-1 | node tools/t/boxes.js air --part=1/3
 2 boxes-air-2 | node tools/t/boxes.js air --part=2/3

@@ -58,7 +58,7 @@ function secrets(S) {
 }
 
 /* ---------- step 1: the report and its questions ---------- */
-const picOf = id => F.thumb(PL.play(id) ? id : "def:" + id), optCard = (id, i) => `<button type="button" class="pcard" data-i="${i}">${picOf(id)}<b>${esc(Co.nameOf(id))}</b>${PL.play(id) ? "" : `<small>${Gm.shape(id)}</small>`}</button>`;
+const picOf = id => F.thumb(PL.play(id) ? id : "def:" + id), optCard = (id, i) => `<button type="button" class="pcard" data-i="${i}">${picOf(id)}<b>${esc(Co.nameOf(id))}</b><small>${PL.play(id) ? PL.PLAIN[id] || "" : Gm.shape(id)}</small></button>`;
 function report(S) {
   const L = quizOf(S), k = S.quiz.length, side = L[Math.min(k, L.length - 1)].side; pg().view.innerHTML = pg().room(`${head(S)}${ida(S.w < E.WEEKS ? S.w ? B.week[S.w] : B.week[0] : B.play[S.w])}
     <div class="sea-two"><section class="st-glass st-panel" id="sea-film"><h2>The scouting report <small>four games of the ${esc(short(E.foe(S)))}</small></h2>${tables(S, side)}</section><section class="st-glass st-panel sea-q" id="sea-q"></section></div>${below(S)}`, "page-room sea-room");

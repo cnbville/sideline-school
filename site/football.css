@@ -82,13 +82,14 @@ figure > div > .st-label{letter-spacing:.02em;text-transform:none;font-size:14px
 #g-stage .field{gap:8px}
 /* the call sheet */
 .sheet{grid-template-columns:minmax(0,1fr);display:grid;gap:13px;padding:16px 18px 14px;border-radius:var(--radius-xl);background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px var(--edge)}
-.sheet-top{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.sheet-top h2{font-size:19px;font-weight:800}
+.sheet > .note{max-width:92ch}.sheet-top{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.sheet-top h2{font-size:19px;font-weight:800}
 .sheet .st-chips button{font-size:14px;padding:6px 14px;min-height:36px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill, minmax(118px, 1fr));gap:9px}
 .pgrid.small{grid-template-columns:repeat(auto-fill, minmax(96px, 1fr));gap:7px;max-height:212px;overflow-y:auto;padding:2px}
 .pcard{display:grid;gap:6px;align-content:start;justify-items:stretch;padding:7px 7px 9px;border:0;border-radius:14px;background:var(--fill-1);text-align:center;transition:background .18s,transform .18s,box-shadow .18s;min-width:0}
 .st button.pcard{color:var(--fg);font-size:13.500px;line-height:1.2}.pcard:hover,.pcard:focus-visible{background:var(--fill-3)}.pcard:active{transform:scale(.98)}
-.pcard .tb{border-radius:9px;background:linear-gradient(180deg, #1a7446, #125535)}.pcard b{font-weight:700;text-wrap:balance}
+.pcard .tb{aspect-ratio:1.656;border-radius:9px;background:linear-gradient(180deg, #1a7446, #125535)}.pcard b{font-weight:700;text-wrap:balance}
+.pcard small{margin-top:-3px;font-size:12px;line-height:1.25;color:var(--fg2);text-wrap:balance}
 .pcard.tipped{box-shadow:inset 0 0 0 2px var(--gold)}
 .sheet-say{min-height:2.900em;font-size:14.500px;line-height:1.450;max-width:none}
 .dgrid{display:grid;grid-template-columns:1.700fr .8fr 1.300fr 1.050fr;gap:12px}
@@ -128,7 +129,7 @@ figure > div > .st-label{letter-spacing:.02em;text-transform:none;font-size:14px
   .call-room{padding-block:calc(8px + env(safe-area-inset-top,0px)) calc(24px + env(safe-area-inset-bottom,0px))}.call-room .inner{gap:10px}
   :is(.call-room,.watch-room) .table-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 10px;min-height:44px}:is(.call-room,.watch-room) .table-head .back{grid-row:1/3;padding-inline:12px}:is(.call-room,.watch-room) .hide-s{display:none}.table-head h1{font-size:17px;line-height:1.2;align-self:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.table-head .count{font-size:12.500px;grid-column:2;grid-row:2;align-self:start;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.table-head .tb-ask{grid-row:1/3;grid-column:3}.table-head :is(#g-end,#lg-edit){grid-row:1/3;grid-column:4}:is(.call-room,.watch-room) .table-head:not(:has(.count)) h1{grid-row:1/3;align-self:center}
   .sheet{padding:12px 12px 10px;gap:10px;border-radius:var(--radius-lg)}.sheet-top h2{display:none}.sheet-top .st-chips{margin-inline:-12px;padding-inline:12px;max-width:calc(100% + 24px)}
-  .pgrid{grid-template-columns:repeat(3, minmax(0,1fr));gap:7px}.st button.pcard{font-size:12.500px}.pcard{padding:5px 5px 7px}.pgrid.small{grid-template-columns:repeat(4, minmax(0,1fr));max-height:190px}.pgrid.small .pcard b{font-size:11.500px}
+  .pgrid{grid-template-columns:repeat(3, minmax(0,1fr));gap:7px}.st button.pcard{font-size:12.500px}.pcard{padding:5px 5px 7px}.pcard small{font-size:11px}.pgrid.small{grid-template-columns:repeat(4, minmax(0,1fr));max-height:190px}.pgrid.small .pcard b{font-size:11.500px}
   .dgrid{grid-template-columns:minmax(0,1fr);gap:9px}.dgrid > div{grid-template-columns:repeat(3, minmax(0,1fr))}.dcard{padding:8px 4px}.dcard small{font-size:10.500px}
   .linebox{grid-template-columns:minmax(0,1fr);gap:10px}.lookline{font-size:15px;line-height:1.4}.belief{grid-template-columns:1fr 1fr;gap:5px 16px}.belief div{grid-template-columns:minmax(0,1fr) 34px;gap:4px}.belief i{display:none}
   .call-room .action-bar{gap:8px;flex-wrap:nowrap}.call-room .action-bar .st-btn{flex:1 1 0;padding-inline:8px;font-size:15px;line-height:1.12;white-space:normal}
