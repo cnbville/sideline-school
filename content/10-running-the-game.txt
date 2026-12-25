@@ -1,0 +1,370 @@
+# gameday | Running the game | Advanced
+tagline: Headset on. Everybody is looking at you now.
+about: The job of the head coach: timeouts, the end of a half, kneeling, kicks, challenges, overtime, playing from ahead and from behind, your staff, and the interview that gets you hired.
+
+## run-headcoach | What does a head coach do all day? | 5
+sum: He does not throw, he does not catch, and on many teams he does not even call the plays.
+goals: Know who decides what | Learn the decisions that only the head coach makes | Prepare them before the game
+L: On TV you see a person with a headset and folded arms. What does this person actually do for three hours?
+H: Two kinds of head coaches
+- **The play caller.** Head coach and coordinator in one, with the call sheet in hand. Fast and clear, but always busy with the next play.
+- **The manager.** The coordinators call the plays. The manager watches the whole game: clock, score, mood, fourth downs.
+Both win championships. Both need help with the things they cannot see.
+H: The decisions that are always his
+TABLE: Moment | The question
+| Coin toss | Ball now, or ball after halftime?
+| 4th down | Go, kick or punt?
+| After a touchdown | One or two?
+| Timeouts | Now, later or never?
+| End of the half | Attack or run out the clock?
+| A doubtful call | Challenge or not?
+| Late lead | Keep scoring or keep the clock?
+None of these is about a route or a block. Together they decide a few games every season, and most can be prepared at home, with coffee.
+SIT: 1 15:00 0-0 to 3-3 :: You won the coin toss. What now?
+H: The coin toss
+The winner may take the ball or wait. Almost every NFL team waits: "**We defer**." Then the other team starts, and you get the ball first after halftime.
+The reason is the end of the first half. You know that you get the ball next. If you have the last drive before halftime **and** the first one after it, you may score twice while the other offense sits on the bench. Coaches call it the **double dip**.
+H: Decide before it happens
+The best head coaches are calm because they have already answered the question. Between two plays the assistant in the booth says: "If we do not make it here, it is a go up to 4th & 3." Then third down comes, it fails, and nobody has to think.
+T(rule) The two-play rule :: Always think one down ahead. On second down you should know what you will do on fourth.
+That also changes third down. If you will go on fourth anyway, you can run on 3rd & 5. You have two tries.
+Q: It is 3rd & 6 at midfield and you know that you go for it on 4th & 3 or less. How does that change third down? | Not at all | *A play that gains 3 to 5 for sure is now a good play | You must throw deep :: Two tries for six yards.
+C: Why do most teams want to receive the second-half kickoff? | It is warmer then | *They can score at the end of the half and right after it | The rules demand it :: Two drives in a row.
+C: Who decides on 4th down? | The quarterback | *The head coach | The referee :: With help from the booth.
+C: When should you know what you will do on fourth down? | After the third down | *Already on second down | At halftime :: It changes your calls before.
+C: What does "defer" mean? | We want to kick into the wind | *We take the choice for the second half | We forfeit :: The other team usually takes the ball first.
+
+## run-timeouts | Three little treasures | 7
+sum: A timeout is worth about 40 seconds. Most teams throw one away before halftime.
+goals: Know when a timeout is worth most | Use them on defense | Stop buying 5 yards with them
+L: You have three per half. They look like nothing in the first quarter. With two minutes left you would sell your car for one.
+H: What does it buy?
+- **On defense, when they run out the clock:** about 40 seconds. That is the best price you will ever get.
+- **On offense, in the two-minute drill:** about 15 seconds, because you could also hurry to the line.
+- **To avoid a delay penalty:** 5 yards. That is about 0.3 points. A bad deal in the second half.
+- **To think:** sometimes worth it. On a 4th & 1 that decides the game, yes.
+W: timeouts
+H: On defense first
+You are down 3. They have the ball with 2:40 left, and you have three timeouts.
+TABLE: What you do | You get the ball back with about
+| Use a timeout after each of their three plays | 2:15
+| Save two for your own drive | 1:05
+| Save all three | 0:20
+cap: Three runs that stay in bounds, then a punt. Our own arithmetic: 5 seconds per play, 40 seconds between plays, 10 for the punt, with the free stop at two minutes.
+Many fans hate this: "Now he has no timeouts for the drive!" Compare: 2:15 without timeouts, or 0:20 with three. The clock is the better treasure, because on offense you can stop it yourself with the sideline.
+T(rule) The order of value :: First on defense, when they burn the clock. Then in your own drive, after a catch in the middle. Never for 5 yards in the third quarter.
+H: Free stops
+You also get some for free:
+- The **two-minute warning** in each half. Call your timeouts so that they do not fall on top of it. At 2:08 the next play will bring the free stop anyway.
+- Incomplete passes.
+- Runs and catches that end out of bounds in the last five minutes of the game.
+- First downs do not stop the clock in the NFL. In college they do, near the end of each half.
+B: Timeouts a team had left at halftime | % of teams | None=36 | One=29 | Two=24 | Three=11
+cap: Computed from NFL games, 2021 to 2026.
+Two thirds of all teams go to the locker room with at least one unused timeout. Sometimes there was no use for it. Often somebody was asleep.
+Q: Third quarter, 9 minutes left, the play clock runs down to 1. You are at midfield on 1st & 10. What do you do? | Timeout, always | *Take the 5 yards and keep the timeout | Snap the ball to nobody :: 1st & 15 costs you about 0.3 points. The timeout can be worth a whole drive at the end.
+SPOT: The clock is running | head
+sit: 4 2:52 20-24 1&10 @38 to 3-1 def
+story: You are down 4. They have a first down on your 38. They will run the ball. All three of your timeouts are left. What now?
++ Timeout after this run, after the next, and then the two-minute warning helps :: You force a fourth down with two minutes or more on the clock.
+- Wait and see, use them on your own drive :: They burn 40 seconds after each play, and your drive starts with nothing on the clock.
+~ One now, the rest later :: Half of the right idea.
+C: Where does a timeout save the most time? | On your own offense | *On defense, when the leading team lets the clock run | At halftime :: About 40 seconds each.
+C: What does a delay of game cost you? | A down | *5 yards | A timeout :: Often cheaper than a timeout.
+C: You trail by 3, they have the ball with 2:40 left. When do you call your timeouts? | On your next drive | *After their plays, right now | Never :: More time beats more timeouts.
+C: How many NFL teams keep at least one timeout unused before halftime? | Almost none | *About two of three | All :: 64%.
+
+## run-half | The best two minutes of the first half | 6
+sum: One in three scores comes in the second quarter. Be on the right side of that.
+goals: Decide whether to attack before halftime | Plan the double dip | Avoid the gift
+L: It is 14 to 14 with 1:10 left in the half. Your ball on your own 25. Some coaches run twice and go inside. Others score. Which one are you?
+B: Touchdowns and field goals by quarter | % of all scores | 1st=19 | 2nd=32 | 3rd=20 | 4th=28
+cap: Computed from NFL games, 2021 to 2026.
+H: Is it worth trying?
+TABLE: Seconds left | Drives that scored
+| 20 to 40 | 23%
+| 40 to 60 | 36%
+| 60 to 120 | 37%
+cap: Computed from NFL drives that started between the own 15 and 45 in the last two minutes of the first half, 2021 to 2026.
+More than one in three with a minute left. And with timeouts it gets much better: with 40 to 60 seconds, teams with three timeouts scored almost 2 points on average, teams with none 0.8.
+H: Attack, but in steps
+You do not have to decide everything at once.
+1. First play: something safe that can gain 10 or more :: A draw, a screen, a throw to the sideline.
+2. If it gains 8 or more: go :: Now you are at the 35 or 40 and hurry.
+3. If it fails: let the clock run :: Another safe play, and you go inside. Nothing lost.
+4. Around their 35 you have a kick :: Do not take a sack now.
+T(warn) The gift :: The danger is the punt. Three incomplete passes take 18 seconds, and then the other team has the ball, timeouts and time. If you start deep in your own half with less than a minute, be careful with passes on first and second down.
+SIT: 2 1:10 14-14 1&10 @75 to 3-2 :: 1:10 left, three timeouts, and you get the ball after halftime. This is the double dip.
+H: On the other side
+They have the ball on their own 20, with 1:20 left and 3rd & 8. You have two timeouts. If you stop them here, a timeout gives **you** a drive before the half. Think of it before third down: "If they do not make it, timeout at once."
+Q: 0:55 left in the half, tied, your ball on your own 30, three timeouts. You also get the ball after halftime. What is the best plan? | Kneel, halftime is near | *Attack: a safe first play, then hurry if it works | A Hail Mary at once :: More than one in three of these drives score.
+H: The last five seconds
+- From their 45 or closer: a long kick or a throw to the end zone.
+- From further away: a kneel-down. A Hail Mary from your own 40 brings nothing but interceptions and sacks.
+- Never a "quick little throw" with 4 seconds left that does not score and does not leave time.
+C: How often do drives with about a minute left before halftime score? | Almost never | *More than one in three | Nearly always :: 36%.
+C: What is the double dip? | Two sauces | *Scoring at the end of the first half and again on the first drive after it | Two timeouts in a row :: The other offense watches for half an hour.
+C: What is the biggest danger when you attack before halftime? | You get tired | *Three quick failures that give the ball and time to the other team | The kicker is cold :: So start with something safe.
+C: They have 3rd & long in their own half with 1:15 left before halftime, and you have two timeouts. What do you prepare? | A long break | *A timeout right after a stop, to get your own chance | A blitz of eleven :: You win a whole drive.
+
+## run-kneel | The most beautiful play in football | 6
+sum: One step back, one knee down. Do the math and nobody can touch you.
+goals: Know when you can kneel it out | Slide down before the goal line | Know what the other team can still do
+L: The **kneel-down** gains minus one yard and wins the game. The quarterback takes the snap, touches the ground with a knee, and the clock keeps running. No risk of a fumble, no hits, only arithmetic.
+H: How long is a kneel?
+Each one takes about 3 seconds, and then up to 40 seconds run off before the next snap. In real NFL games it takes 38 seconds from kneel to kneel. If the other team has a timeout, that stop costs them one, and you get only the 3 seconds.
+TABLE: First kneel on | They have no timeouts | One | Two | Three
+| 1st down | 2:00 | 1:32 | 0:52 | 0:12
+| 2nd down | 1:29 | 0:49 | 0:09 | 0:09
+| 3rd down | 0:46 | 0:06 | 0:06 | 0:06
+cap: The most time you can kneel away when the clock is stopped before the first kneel. Our own arithmetic with 3 seconds per kneel and 40 between them. If the clock is running, add up to 40 seconds.
+Learn one line by heart: **first down, no timeouts, two minutes: over.**
+W: kneel
+H: A yard you do not want
+You lead by 2 with 1:40 left. They have no timeouts. Your runner breaks free, and nobody is in front of him. What should he do? **Go down on the 1.** With first down on the 1 you kneel three times, and it is over: 100%.
+If he scores, you lead by 9. That is also nearly won. But if you lead by 1 or 2 and score, some strange things can still happen: a kickoff return, a quick touchdown, an onside kick. Why roll the dice?
+T(tip) Tell them before the play :: Teams have a code word for this. It means: do not score, stay in bounds, go down. You have to say it before the snap. A runner who sees the open end zone forgets everything.
+SPOT: Break free | head
+sit: 4 1:51 23-21 2&4 @31 to 2-0
+story: You lead by 2 with 1:51 left. They have no timeouts. Your back will probably get the first down. What do you tell him?
++ Get the first down, then go down in bounds :: First down and no timeouts: you kneel, and the game is over.
+~ Score if you can :: You would lead by 9. Nearly won is less than won.
+- Run out of bounds after the first down :: That stops the clock for them.
+H: When it does not work yet
+You have 2nd down, they have two timeouts, 1:30 left. Kneeling burns almost nothing. Now you need one more first down. Run something safe, stay in bounds, hold the ball with both hands.
+And remember what each run is for: first it takes away a timeout, then it burns time.
+Q: You lead by 3, 1st & 10, 1:25 left. They have one timeout. Can you kneel it out? | No, one more first down is needed | *Yes: with one timeout you can burn up to 1:32 from first down | Only on their half of the field :: See the table, first row.
+C: How long does the clock run between two kneel-downs? | About 10 seconds | *About 40 seconds | A full minute :: In NFL games 38 on average.
+C: You lead by 2, they have no timeouts, 1:40 left. Your runner has a free way to the end zone. Best result? | A touchdown | *He goes down on the 1 with a first down | He runs out of bounds :: Three kneels and it is over.
+C: First down, they have no timeouts. From how much time can you kneel it out? | 1 minute | *2 minutes | 4 minutes :: Four snaps with 40 seconds between them.
+C: What do their timeouts do to your kneel-downs? | Nothing | *Each one saves them about 40 seconds | They cost you yards :: So you may need one more first down.
+
+## run-kicks | Kicking decisions | 6
+sum: Kickers decide a lot of games and get two minutes of attention per week. Not in this school.
+goals: Know field goal chances by distance and weather | Choose the spot | Plan returns, blocks and tricks
+L: Your drive stops on their 33. Is that a field goal? "Depends" is the right answer. On what?
+W: field-goal
+H: Distance, then weather
+TABLE: Kicks from | No wind or indoors | Wind of 8 to 14 mph
+| Up to 39 yards | 96% | 95%
+| 40 to 49 | 83% | 75%
+| 50 and more | 71% | 64%
+cap: Computed from NFL games, 2021 to 2026. 8 to 14 mph is about 13 to 23 km/h.
+Cold hurts too. Below 35 degrees Fahrenheit (2 °C) kicks from 40 to 49 yards go in 70% of the time. Above 60 (16 °C) it is 82%. A cold ball is a hard ball.
+Before the game the kicker tells you **his line** for today: "Going left to right I am good from the 35, the other way from the 31." Write both on the sheet.
+H: The spot
+- **Every 5 yards count once you are past 40.** Kicks from 40 to 44 yards go in 84% of the time, from 45 to 49 it is 76%, and from 55 to 59 it is 64%. One sack can cost you two of these steps.
+- **The middle of the field** makes short kicks a bit easier. For long ones it hardly matters.
+- **A miss costs field position.** The other team gets the ball where the kick was held, 7 yards behind the line. A missed 57-yard kick gives them the ball on their own 47.
+H: Icing the kicker
+The defense calls a timeout right before a decisive kick, so that the kicker gets nervous. Does it work?
+B: Late kicks to tie or win | % good | With a timeout just before=87 | Without=80
+cap: Computed from 302 kicks in the last two minutes or overtime with a tie or a deficit of up to 3 points, NFL 2021 to 2026. The iced kicks were 1.6 yards shorter on average.
+No sign that it helps. If you have a timeout and nothing else to use it for, go ahead. Just do not believe in it.
+H: Blocks, fakes and returns
+- Blocks are rare: about 2 of 100 field goals and fewer than 1 of 200 punts.
+- A **fake** works when they stop paying attention. You have to see on film that nobody watches the outside man. A fake "because it is time for one" is just a bad play.
+- On returns the first job is to **keep the ball**. A dropped punt is worth 4 points to the other team.
+Q: 4th & 7 on their 36, wind of 12 mph against you, second quarter, tied. The kick would be 53 yards. What do you do? | Kick, always | *Going for it or a punt inside the 10 are both real options now, the kick is under two thirds | Take a knee :: With wind it goes in about 64% of the time, and a miss puts them on their own 43.
+C: Your kick is 45 yards with 10 mph of wind. What is a fair guess? | 95% | *75% | 40% :: Without wind it would be 83%.
+C: Does icing the kicker work? | Yes, it cuts his chances in half | *The numbers show no effect | It is forbidden :: 87% good after a timeout, 80% without.
+C: You miss from 57 yards. Where do they get the ball? | On their 20 | *Around their own 47 | At the spot of your drive's start :: 7 yards behind the line of scrimmage.
+C: What does cold weather do to long kicks? | Nothing | *It lowers the chance clearly, 70% against 82% from 40 to 49 yards | It helps :: A cold ball does not fly.
+
+## run-challenges | The red flag | 5
+sum: Two flags, a timeout as a deposit, and ten seconds to decide.
+goals: Know what you can challenge | Judge if it is worth it | Trust the booth
+L: You are sure the receiver dropped it. The crowd is sure. The red flag is in your sock. Throw it?
+H: The rules in short
+- Two challenges per game. Win at least one, and you get a third.
+- You need a timeout. If you lose, it is gone.
+- Not after the two-minute warning of a half, and not in overtime. There the video room decides by itself.
+- Scores and turnovers are always checked anyway.
+- You can challenge facts, like a catch, a fumble, a foot on the line, the spot of the ball. Most penalties you cannot.
+- New in 2026: the head coach may name somebody on the staff who throws the flag instead.
+H: Will I win it?
+Since 2021 coaches won **47%** of their challenges. In 2025 and 2026 it is a bit more than half. So the average coach is about as good as a coin. Yet some challenges are nearly free wins, because the booth has already seen the replay.
+1. Did somebody in the booth see a clear picture? :: "I think so" is a no. The call on the field stands unless the video is clear.
+2. How much is it worth? :: A first down, 30 yards or a turnover: yes. Two yards on 1st & 10: no.
+3. What time is it? :: In the second half your timeouts are more valuable.
+TABLE: Play | Worth a flag?
+| A catch for 25 yards ruled incomplete, clear picture | Yes
+| A 4th & 1 spot that looks half a yard wrong | Only with a perfect camera angle. Spots are rarely changed.
+| Incomplete or not on 1st & 10 for 4 yards | No
+| Their long catch on 3rd down, his foot looked out | Yes, it takes 30 yards and a first down away
+T(tip) They hurry? Suspicious. :: If the offense rushes to the line after a close catch, they are afraid of the replay. Their hurry is a hint for you.
+Q: Third quarter. Your 7-yard catch on 2nd & 10 was ruled incomplete. The booth says: "Looks like a catch, 60 to 40." What do you do? | Throw the flag | *Keep it: small gain, unclear picture, and it could cost a timeout | Throw your headset :: You need a clear picture and a big gain.
+H: Losing well
+If you lose a challenge, say "my fault" and go on. If you win one, do not look at the camera. It never helps on the next play.
+C: What do you need to be allowed to challenge? | The other coach's consent | *A timeout | A lead :: It is your deposit.
+C: How often do coaches win their challenges? | About 20% | *About half | Almost always :: 47% since 2021.
+C: Two minutes before halftime you see a clear mistake. What can you do? | Throw the flag | *Nothing yourself, the video room looks at it on its own | Call the league :: After the two-minute warning coaches cannot challenge.
+C: Which one is the best challenge? | A 3-yard gain on first down | *A 30-yard catch that was clearly out of bounds | A holding call you did not like :: Big value, clear picture, and it can be reviewed.
+
+## run-overtime | Overtime | 6
+sum: One more period, new rules since 2025, and one good question at the coin toss.
+goals: Know the current rules | Choose ball or no ball | Change your fourth downs
+L: 24 to 24 after 60 minutes. Players lie on the grass, fans bite their hats, and you walk to the middle of the field for another coin toss.
+H: The rules
+TABLE: | Regular season | Playoffs
+| Length | One period of 10 minutes | Periods of 15 minutes until somebody wins
+| Possessions | Both teams get the ball once | The same
+| After that | The next score wins | The next score wins
+| Still level | The game is a tie | Play on
+| Timeouts | Two | Three per half
+| Challenges | None, the video room decides | None
+cap: NFL rules since 2025. One exception to "both get the ball": if the defense scores a safety on the first drive, it is over.
+W: overtime
+H: Do you want the ball first?
+Two good arguments:
+- **Ball first:** if both teams do the same, you also get the **third** drive, and then any score wins.
+- **Ball second:** you know exactly what you need. If they kicked a field goal, you play for a touchdown and use all four downs. If they failed, any three points win.
+What happened so far? In 29 overtime games in the 2025 and 2026 regular seasons the team with the first drive won 15, the other team 11, and 3 ended in a tie. That is far too few to prove anything.
+T(tip) The clock is a player :: Ten minutes are short. An average scoring drive takes 4 to 5 minutes. If the first team uses seven, the second has only three left. After two long drives the game can simply end in a tie.
+H: Fourth down gets braver
+Say they scored a touchdown first. Now you **must** score one as well. So 4th & 6 on your own 40 is no question any more: punting loses the game.
+And if you do score? Then comes the best question of the evening: kick, and the next score wins, with **them** on the ball. Or go for two and end it right here.
+X: Two points in overtime = 48.5% to win now, or a kick and then they get the ball :: After the kick any score wins, and the other team has the first chance ;; Teams score on about 4 of 10 drives, so whoever has the ball first wins about 6 times in 10 ;; That leaves you about 40% after the kick ;; Going for two gives you 48.5%, right now
+Q: Overtime. They had the ball first and kicked a field goal. You have 4th & 5 on their 28. What are your options? | Kick, and play on: the next score wins | *Both are possible: kick and play on, or go for the touchdown that wins at once | Punt :: A 45-yard kick ties it and gives them the ball. A first down keeps the winning touchdown alive.
+C: How long is overtime in the regular season? | 5 minutes | *10 minutes | 15 minutes :: One period, then it is a tie.
+C: The first team scores a touchdown in overtime. Is the game over? | Yes | *No, the other team still gets its drive | Only if the kick is good :: That is new since 2025 in the regular season.
+C: What is the advantage of the second drive? | The defense is tired | *You know what you need and can use all four downs | The field is shorter :: Information is worth a lot.
+C: And the advantage of the first drive? | Your players are warm | *If both do the same, you get the first drive in sudden death | More timeouts :: The third drive is the golden one.
+
+## run-ahead-behind | Ahead, behind, and in between | 6
+sum: The same team should play two different games, and know when to switch.
+goals: Change tempo with the score | Do it neither too early nor too late | Keep playing well with a lead
+L: Your team leads 24 to 10 in the third quarter. The TV expert says: "Now run the ball." You go from 24 points to a nervous 24 to 23. What went wrong?
+H: How safe is a lead?
+B: The leading team at the start of the 4th quarter wins | % | By 1 to 3=62 | By 4 to 7=72 | By 8 to 10=87 | By 11 to 14=93 | By 15 to 21=96
+cap: Computed from NFL games, 2021 to 2026.
+W: win-chance
+H: Ahead
+- **Third quarter:** keep playing exactly the football that gave you the lead. Points are still the best protection.
+- **Fourth quarter, more than 8 minutes:** the same plays, but slower. Snap the ball with 5 seconds on the play clock. That costs you nothing and burns 30 seconds a play.
+- **Last 5 minutes:** now runs get better, because every play that stays in bounds counts double.
+Teams that got the ball with 2 to 5 minutes left and a lead of 1 to 8 points won 82% of the time. They ran on 62% of the plays. On 3rd & 4 or more they still passed four times out of five. They knew: a first down is worth more than 40 seconds.
+T(warn) Conservative is a style, not a plan :: Run, run, pass, punt: you use two minutes and give them the ball. That is fine at 2:30. It is a disaster at 12:00.
+H: Behind
+TABLE: You are behind by | And there is left | Do this
+| 1 to 8 | More than 6 minutes | Play normally. One score is nothing.
+| 9 to 16 | More than 10 minutes | A bit faster, and more passes on early downs
+| 9 to 16 | 5 minutes | Hurry, use the sideline, go on 4th down almost everywhere
+| 17 or more | Fourth quarter | Everything: no huddle, deep shots, onside kicks
+Count in **scores**, not in points: 8 is one score, 9 to 16 is two, 17 to 24 is three. Then count the drives. Each team gets about one drive every five and a half minutes. If you need three scores and have three drives, you cannot punt any more.
+Q: You are down 10 with 5 minutes left, 4th & goal on their 3. What do you need? | Definitely the touchdown first | *Two scores: a touchdown and a field goal, in any order. The sure 3 points now are reasonable | A punt :: You need both anyway. From the 3 going for it is also fine, since a touchdown is harder to get later.
+H: The middle: a close game
+Level or within 3 points in the fourth quarter, everybody gets careful. That is your chance. The team that keeps passing on first down and goes for it on 4th & 2 while the other one waits collects small edges, and small edges decide close games.
+C: You lead by 10 with 11 minutes left. What is wise? | Run three times and punt | *Keep your normal offense, but let the play clock run down | Only deep passes :: Points and first downs still protect you best.
+C: 16 points behind is how many scores? | One | *Two | Three :: Two touchdowns with two-point tries.
+C: What did teams do on 3rd & 4 or longer when they protected a lead late? | Run every time | *Pass four times out of five | Punt at once :: The first down ends the game faster than the clock.
+C: About how many drives does each team have in the last 11 minutes? | Six | *Two | None :: One drive per team every five to six minutes.
+
+## run-staff | You are not alone | 5
+sum: Twenty assistants, two headsets, and one person who only watches the clock.
+goals: Know the people around you | Organize the talk on the headset | Prepare the sideline
+L: A head coach who does everything alone does everything a little too late. Here is your team behind the team.
+TABLE: Person | Where | What you get from them
+| Offensive coordinator | Booth or sideline | The plays
+| Defensive coordinator | Booth or sideline | The coverages and pressures
+| Special teams coordinator | Sideline | Kicks, punts, returns
+| Position coaches | Sideline | Eyes on their group: "He is limping."
+| Game management coach | Booth | 4th downs, timeouts, challenges, the clock
+| Quality control | Booth | Counting: formations, blitzes, who is where
+| Quarterbacks coach | Sideline | Calms the quarterback, or wakes him up
+cap: Every team is organized a bit differently.
+The view from the booth is much better: from above you see the coverage like in the pictures of this school. From the sideline you see knees and helmets.
+H: Talking on the headset
+Ten people on one line, 40 seconds between plays. It only works with rules:
+1. Facts first :: "Second and six, their 44, nickel."
+2. One voice at a time :: The coordinator speaks, the others wait for the gap.
+3. One advice per play :: "They have shown Cover 3 four times."
+4. No feelings :: "Unbelievable, what a call!" costs three seconds you do not have.
+H: The person with the chart
+Many teams have somebody whose only job is to say things like: "If this fails, go for it up to 3 yards." "Keep the timeout." "We can kneel after one more first down." This person has a chart, a clock and no emotions. If you take one idea from this school to your own team, take this one.
+T(tip) Your own booth :: Watching a game with friends? Give out the jobs. One counts safeties, one keeps the clock, one says before each fourth down what is right. In the Class page of this school you can vote on such moments together.
+H: The players
+And then there are 53 people who should believe in the plan. The best coaches explain **why**. "Block the corner" is an order. "Block the corner, because then the safety has to choose" is an idea, and a player with an idea finds a solution when things go wrong.
+Q: 12 seconds are left on the play clock, and three assistants speak at once. What was missing? | More headsets | *Rules: one voice, facts first | A louder head coach :: Decide on Friday who speaks when.
+C: Why do many coordinators sit in the booth? | It is warmer | *From above they see the whole field and every coverage | They are not allowed on the field :: And it is quieter.
+C: What does a game management coach do? | Buys the tickets | *Watches clock, timeouts and fourth downs | Trains the kickers :: A cool head with a chart.
+C: What belongs first on the headset? | Your opinion | *The facts: down, distance, spot, their group | A joke :: Then the coordinator can choose.
+C: Why explain the reason for a job to a player? | To fill the time | *He can find the right answer when something unexpected happens | The union demands it :: Orders end where surprises begin.
+
+## run-interview | Getting the job | 6
+sum: The last lesson. An owner, a glass of water, and seven questions.
+goals: Know what they will ask | Answer with a plan and a number | Go and get hired
+L: You know the downs, the coverages, the numbers and the clock. Now somebody has to give you a team. So you put on a jacket and sit down across from a general manager.
+H: What they really want to know
+1. What do you believe in? :: Two sentences. "We take away the big play and we go for it on 4th & short."
+2. Can you explain it? :: To an owner who has never drawn a route. Simple words win.
+3. What do you do when it goes wrong? :: Everybody has a plan for a 21 to 0 lead.
+4. Do you know why? :: Not only what you would call. Why it beats what they play.
+5. Can you say "I do not know"? :: They will ask something nobody can know. Honesty is the right answer.
+H: Good answers have three parts
+X: A good answer = the situation + the choice + the reason :: "3rd & 5, they play man coverage most of the time" ;; "So I call mesh or slants from a bunch" ;; "The defenders have to run through traffic, and the ball lands past the marker"
+TABLE: Question | Weak | Strong
+| "4th & 1 on your own 35?" | "I trust my gut." | "We go. A sneak works 8 times in 10, and the punt gives up more than a point."
+| "How do you stop their star?" | "We play harder." | "Two men on him on third down. Number two has to beat us."
+| "You are 2 and 5. What now?" | "We work harder." | "I look at how we lost. Turnovers and close games come back. Bad passing does not."
+| "Run or pass?" | "You have to run." | "Pass a bit more than half, and never so that you can guess it."
+H: Questions you should ask them
+- Who decides about the players?
+- How much time do I get?
+- Who sits in the booth with the chart?
+T(warn) Do not promise a championship :: 32 teams, one trophy. Promise a way of working, and then keep it.
+H: Your turn
+When you have passed the ten exams, the door opens under **You**: the interview. Seven questions from a general manager who has seen everything. Pass it, and you get a contract. It is worth exactly nothing, and you may frame it.
+Q: The owner asks: "Will your team win ten games next year?" What is the best answer? | "Yes, I guarantee it." | *"I can promise how we will work. In 17 games luck alone is worth about two of them." | "Ask me in January." :: Honest, and it shows that you know the numbers.
+C: What are the three parts of a good answer? | Joke, joke, handshake | *Situation, choice, reason | Yes, no, maybe :: The reason is what gets you hired.
+C: "How do you stop their star receiver?" Which answer is best? | "We want it more." | *"A second man over the top on third down, and we live with the rest." | "Nobody can stop him." :: A concrete idea with its price.
+C: The owner asks something you cannot know. What do you say? | A confident guess | *"I do not know. Here is how I would find out." | Nothing :: People who know their limits make better decisions.
+C: You start the season 2 and 5 with three lost close games. What do you look at first? | The record | *How you played, down by down | The jersey color :: The record hides a lot of luck.
+
+S: run-s1 | Two minutes forty | head | 2
+sit: 4 2:40 17-20 1&10 @60 to 3-1 def
+story: They lead by 3 and have a first down at their own 40. Three timeouts are in your pocket. They run for 3 yards, in bounds. What do you do?
++ Timeout at once, and again after the next plays :: You get the ball back with more than two minutes, and the free stop is still to come.
+- Keep all three for your own drive :: Then your drive will have about 20 seconds.
+~ Wait until second down is over :: You lose 40 seconds you will miss later.
+S: run-s2 | Before the half | head | 2
+sit: 2 0:58 10-14 1&10 @70 to 2-3
+story: You trail by 4, 58 seconds before halftime, on your own 30 with two timeouts. You also get the ball after the break. Your call?
++ Start with a safe play that can gain 10, then hurry if it works :: More than one in three of these drives score, and you get the next one as well.
+~ Straight into the hurry-up with deep throws :: Brave. Three incompletions give them the ball with 40 seconds.
+- Kneel and regroup :: You throw away a drive worth more than a point.
+S: run-s3 | Over or not over | head | 2
+sit: 4 1:30 21-17 1&10 @45 to 2-1
+story: You lead by 4, first down, 1:30 left, the clock is stopped. They have one timeout. What do you call?
++ Kneel :: With one timeout they can stop you once. From first down you burn up to 1:32. It is over.
+~ Three safe runs :: The same time, plus a small risk of a fumble for nothing.
+- A pass for a new first down :: You do not need one any more.
+S: run-s4 | The red flag | head | 1
+sit: 3 6:40 14-13 2&9 @61 to 2-3
+story: Your receiver caught a ball for 28 yards. The referee says he was out. The booth: "Both feet are in, we have two angles." What do you do?
++ Throw the flag :: Clear picture, big value. That is what the challenge is for.
+- Save it for later :: Better chances will not come.
+~ Call a timeout to look again :: You pay the timeout either way. Trust the two angles.
+S: run-s5 | Fifty-five yards | head | 3
+sit: 3 5:10 17-17 4&9 @38 to 3-3
+story: Tied in the third quarter, 4th & 9 on their 38. The kick would be 55 yards with some wind against you. What is your decision?
++ Punt high and short, or go for it with a good play. The kick is the weakest option :: Into the wind it is hardly better than a coin flip, and a miss puts them on their own 45.
+~ Kick it, he hit from 56 last week :: One kick is not a statistic.
+- Call a timeout to think about it :: Your answer should have been ready on third down.
+S: run-s6 | Overtime toss | head | 3
+story: Overtime in the regular season. Both offenses have scored on almost every drive tonight. You win the toss. What do you choose, and why?
++ Either is defensible. Kick, because you will know what you need and can go for two to end it :: With two hot offenses the second team can answer a touchdown with the winning two-point try.
+~ Take the ball, because you get the third drive :: A fair argument too. If the second team goes for two, there is no third drive.
+- Take the ball, because a touchdown wins at once :: That rule is gone since 2025.
+S: run-s7 | Up fourteen | head | 2
+sit: 3 8:20 24-10 1&10 @70 to 3-3
+story: You lead by 14 early in the third quarter. Your passing game has been great. The assistant says: "Now we only run." What do you say?
++ "We play the same football, just a little slower." :: There are more than 23 minutes left. That is four or five drives for them.
+- "Good idea, let us bring it home." :: Too early. You make your own offense worse for almost half of the game.
+~ "Run on first down, pass on third." :: You just became easy to read.
+S: run-s8 | Down on the one | head | 3
+sit: 4 1:44 26-24 1&10 @22 to 1-0
+story: You lead by 2, 1:44 left, they have no timeouts. You are about to hand the ball off on their 22. What do you tell the runner?
++ Nothing, because you kneel: first down, no timeouts, under two minutes :: You do not need a single yard any more.
+~ "If you are free, go down before the goal line." :: Clever. But why run at all?
+- "Score and finish them." :: A lead of 9 is great. A finished game is better.

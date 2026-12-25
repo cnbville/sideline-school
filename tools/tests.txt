@@ -1,0 +1,61 @@
+# The tests of the school. Part 1 is quick: GitHub runs it on every push (npm test), and a new version only goes out when it passes.
+# The other parts look closer. Run them after larger changes: npm run test:all, or tools/test.sh 3 for one part. What each test does is in README.md.
+# part name | command
+1 pages-desk-1 | node tools/t/pages.js desk --part=1/2
+1 pages-desk-2 | node tools/t/pages.js desk --part=2/2
+1 pages-phone-1 | node tools/t/pages.js phone --part=1/2
+1 pages-phone-2 | node tools/t/pages.js phone --part=2/2
+1 parts-1 | node tools/t/parts.js http://localhost:8099 1/2
+1 parts-2 | node tools/t/parts.js http://localhost:8099 2/2
+1 links | node tools/t/links.js
+1 class | node tools/t/class.js
+1 live-end | node tools/t/live.js end
+1 clicks | node tools/t/clicks.js 20 1
+1 game-full | node tools/monkey.js full 10
+1 game-phone | node tools/monkey.js two 10 phone
+1 odd | node tools/t/odd.js 10 1
+1 ask | node tools/t/ask.js
+1 online | node tools/t/online.js
+1 snaps | node tools/t/snaps.js 20
+2 boxes-air-1 | node tools/t/boxes.js air --part=1/3
+2 boxes-air-2 | node tools/t/boxes.js air --part=2/3
+2 boxes-air-3 | node tools/t/boxes.js air --part=3/3
+2 boxes-phone-1 | node tools/t/boxes.js phone --part=1/3
+2 boxes-phone-2 | node tools/t/boxes.js phone --part=2/3
+2 boxes-phone-3 | node tools/t/boxes.js phone --part=3/3
+2 pages-small-1 | node tools/t/pages.js small --part=1/2
+2 pages-small-2 | node tools/t/pages.js small --part=2/2
+2 pages-tablet-1 | node tools/t/pages.js tablet --part=1/2
+2 pages-tablet-2 | node tools/t/pages.js tablet --part=2/2
+2 cards | node tools/t/cards.js
+2 paper | node tools/t/paper.js
+2 back | node tools/t/back.js site
+2 back-phone | node tools/t/back.js site phone
+2 press | node tools/t/press.js site
+3 clicks-long | node tools/t/clicks.js 40 2
+3 clicks-phone | node tools/t/clicks.js 40 1 phone
+3 game-long | node tools/monkey.js full 25
+3 game-off | node tools/monkey.js off 20
+3 game-def | node tools/monkey.js def 20
+3 game-cup | node tools/monkey.js cup 20
+3 game-any | node tools/monkey.js any 20
+3 game-mirror | node tools/monkey.js mirror 20
+3 odd-long | node tools/t/odd.js 25 2
+3 playbook | node tools/t/playbook.js
+3 plan | node tools/t/plan.js
+3 habits | node tools/t/habits.js
+3 desk-app | node tools/t/desk.js
+4 season-both | node tools/t/season.js both 1
+4 season-off | node tools/t/season.js off 1
+4 season-phone | node tools/t/season.js def 1 phone
+4 live-play | node tools/t/live.js play
+4 live-away | node tools/t/live.js away
+4 live-look | node tools/t/live.js look
+4 live-time | node tools/t/live.js time
+4 live-one | node tools/t/live.js one
+4 live-bad | node tools/t/live.js bad
+4 new13-tools | node tools/t/new13.js old argument languages matching
+4 new13-rest | node tools/t/new13.js system course search news
+4 listen | node tools/t/listen.js site player
+4 listen-phone | node tools/t/listen.js site phone player
+4 listen-texts | node tools/t/listen.js site texts

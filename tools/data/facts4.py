@@ -1,0 +1,37 @@
+import pandas as pd, numpy as np
+pd.set_option('display.width',240); pd.set_option('display.max_columns',40); pd.set_option('display.max_rows',300); pd.set_option('display.float_format',lambda x:f'{x:.3f}')
+S=pd.read_pickle('nfl-data/S.pkl'); S['db']=S.qb_dropback==1; S['conv']=(S.first_down==1)|(S.touchdown==1)
+r=S[~S.db&(S.play_type=='run')&~S.is_trick_play].copy(); r['box']=r.defenders_in_box.fillna(r.n_defense_box).clip(4,10); r['succ']=r.epa>0; r['exp']=r.yards_gained>=10; r['stuff']=r.yards_gained<=0
+AG=dict(n=('epa','size'),epa=('epa','mean'),ypc=('yards_gained','mean'),med=('yards_gained','median'),succ=('succ','mean'),exp=('exp','mean'),stuff=('stuff','mean'))
+n=r[~r.is_qb_sneak&r.box.between(5,10)]
+print('box, 1st&10 only'); print(n[(n.down==1)&(n.ydstogo==10)&(n.yardline_100>20)].groupby('box').agg(**AG))
+print('box all'); print(n.groupby('box').agg(**AG))
+print('gap'); print(n.groupby(['run_gap']).agg(**AG)); print(n.groupby('run_location').agg(**AG))
+print('pers'); print(n[n.pers.isin(['11','12','21','13','22','10'])].groupby('pers').agg(**AG))
+print('form'); print(n.groupby('offense_formation').agg(**AG))
+print('sneak'); sn=r[r.is_qb_sneak]; print(len(sn), sn.yards_gained.mean(), sn[sn.ydstogo==1].conv.mean(), (sn.ydstogo==1).sum())
+q=S[(S.ydstogo==1)&S.down.isin([3,4])]; print('3rd/4th & 1: sneak',q[q.is_qb_sneak].conv.agg(['mean','size']).tolist(),'other run',q[~q.is_qb_sneak&~q.db].conv.agg(['mean','size']).tolist(),'pass',q[q.db].conv.agg(['mean','size']).tolist())
+q=S[(S.ydstogo==2)&S.down.isin([3,4])]; print('3rd/4th & 2: run',q[~q.db].conv.agg(['mean','size']).tolist(),'pass',q[q.db].conv.agg(['mean','size']).tolist())
+print('== tendencies: run rate by formation / personnel, 1st-2nd down')
+e=S[(S.down<=2)&(S.half_seconds_remaining>120)&(S.score_differential.abs()<=10)]
+print(e.groupby('offense_formation').db.agg(['mean','size'])); print(e.groupby('pers').db.agg(['mean','size']).sort_values('size',ascending=False).head(8))
+print(e[e.db].groupby('offense_formation').is_play_action.mean())
+print('ndb by pers'); print(pd.crosstab(S.pers[S.pers.isin(['11','12','21','13','22','10'])],S.ndb.clip(3,6),normalize='index'))
+print('box by pers 1st/2nd'); print(e.groupby('pers').defenders_in_box.mean().loc[['11','12','21','13','22','10']])
+print('formation use overall', S.offense_formation.value_counts(normalize=True).to_dict())
+print('dropback rate by down/dist'); print(S.groupby('b').db.mean() if 'b' in S else '')
+b=np.select([S.yardline_100<=2,S.yardline_100<=5,S.yardline_100<=10,S.yardline_100<=20],['1-2','3-5','6-10','11-20'],'field'); S['z']=b
+print(S.groupby(['z','db']).agg(n=('epa','size'),epa=('epa','mean'),td=('touchdown','mean'),ypp=('yards_gained','mean'),succ=('epa',lambda x:(x>0).mean())))
+w=S[(S.wp.between(.2,.8))&(S.half_seconds_remaining>120)]
+print('neutral db rate by down', w.groupby('down').db.mean().to_dict(), '1st&10', w[(w.down==1)&(w.ydstogo==10)].db.mean())
+print('1st&10 success', w[(w.down==1)&(w.ydstogo==10)].groupby('db').agg(epa=('epa','mean'),ypp=('yards_gained','mean'),succ=('epa',lambda x:(x>0).mean())))
+print('2nd&long 7+', w[(w.down==2)&(w.ydstogo>=7)].groupby('db').agg(epa=('epa','mean'),succ=('epa',lambda x:(x>0).mean()),n=('epa','size')))
+print('2nd&short 1-2', w[(w.down==2)&(w.ydstogo<=2)].groupby('db').agg(epa=('epa','mean'),succ=('epa',lambda x:(x>0).mean()),n=('epa','size')))
+print('mean dist on 3rd', S[S.down==3].ydstogo.mean(), 'after 1st&10 gain>=4 -> series success', S.series_success.mean())
+q=S[(S.down==1)&(S.ydstogo==10)].copy(); q['g']=pd.cut(q.yards_gained,[-99,-1,0,2,3,5,9,99]); print(q.groupby('g',observed=True).series_success.agg(['mean','size']))
+q=S[(S.down==2)].copy(); q['yb']=pd.cut(q.ydstogo,[0,2,4,6,8,10,15,99]); print('series success from 2nd&x'); print(q.groupby('yb',observed=True).series_success.agg(['mean','size']))
+q=S[(S.down==3)].copy(); q['yb']=pd.cut(q.ydstogo,[0,2,4,6,8,10,15,99]); print(q.groupby('yb',observed=True).series_success.agg(['mean','size']))
+print('hurry pass'); print('time to throw med', S.time_to_throw.median(), S.groupby('is_play_action').time_to_throw.mean().to_dict())
+d=S[S.db]; d=d.assign(pr=d.was_pressure); print('pressure', d.pr.mean()); print(d.groupby('pr').agg(epa=('epa','mean'),sack=('sack','mean'),n=('epa','size'),intr=('interception','mean'),comp=('complete_pass','mean')))
+print('sack yards', S[S.sack==1].yards_gained.mean(), 'scramble yds', S[S.qb_scramble==1].yards_gained.mean())
+print('under center PA vs gun PA'); print(d[d.down<=2].groupby(['offense_formation','is_play_action']).agg(n=('epa','size'),epa=('epa','mean'),ypp=('yards_gained','mean')))

@@ -1,0 +1,487 @@
+# systems | The great systems | Extra
+extra
+tagline: A hundred years of ideas, and which of them still win
+about: Every offense and defense you see on Sunday comes from somebody who had a problem and found an answer. This course follows the argument from 1906 to today, and at the end you build a system of your own.
+
+## sy-what | What a system is | 6
+sum: A language, a few ideas that belong together, and an answer for everything the other side can do.
+goals: Say what makes a pile of plays a system | See football as an argument between offense and defense | Know what to look for in every idea of this course
+L: Everybody has the same plays. You can draw all 43 plays of this school on one wall, and every team in the NFL runs most of them. So why do some teams look as if they know something the others do not?
+Because they do not have a list of plays. They have a **system**.
+H: Three things make a system
+1. A language :: One short call tells 11 men where to stand, what to do and when to change it.
+2. A few ideas that belong together :: Plays that begin the same way and end differently. If you stop the first one, you open the door for the second.
+3. Answers :: For every defense there is a next step that the players already know. Nobody has to invent anything on 3rd & 7.
+A list of 200 plays without those three things is a bag of tricks. Three runs and eight passes that fit together can win a championship.
+H: The long argument
+Football is an argument that has been going on for more than a century. One side finds something, it wins for a few years, everybody copies it, and then somebody on the other side finds the answer. Walk through it here. Do not try to remember the names yet.
+W: argument
+T(rule) Read every idea like this :: Who had the problem? What did they do about it? Who found the answer, and what did that cost? If you can say those three sentences, you understand the idea.
+H: Nothing ever dies
+Look at the direct snap of 1907: the ball goes past nobody and straight to the man who runs. Today you call it a quarterback run from the shotgun. The wishbone of 1968 leaves a man unblocked and makes him choose. Today you call it a zone read. Old ideas come back when defenses have forgotten how to stop them.
+That is the use of history for a coordinator. When you know why an idea went away, you know when it can come back.
+Q: A team has 200 plays. They come from ten different books and have nothing to do with each other. What is missing? | Nothing, more is better | *Ideas that belong together, and one language for them | Trick plays :: A play is worth more when another play looks just like it.
+C: What makes a system more than a list of plays? | Its size | *One language, ideas that fit together, and answers the players already know | A famous coach :: Those three. The famous coach usually comes afterwards.
+C: Why do old ideas come back? | Coaches are sentimental | *Defenses stop practicing against them, so they work again | The rules demand it :: Nobody can prepare for everything. What nobody has seen for ten years is new again.
+C: What is the best question to ask about any football idea? | Who is the best player in it? | *Which problem did it solve? | How old is it? :: Every idea was an answer. If you know the question, you know when to use it.
+
+## sy-wing-t | From the single wing to the T | 7
+sum: From a brawl in the mud to a man in motion: how the quarterback was invented.
+goals: Know what the forward pass changed | Tell the single wing from the T | Explain why speed beat strength in 1940
+L: In 1905, 18 people died playing football. The colleges met in New York, 62 of them, and decided to open the game up. The biggest change: from 1906 on, the ball may be thrown forward.
+The first legal one was thrown on September 5, 1906, by Bradbury Robinson of St. Louis: 20 yards, touchdown. Most teams hardly noticed. They went on running into each other.
+H: Everybody is a blocker
+Glenn "Pop" Warner coached the Carlisle Indian School. His players were lighter than the teams they met, so he needed a way to have more men at one spot than the other side. His answer was the **single wing**:
+F: {play:"swpower", call:"f62", tags:{QB:"TB",RB:"FB",FB:"QB",Z:"WB"}, hide:["zones"]} :: The single wing. Two linemen left of the center, four on the right. The ball is snapped straight to the tailback. The quarterback, QB, is a blocker. Press play.
+Count the men on the right side. There is nobody who only hands the ball over and watches: with the direct snap, all ten others can block. That is the whole idea: **more people at the point of attack**.
+It ruled football for thirty years. In the NFL, Pittsburgh was the last team to use it, until the early 1950s.
+H: The problem
+Everybody in the stadium could see where the play would go. You needed four yards and got them by being stronger. If you were not stronger, there was nothing else.
+H: The T: be there before they know
+In 1940, Clark Shaughnessy took over at Stanford. The year before, the team had won one game. He put the quarterback right behind the center, hands under him, and three backs in a row: a T.
+F: {play:"tdive", call:"f62", tags:{RB:"HB",Z:"HB"}, hide:["zones"]} :: The quick dive from the T. Three men start in three directions, and one of them has the ball. The halfback is through the line before anybody knows.
+Stanford won all its games and the Rose Bowl. In December of the same year the Chicago Bears used the same formation, with a man running sideways before the snap, in the NFL championship game. They beat Washington 73 to 0. No other NFL game has ever ended like that.
+Within ten years nearly everybody had changed. And the T had invented a new job: a man who gets every snap, fakes, hands off and throws. The **quarterback** as you know him.
+TABLE: | Single wing | T formation
+| The snap | Direct, through the air | From hand to hand
+| The idea | More blockers at one spot | Faster than they can react
+| The quarterback | Blocks | Touches every ball
+| Weakness | They see it coming | One blocker less
+T(tip) What is left today :: The direct snap lives on in the shotgun and in every quarterback run. The T lives on whenever a quarterback stands under center and turns his back to the defense for a fake.
+Q: Why did the single wing have one blocker more than the T? | It had 12 men | *The man who got the snap ran with it himself, nobody had to hand the ball over | The linemen were bigger :: That is still the argument for quarterback runs today: ten blockers instead of nine.
+C: What made the T so hard to defend in 1940? | Bigger linemen | *Speed and fakes: three backs started, and nobody knew who had the ball | Long passes :: The runner was through the line before the defense had found him.
+C: What did the quarterback do in the single wing? | He threw every pass | *He mostly blocked | He called the plays from the bench :: The tailback got the snap. The word quarterback meant something else then.
+C: When did the forward pass become legal? | 1869 | *1906 | 1940 :: After the deadly season of 1905 the game had to become more open.
+
+## sy-sweep | One play, a thousand times | 6
+sum: Vince Lombardi built five championships on a play that everybody knew was coming.
+goals: Know how the power sweep works | See what "run to daylight" means | Understand why few plays can beat many
+L: When Vince Lombardi came to Green Bay in 1959, the team had just won one game in a whole season. The first play he taught them was a run to the outside, and he never stopped teaching it.
+F: {play:"sweep", call:"c3", base:"base", hide:["zones"]} :: The power sweep. Both guards leave their places and run in front of the ball. The fullback blocks the end. The halfback follows and looks for grass.
+The Packers ran it at the start of practice and at the end of practice. Every team in the league knew it. By one estimate it gained 8.3 yards a try in the first three seasons. Under Lombardi they won five NFL championships, and the first two Super Bowls.
+H: What is so good about it?
+- **It attacks a whole side**, from the tight end to the sideline.
+- **Two of the biggest men lead.** A cornerback who sees two guards coming has a bad evening.
+- **It has no fixed hole.** The tight end blocks his man whichever way that man wants to go. If the man goes outside, the runner cuts inside of him. If he goes inside, the runner goes around.
+That last point changed football. Lombardi called it **running to daylight**: the defender chooses, and the runner goes where he is not. Every zone run of today works like that.
+H: Answers inside one play
+Because they had one play, they had time to solve everything that could happen to it. The end crashes inside? The fullback has a rule for it. The linebacker runs over the top? The guard has a rule for that. The defense cheats to the sideline? The same start, and the halfback throws.
+X: Repeats per play in a week = 160 snaps in practice / plays in the plan :: 160 / 80 plays = 2 tries each ;; 160 / 20 plays = 8 tries each ;; the team with 20 plays has seen every problem before Sunday
+T(rule) Depth before width :: Three plays with five answers each beat fifteen plays with one answer. Write that on your own call sheet.
+Q: The defense knows the sweep is coming. Why can it still work? | It is a secret who gets the ball | *The runner reacts to what the defenders do, so there is no single right answer for them | The guards are faster than linebackers :: Take away the outside, and the hole is inside.
+C: What does "run to daylight" mean? | Run only in the afternoon | *The runner goes where the block opens a gap instead of to a fixed hole | Always run to the sideline :: The blocker lets the defender choose, and the runner makes him wrong.
+C: Who leads the way on the power sweep? | The quarterback | *Both guards | Two tight ends :: They pull, which means they leave their places and run in front of the ball.
+C: You have four practices before the game. Which plan fits Lombardi's idea? | 90 plays once each | *20 plays, each against everything they may meet | One play, and hope :: Few plays, and an answer to every problem.
+
+## sy-deep | Stretch the whole field | 7
+sum: Sid Gillman and Don Coryell made defenses guard every yard of it, long and wide.
+goals: Understand vertical stretch | Read a route number | Know why a deep threat helps the short game
+L: The field is 53 yards wide and, from the snap to the end zone, as long as it gets. Until 1960 most teams used a strip in the middle. Sid Gillman, coach of the Chargers, asked a simple question: why do we not make them defend all of it?
+H: Gillman: geometry and film
+Gillman's family owned a movie theater. He worked there, cut the football scenes out of the newsreels and studied them at home. He became the first coach who watched film the way everybody does today. What he saw was space.
+- Send receivers to spots, timed to the steps of the quarterback.
+- Make the defense cover the deep ball on every play, even if you never throw it.
+- What opens underneath is a gift.
+In the 1963 championship game of the American Football League, his Chargers beat Boston 51 to 10.
+F: {play:"verts", call:"c3"} :: Four men go deep, and three men have the deep zones. The defense has to be right four times.
+H: Coryell: the same, faster
+Don Coryell took the idea and turned it up. From 1978 to 1983 his Chargers led the NFL in passing yards six years in a row. Two things had changed:
+1. The rules :: From 1978 on, a defender may touch a receiver only within five yards of the line, and linemen may block with open hands. The year before, teams had scored 17.2 points a game, the fewest since 1942.
+2. The tight end :: Kellen Winslow was too fast for linebackers and too big for cornerbacks. Coryell put him wide, in the slot and in motion. Every fast tight end of today is his grandchild.
+H: Numbers instead of words
+In Gillman's and Coryell's language every route has a digit. Three digits, and three receivers know what to do.
+W: route-tree
+Try it: "**6 8 9**" means the first man runs a dig, the second a post, the third a go. The numbers are a little different from team to team. The odd ones usually break to the sideline, the even ones to the middle.
+F: {play:"dagger", call:"c3"} :: Dagger. The slot runs straight up the field and takes the safety with him. The man outside runs a 6 into the hole. First the threat, then the gift.
+B: How deep the ball flies on an average NFL pass | yards | 2006=8.5 | 2010=8.5 | 2014=8.4 | 2018=8.1 | 2022=7.8 | 2026=7.9
+cap: Air yards per attempt, computed from NFL play-by-play (nflverse). Regular season; 2026 up to week 15.
+The deep ball has become a little rarer, and the threat is still the reason why the short ball works. Joe Gibbs took this system to Washington and won three Super Bowls with it. Dallas won two in a row with it in the 1990s.
+T(warn) The price :: Deep routes need time. Seven steps back, three seconds, and only five or six men to block. That is where the defense went to work. You will meet Buddy Ryan in lesson 10.
+Q: You never complete a deep pass in the first half. Why can the deep routes still have been worth it? | They tire out the quarterback | *The safeties stay deep, and the throws in front of them get easier | They do not count as plays :: A threat works even when it is not carried out. But now and then you have to throw it, or nobody believes you.
+C: What does a digit mean in the Coryell language? | The number on the shirt | *A route | The yards to go :: One digit a receiver. "689" gives three men their routes.
+C: Which rule change of 1978 helped the passing game? | Forward passes became legal | *Defenders may touch receivers only in the first five yards | A touchdown became worth six points :: And linemen were allowed to block with open hands.
+C: What was new about Kellen Winslow? | He was the first quarterback who ran | *A tight end who ran the routes of a wide receiver | He played offense and defense :: Too fast for the one, too big for the other: a matchup problem.
+
+## sy-short | Short and on time | 8
+sum: Bill Walsh had a quarterback with a weak arm. The answer became the most copied offense in the world.
+goals: Know where the West Coast offense comes from | Tie routes to steps | Write a script for the first 15 plays
+L: In 1970 the Cincinnati Bengals lost their young quarterback with the golden arm. His backup, Virgil Carter, could not throw far. He was smart, he was accurate, and he could move. His assistant coach Bill Walsh had a few weeks to build something for that.
+H: The idea
+If he cannot throw over them, throw in front of them, before they get there. A pass of 6 yards to a man who can run is a long handoff.
+F: {play:"curlflat", call:"c3"} :: One defender has to guard two men. If he goes out to the flat, throw the curl. If he stays, throw the flat. The ball is gone before the rush arrives.
+In 1971 Carter completed a higher share of his passes than anybody else in the league. Walsh took the idea to San Francisco in 1979 and won three Super Bowls in ten years.
+H: Four rules
+1. The feet tell the time :: Three steps: throw. Five steps: throw. Every route is as long as the drop. If the first man is covered, one hitch, next man.
+2. Throw to a spot, on time :: The ball leaves before the receiver turns around.
+3. Hit him in stride :: A pass at the chest of a running man is worth more than one at his hip. Half of the yards come after the catch.
+4. Everybody gets the ball :: Backs and tight ends catch as many passes as the stars outside.
+F: {play:"texas", call:"t2"} :: Texas. The back runs at the sideline and cuts back inside. The tight end has taken the linebacker with him. A five-yard throw, and nobody is in front of him.
+H: The script
+Walsh also hated deciding things in panic. So he decided on Thursday. He wrote down the first 15 plays of the game, sometimes 25, and called them in that order.
+- You see how they line up against each formation, before you need to know it.
+- The players know what comes, so they sleep better.
+- The opponent cannot guess from down and distance.
+Third downs and the goal line had lists of their own. A script is for the normal downs.
+B: Completed passes in the NFL | percent | 2006=60 | 2010=61 | 2014=63 | 2018=65 | 2022=64 | 2026=64
+cap: Regular season, computed from NFL play-by-play (nflverse). 2026 up to week 15.
+B: Intercepted passes in the NFL | percent | 2006=3.2 | 2010=3.0 | 2014=2.5 | 2018=2.4 | 2022=2.3 | 2026=2.3
+cap: The same source. Short passes on time are caught more often and stolen less often. The whole league plays that way now.
+T(ex) A name by accident :: "West Coast offense" first meant the deep passing game of the Chargers. A reporter hung it on Walsh's team, and it stuck. The offense was born in Ohio.
+T(warn) The answer :: Short routes need free releases. Cornerbacks who jam the receiver at the line destroy the timing: three steps, and nobody is where he should be. Or two safeties stay deep and five men sit on the short throws. You will meet that one in lesson 11.
+Q: Your quarterback is accurate but cannot throw far. What do you build? | Long passes, so he learns it | *Quick throws timed to his steps, with yards after the catch | Only runs :: That is how it began. The system followed the man, not the other way round.
+C: Why did Walsh script the first 15 plays? | He forgot them otherwise | *To see how the defense reacts and to decide without pressure | The league wanted it :: Calm decisions on Thursday, and information on Sunday.
+C: Where was the West Coast offense born? | San Francisco | *Cincinnati | Los Angeles :: Walsh was an assistant there from 1968 to 1975.
+C: What does a quarterback do in this offense when the first man is covered? | He runs | *One small hitch step, then he throws to the next man in the order | He waits until the first man is open :: The feet go from man to man.
+C: What disturbs the timing most? | A loud stadium | *A cornerback who holds the receiver up at the line | Rain :: If the receiver is late, the whole clock is wrong.
+
+## sy-words | One play, three languages | 6
+sum: How to tell 11 men what to do in five seconds, and what each way of saying it costs.
+goals: Know the three families of play calls | Compare a long call with one word | Choose a language for your team
+L: You have 40 seconds between two plays. The call goes from you to the quarterback, from him to ten others, and then somebody has to read the defense. Every word costs time.
+Three big families have grown over the years. Take one play and listen to it in all three:
+W: languages
+H: Numbers
+**Coryell:** the digits say who runs which route. A new receiver learns ten routes and can play on Sunday. The weak spot: backs and slot receivers do not fit into three digits, so words come on top.
+H: Sentences
+**West Coast:** everything is said. Formation, motion, protection, and then the routes one after the other. Nobody has to guess, and any combination is possible. Some calls have 15 words. Try that in a loud stadium with the clock at 9.
+H: One word
+**Erhardt-Perkins:** Ron Erhardt and Ray Perkins coached in New England in the 1970s. They gave each idea one name. In the Patriots' book "ghost" meant: the outside man goes deep, the next one breaks outside at 8 yards, the inside one runs to the flat. "Tosser" meant two slants.
+The trick: the name belongs to the **spot**, not to the man. Whoever stands outside goes deep, be it a receiver, a tight end or a back. So you can show the same idea from ten formations, and for the quarterback nothing changes. Charlie Weis said it like this: "You get different looks without changing his reads."
+TABLE: | Numbers | Sentences | One word
+| Said in the huddle | Middle | Long | Short
+| What a man must learn | Ten routes | Listen well | Every spot in every idea
+| Without a huddle | Possible | Hard | Easy
+| New player | Fast | Fast | Slow
+T(rule) There is no free lunch :: A short call moves the work from the huddle to the classroom. A long call moves it back. Choose by what your players are good at.
+Q: You want to play without a huddle and wear the defense out. Which language helps most? | Sentences | *One word for each idea | It makes no difference :: One word, everybody runs to his place, snap.
+C: In the one-word language, who runs the deep route of "ghost"? | Always the same star | *Whoever stands outside | The tight end :: The job belongs to the spot.
+C: What is the price of short calls? | None | *Every player has to know every spot in every idea | They are easier to steal :: The work has to be done before Sunday.
+C: What did Charlie Weis like about it? | The defense sees different looks while the quarterback reads the same thing | *Exactly that: new pictures for them, the same reads for him | It has more plays :: New for the defense, old for the quarterback.
+
+## sy-wide-open | Four receivers, few plays | 7
+sum: From a high school in Ohio to the NFL: the run and shoot and the Air Raid.
+goals: Know what an option route is | Understand why the Air Raid has so few plays | See what wide splits do
+L: Two ideas came from people nobody had heard of, at schools nobody had heard of. Both began with the same thought: spread them out and throw. What they did next was opposite.
+H: Run and shoot: one play, many endings
+Tiger Ellison was a high school coach. Mouse Davis took his idea to Portland State and then to the pros. Four receivers, one back, nobody else. And the routes are not fixed: the receiver reads the defender while he runs.
+- He is behind me? I turn around.
+- He is close to me? I run past him.
+- Nobody in the middle? I go there.
+The quarterback reads the same defender at the same moment. If both see the same thing, it cannot be stopped. If one sees something else, it is an interception.
+F: {form:"spread", call:"c3", routes:{X:"go",H:"curl@10",Y:"seam",Z:"go"}} :: One play. The four men may still change their routes, depending on what they see after six steps.
+Houston played it from 1987 to 1994, Detroit from 1989, Atlanta from 1991. They threw for huge numbers. Then came trouble: with only five blockers and no tight end, a good pass rush was enough. And near the goal line, where four receivers have no room, there was no plan B.
+D: Option route = A route with two or three endings. The receiver picks one after reading the defender.
+H: Air Raid: few plays, a thousand tries
+Hal Mumme and Mike Leach started at Iowa Wesleyan at the end of the 1980s. Their idea was the opposite: the routes are fixed and simple, and there are very few of them. They ran them again and again, every day, from the same formations.
+1. Mesh :: Two men cross in the middle.
+2. Four verticals :: And the receiver may stop when he is not past his man.
+3. Y cross :: The tight end runs all the way across.
+4. A few screens and a draw :: To slow down the rush.
+F: {play:"mesh", call:"c1"} :: Mesh against man to man. Two defenders run into each other. The Air Raid practiced this play every single day.
+Two more things looked odd and turned out to be smart. The linemen stand up to a yard apart, so the rushers have a longer way. And there is no huddle: 65 to 75% passes, one after the other, until the defense cannot breathe.
+T(ex) Where it is now :: Teams in the NFL do not play it whole. But mesh, four verticals and Y cross are in every playbook, also in the Library of this school.
+T(rule) Two ways to be simple :: Many answers inside one play, or few plays with fixed answers. Both work. What does not work is many plays with many answers.
+Q: A receiver may choose between two routes. What is the danger? | He gets tired | *He and the quarterback may read it differently | It is against the rules :: Two men, one picture. That needs hundreds of repetitions.
+C: What is an option route? | A route for the option play | *A route whose ending the receiver chooses while he runs | A route the quarterback calls at the line :: He reads the defender, and so does the quarterback.
+C: Why does the Air Raid have so few plays? | The coaches were lazy | *So that every play can be repeated until it works against everything | The rules limit them :: Repetition is the system.
+C: What do wide gaps between the linemen do? | They help the run fake | *The pass rushers start farther away from the quarterback | They hide the center :: A yard here and a yard there is half a second.
+C: What made the run and shoot hard to live with in the NFL? | It was too slow | *Only five blockers, and no room for four receivers near the goal line | Nobody could catch :: Pressure and the red zone found the weak spots.
+
+## sy-option | Make one man wrong | 8
+sum: Leave a defender unblocked on purpose and let him choose. He will choose wrong.
+goals: Explain the triple option | Know how it became the zone read | See what a run-pass option does to a linebacker
+L: You have 11 men, they have 11 men. Your runner cannot block, and your quarterback does not either. So they always have more tacklers than you have blockers. How do you win that count?
+You do not block one of them. You **read** him.
+H: The triple option
+In 1968 Emory Bellard, an assistant coach at Texas, put a fullback right behind the quarterback and two halfbacks behind him. From above it looks like a wishbone.
+F: {play:"triple", call:"f52", tags:{RB:"HB",Z:"HB"}, hide:["zones"]} :: The triple option. First choice: give the ball to the fullback. Second: keep it. Third: pitch it to the halfback outside.
+1. Look at the first unblocked man :: He attacks the fullback? Pull the ball out. He does not? Give it.
+2. Look at the second unblocked man :: He comes at you? Pitch the ball to the halfback. He stays wide? Turn up the field yourself.
+Two defenders are never blocked, and both are out of the play. The first two games went wrong. Then Texas won 30 in a row and two national titles. In 1971 Oklahoma ran for 472 yards a game with it.
+The NFL never took it over. There the quarterback is the most expensive man of the team, and the option gets him hit on every play.
+H: Zone read: the same thought from the shotgun
+In 1991, at tiny Glenville State, a quarterback dropped the handoff in practice, saw the end chasing the runner, and ran to where the end had been. The coach, Rich Rodriguez, asked him why he did that. Then he put it into the playbook.
+F: {play:"read", call:"c3"} :: The zone read. The line blocks everybody but the end on the left. If he runs after the back, the quarterback keeps the ball and goes where he came from.
+B: Zone read runs in the NFL | runs a season | 2006=75 | 2014=1009
+cap: Published by PFF in 2020.
+H: RPO: the third choice is a pass
+Put a slant behind the linebacker, and you can read him too. He steps up against the run? Throw behind him. He stays? Hand it off. The linemen block a run in both cases. Philadelphia won the Super Bowl of the 2017 season with a lot of that.
+F: {play:"glance", call:"load"} :: The run-pass option. Eight men against the run, so somebody is missing behind them. The quarterback looks at one linebacker and throws where he left.
+Between 2022 and 2026 teams used such a play on about 5 snaps in 100.
+D: Read man = The defender nobody blocks. What he does decides who gets the ball.
+T(warn) The defense reads too :: A clever end does not choose at once. He stays in the middle, "slow plays" it and waits for help. Or the defense changes jobs: the end takes the runner, and a linebacker is already waiting for the quarterback. That is called a **scrape**.
+Q: On a zone read the unblocked end runs hard after the running back. What does the quarterback do? | Hands the ball off | *Keeps it and runs to the place the end has left | Throws it away :: The man who moves makes himself wrong.
+C: How does the option win the count of blockers against tacklers? | It uses six linemen | *It leaves one or two defenders unblocked and makes them wrong by reading them | It runs away from everybody :: A man you read is a man you do not have to block.
+C: Why did the triple option not take over in the NFL? | It is forbidden | *The quarterback is hit too often | It gains nothing :: You do not build an offense that lets them hit your most expensive man 20 times.
+C: What does the quarterback read on a run-pass option? | The cornerback on the other side | *One linebacker or safety who has to choose between run and pass | The referee :: He cannot be in two places.
+C: What is a scrape? | An injury | *End and linebacker trade their jobs, so that the quarterback runs into a free man | A blocked pass :: The answer to the zone read.
+
+## sy-zone | The run that looks like a pass | 7
+sum: One run to the outside, one fake that looks the same, and half of the league copies it.
+goals: Know the pair of wide zone and bootleg | See why the quarterback is back under center | Use motion with a purpose
+L: In 1995 Mike Shanahan came to Denver, and with him Alex Gibbs, who taught the offensive line. They had an old idea: do not push them back. Make them run sideways.
+F: {play:"oz", call:"c3"} :: Outside zone. All five linemen take the same step to the right. The defense has to run with them, and somewhere a crack opens. The back makes one cut and goes.
+The linemen were small for the league, and quick. Everybody who came through the backfield seemed to gain 1,000 yards. Denver won two Super Bowls.
+H: The other half of it
+Now look at the same first second, and at something completely different:
+F: {play:"boot", call:"c3"} :: The bootleg. The same step, the same fake, the whole defense runs to the right. The quarterback turns around and has the other side for himself, with three receivers at three depths.
+Each play protects the other. If the end on the far side chases the run, there is nobody to stop the quarterback. If he waits for the quarterback, there is one tackler less against the run. **He is wrong either way**, and nobody blocks him. You know that thought from the last lesson.
+Then come the grandchildren: the tight end who blocks and sneaks out the other side, and two deep crossing routes behind linebackers who are running the wrong way.
+F: {play:"leak", call:"c1"} :: Leak. Everything goes to the right. The tight end blocks, waits, and is alone on the left.
+H: The family
+Shanahan's son Kyle, Sean McVay and Matt LaFleur all worked on one coaching staff in Washington in 2013. So did other later head coaches. Today a good part of the league plays some version of this. What they added is **motion**: somebody runs before or during the snap, so that the linebackers have one more thing to look at.
+B: Plays with a man in motion | percent | 2022=38 | 2023=45 | 2024=49 | 2025=55 | 2026=58
+cap: Runs and passes, regular season. Charting by FTN Data via nflverse, computed by the school. 2026 up to week 15.
+H: Under center again
+A fake works best when the quarterback turns his back and nobody sees the ball. From the shotgun that is hard. Look at what happened to the shotgun:
+B: Plays from the shotgun or pistol | percent | 2006=20 | 2010=38 | 2014=61 | 2018=64 | 2022=68 | 2023=72 | 2024=71 | 2025=66 | 2026=63
+cap: Regular season, computed from NFL play-by-play (nflverse).
+For 17 years it climbed. Then it turned around. When a quarterback drops back from under center today, about 4 out of 5 times it is after a fake run.
+T(tip) Look for pairs :: Take any run you like and ask: which pass begins with the same first second? If you have no answer, the run is only half a play.
+Q: They have stopped your outside zone three times. The end on the far side chases the back every time. What now? | The same run, harder | *Bootleg to his side | A deep drop from the shotgun :: He has told you that nobody is at home over there.
+C: What do the linemen do on outside zone? | Push straight ahead | *All step sideways together and stretch the defense | Pull to the other side :: The crack comes by itself, and the back takes it with one cut.
+C: Why do run and bootleg protect each other? | They use the same players | *They look the same in the first second, so the defender on the far side is wrong either way | The bootleg is faster :: Chase the run and the quarterback is free. Stay, and the run has one tackler less.
+C: What has happened to the shotgun since 2023? | It is used on every play | *It is used less often, because fakes work better from under center | It was forbidden :: From 72% down to 63% in 2026.
+C: What does motion do to a linebacker? | Nothing | *It gives him one more thing to look at and sometimes a new job in the last second | It makes him tired :: And it shows the quarterback whether the defense plays man or zone.
+
+## sy-fronts | Fronts: five, four, three, six | 8
+sum: How the men at the line moved back one by one, and then all came forward again.
+goals: Know the 5-2, the 4-3, the 3-4 and the 46 | See which question each one answers | Know what each one gives away
+L: Now the other side of the argument. A front is a simple question: how many big men stand at the line, and who stands behind them? Every answer in history was forced by an offense.
+H: 5-2: against the T
+When the T came with its fakes and passes, six or seven men at the line were too many. Around 1950 the good defenses played with five in front, two linebackers over the ends, and four men deep.
+F: {form:"tform", call:"f52", view:"near", norush:true, hide:["zones"], tags:{RB:"HB",Z:"HB"}} :: The 5-2. The man over the center is called the middle guard. Behind him there is nobody, and offenses threw the ball exactly there.
+H: 4-3: the middle guard takes a step back
+Some middle guards got tired of standing in the wrong place. They stepped back from the line and could suddenly do both: stop the run and get into the way of the short pass. In 1956 Tom Landry, who ran the defense of the New York Giants, was the first to make it his normal front. A year later nearly everybody had it.
+F: {form:"split", call:"c3", base:"base", view:"near", norush:true, hide:["zones"]} :: The 4-3. Four linemen, three linebackers. The one in the middle, M, sees everything.
+The **middle linebacker** became the star of the defense and the man who calls the signals.
+H: 3-4: who is the fourth?
+Bud Wilkinson had played something like it at Oklahoma in the 1940s. In 1974 Chuck Fairbanks brought it to New England as the everyday defense. Three linemen, four linebackers. On most plays four men rush, but **which linebacker is the fourth?** The offense has to find out after the snap.
+F: {form:"single", call:"c3", odd:true, view:"near", hide:["zones"]} :: The 3-4. The nose stands on the center. J and S stand outside, on their feet. One of them comes, or both, or neither.
+H: 46: all of them
+In Chicago, Buddy Ryan had seen enough long passes. His question was: what if there is no time to throw? He put a lineman on each guard and one on the center, two linebackers next to each other over the tight end, and a safety close to the line. The name is the shirt number of that safety, Doug Plank.
+F: {form:"split", call:"f46", view:"near"} :: The 46. Every lineman in the middle has a man on his nose, so nobody can help anybody. Six stand on the line, eight are close. Some come, some do not.
+In 1985 Chicago lost one game and won the Super Bowl. The one loss came against Miami and Dan Marino, who had the fastest release in the league. That was the answer already: throw quickly, and spread them out. With three or four receivers on the field, the two linebackers over the tight end have nobody to stand over.
+TABLE: Front | Answers | Gives away
+| 5-2 | The T and its fakes | The short middle
+| 4-3 | Run and short pass at once | Four rushers, and everybody knows which
+| 3-4 | "Who is the fourth?" | Three big men have to hold the line
+| 46 | Seven-step drops | One against one outside, quick throws
+H: And today?
+Two men left the front again. On about 7 snaps out of 10 there are five or more defensive backs on the field, and "4-3 or 3-4" is a question for a few plays a game. What stayed is the thought behind each front. A coordinator uses all four, on the same afternoon.
+F: {form:"gun22", call:"c4", view:"near", norush:true, hide:["zones"]} :: The normal picture of today: four in front, two linebackers, five defensive backs.
+Q: They line up with six men on the line, and both cornerbacks stand close to your receivers. What do you call? | A deep drop with four long routes | *A quick throw, three steps, from a spread formation | A slow counter run :: They have bet that you need time. Do not need it.
+C: Which hole did the 4-3 close? | The deep middle | *The short middle behind the line | The sideline :: The middle guard stepped back and could cover it.
+C: What is the main advantage of the 3-4? | More weight | *The offense does not know who the fourth rusher will be | More cornerbacks :: Four linebackers, and any of them may come.
+C: Where does the name 46 come from? | Four linemen and six linebackers | *The shirt number of safety Doug Plank | The year 1946 :: It has nothing to do with counting men.
+C: What did Miami show in 1985? | You need a bigger line | *A quick release beats the pressure | You have to run against it :: The ball was gone before they arrived.
+
+## sy-coverage | Coverages with a name | 8
+sum: Pittsburgh, Tampa, Seattle, Cleveland: four cities, four ideas about who guards the deep ball.
+goals: Know what Tampa 2 adds to Cover 2 | Explain the Seattle version of Cover 3 | Know why zones began to match
+L: When the rules of 1978 freed the receivers, the men behind the line had to think. Man to man was getting harder every year. So the next forty years of defense are mostly the story of better zones.
+H: Pittsburgh and Tampa: two deep, and a third one coming
+In the 1970s Pittsburgh played with two safeties deep and five men underneath. It has one hole that every offense knows: the deep middle, between the safeties. Coach Bud Carson had an answer because he had Jack Lambert, a middle linebacker who could run.
+F: {form:"gun22", call:"c2"} :: Cover 2. Two men share the deep field. The cornerbacks jam and stay short. The hole is in the middle.
+In 1996 Tony Dungy and Monte Kiffin brought it to Tampa Bay, with a fast linebacker and an even faster line. Dungy, who had played in Pittsburgh, said about it: "I changed very little."
+F: {form:"gun22", call:"t2"} :: Tampa 2. M runs into the hole while the play develops. Now it is three deep for the price of two. Look at the space he leaves in front of him.
+Four men rush, seven watch the quarterback, everybody runs to the ball. Tampa won the Super Bowl of the 2002 season with it.
+T(tip) What hurts it :: The middle in front of the linebacker. Send a tight end deep to pull him along and throw a back or a crosser behind him: Texas, levels. And run the ball: there are six men in the box.
+H: Seattle: one deep, and nobody gets behind us
+Pete Carroll's idea was simple enough to write on a hand: three deep, four underneath, eight men near the line, and **long cornerbacks** who stand in front of the receiver and then run with him.
+F: {form:"gun22", call:"c3", press:true, base:"base"} :: The Seattle version of Cover 3. The cornerbacks press at the line although it is a zone. The free safety has the whole deep middle, the strong safety is down in the box.
+From 2012 to 2015 they allowed the fewest points in the league, four years in a row. That had a price too: you need a free safety who covers half of the world. Many teams copied the drawing. Few had the man.
+T(tip) What hurts it :: Four verticals. Three deep men, four deep routes, and two of them run past the safety on both sides.
+H: Cleveland: zones that turn into man
+In the early 1990s Bill Belichick coached in Cleveland, and Nick Saban ran the defense. Pittsburgh beat their Cover 3 again and again with four men running straight up the field. Dropping to a spot and looking at the quarterback was not good enough any more. And they were not good enough to play man to man all day either.
+So they wrote rules. Each defender looks at one receiver first, and what that man does decides the rest. This is the rule for a safety in quarters:
+- The second man from the outside **runs deep**: he is yours, as if it were man to man.
+- He **stays short**: let him go. Somebody else takes him, and you help on the man outside.
+Try it yourself.
+W: matching
+D: Pattern matching = Zone defenders cover men by rules that depend on the routes. It starts like a zone and ends like man to man.
+Today nearly every zone in the NFL is a mix of that. When TV says "Cover 3", somebody in it is playing man.
+Q: You see Tampa 2. Which man in the middle can be moved to open space? | The free safety | *The middle linebacker, because he has to run deep with the tight end | The cornerback :: He is the third deep man. Give him something deep to run after, and throw in front of him.
+C: What does Tampa 2 add to Cover 2? | A fifth rusher | *The middle linebacker runs into the deep middle | A sixth defensive back :: The hole between the two safeties gets a man.
+C: What makes the Seattle version of Cover 3 special? | It has four safeties | *Cornerbacks who press at the line and then run deep, and a safety in the box | Everybody blitzes :: That gives them eight men against the run without losing the deep zones.
+C: Why did zones begin to match? | The rules changed | *Dropping to a spot was too easy for good quarterbacks | Players wanted it :: Four men straight up the field broke the old Cover 3.
+C: Which play is a classic problem for three deep defenders? | Quarterback sneak | *Four verticals | Toss :: Four deep routes, three deep men.
+
+## sy-pressure | Safe pressure | 6
+sum: Dick LeBeau wanted to blitz without betting the house. The answer was to send one man and pull another one back.
+goals: Explain a zone blitz in one sentence | Know what a simulated pressure keeps safe | See what it does to a protection
+L: A blitz has always been a bet. Six men come, five stay, and if the ball gets out, there is nobody behind them. In the 1980s offenses had learned to live with it: quick throws to the place where the blitzer came from. The better you blitzed, the easier the throw.
+Dick LeBeau ran the defense in Cincinnati. He went to see an old coach, Bill Arnsparger, who used two words for what he wanted: **safe pressure**.
+H: The trade
+Send a linebacker or a cornerback. And at the same moment let a lineman, who looks like a rusher, step back into the short zone.
+F: {play:"slants", call:"fire"} :: The fire zone. Five rush, three are deep, three are underneath. The quarterback throws quickly to where the blitz came from, and a man of 130 kilos is standing there.
+- **For the line:** a man they wanted to block is gone, and one they did not count is coming.
+- **For the quarterback:** the throw he has practiced a thousand times against a blitz is covered.
+- **For you:** three men stay deep. If it goes wrong, it costs 8 yards and no touchdown.
+In the 1990s LeBeau took it to Pittsburgh, and it went around the league.
+H: One step further: only four
+Every rusher is missing in coverage. So the next generation asked: what if it only **looks** like a blitz? A linebacker comes, a lineman drops, four rush, seven cover. The protection has slid to the wrong side, and one of the four is free.
+F: {form:"gun22", call:"sim"} :: Simulated pressure. W comes, the end on the left drops out. Four rushers, as on any normal play. Only the addresses have changed.
+TABLE: | Blitz | Fire zone | Simulated pressure
+| Rushers | 6 | 5 | 4
+| In coverage | 5 | 6 | 7
+| If it fails | A touchdown | A first down | Nothing special
+| Needs | Cornerbacks who can live alone | A lineman who can move | Time to practice the disguise
+T(rule) Count the addresses, not the men :: A protection has five or six blockers and rules for where they look. You do not need more rushers than they have blockers. You need one from the wrong direction.
+Q: The quarterback always beats your blitz with a quick slant. What fits best? | Send one more man | *A fire zone, with a lineman stepping back into the throw | No rush at all :: Let him make the throw he likes, and put somebody there.
+C: What does "zone blitz" mean? | A blitz in the end zone | *Extra men rush while the others play zone, and a lineman often drops into it | A blitz by the safeties :: Pressure in front, safety behind.
+C: How many men rush on a simulated pressure? | Six | *Four | Two :: The offense sees a blitz. The defense keeps seven in coverage.
+C: What did Bill Arnsparger want? | Sacks at any price | *Safe pressure | Man coverage :: Two words that explain thirty years of defense.
+
+## sy-now | Where the argument stands | 8
+sum: Two safeties, light boxes, big men and fakes: what the last 20 years look like in numbers.
+goals: Know the trends of the last 20 years | Explain why light boxes came, and what they cost | See the next answer coming
+L: You are in the middle of the argument right now. Here is how the last rounds went. All numbers come from real NFL plays.
+H: Round one: the offense spreads out
+Shotgun, three receivers, quick throws. In 2006 one play in five came from the shotgun, in 2023 it was more than seven in ten. On 1st & 10 it was one in twenty, then it was more than half.
+H: Round two: the defense gets smaller and lighter
+Against three receivers you need five defensive backs. Against deep crossing routes and fakes you want two safeties deep. Every man back there is missing at the line. In 2020 the Rams played with six or fewer men in the box on 78% of their snaps and had the best defense of the league.
+B: Six or fewer defenders in the box | percent of snaps | 2016=59 | 2018=58 | 2020=59 | 2022=60 | 2023=64 | 2024=72 | 2025=68
+cap: Computed from NFL participation data (nflverse). Since 2023 a new team of watchers does the counting, so compare the years before and after with care.
+B: Eight or more in the box | percent of snaps | 2016=13 | 2018=13 | 2020=12 | 2022=13 | 2023=10 | 2024=5 | 2025=6
+cap: The same source.
+F: {form:"gun22", call:"c4", view:"wide"} :: Two safeties deep before the snap, six men in the box. "Go ahead, run", says the defense. "We will tackle you after four yards, and you need ten."
+Deep zones for two or more safeties went from 33% of all passes in 2018 to 42% in 2025. Seattle won the Super Bowl of that season, and late in the year two safeties stood deep on more than half of the passes against them.
+H: Round three: the offense gets big again
+If they send small men, send big ones. Two tight ends instead of one, the quarterback under center, runs straight at the light box, and then the fake.
+B: Two tight ends on the field (12 personnel) | percent of snaps | 2016=19 | 2018=18 | 2020=20 | 2022=20 | 2023=20 | 2024=23 | 2025=24
+cap: Computed from NFL participation data (nflverse). New watchers since 2023.
+B: Quarterback under center | percent of snaps | 2022=31 | 2023=27 | 2024=29 | 2025=33 | 2026=37
+cap: Runs and passes. Charting by FTN Data via nflverse, computed by the school. 2026 up to week 15.
+F: {play:"duo", call:"c4", form:"ace", base:"nickel"} :: Duo from two tight ends against six men in the box. Seven blockers, six defenders. That is why it comes back.
+H: What comes next?
+Nobody knows, and that is the best thing about this job. But you can ask the question every inventor in this course asked: **what is the other side giving up to stop the thing everybody does?**
+1. More tight ends make them bring linebackers back :: Then the slot receiver has a bigger, slower man in front of him again.
+2. Fewer shotguns mean slower drops :: Then pressure from odd places pays more.
+3. Two safeties deep make four-yard runs easy :: Then patience beats fireworks, and fourth & 1 becomes the most important down.
+T(rule) The pendulum :: Whatever everybody does is expensive to do well and cheap to prepare for. The next good idea is usually on the other side.
+Q: A defense puts two safeties deep and six men in the box on every snap. What do you do first? | Throw deep | *Run at the light box until a safety has to come down | Punt early :: Take what they give. When he comes down, the deep ball is there.
+C: Why did defenses play with fewer men in the box? | They had injuries | *Deep crossers and three receivers hurt more than runs of four yards | The rules demanded it :: They accept short runs to stop the long passes.
+C: What did offenses answer? | More receivers | *Heavier groups, more snaps from under center, runs and fakes | Fewer plays :: Big men against small men.
+C: In 2023 more than 70% of plays came from the shotgun. What happened then? | It went up to 90% | *It went down to 63% by 2026 | It stayed the same :: The first long fall since it became popular.
+C: What is the best question for finding the next idea? | What do the champions do? | *What does everybody give up in order to stop what everybody does? | What is on TV? :: That is where the space is.
+
+## sy-build | Build your own system | 8
+sum: Pick an identity, find the plays that belong together, look for the hole in it, and learn to steal like a coach.
+goals: Choose plays that belong together | Find what hurts your system and plan the answer | Steal an idea without stealing chaos
+L: Nobody starts with an empty sheet. Every coach was somebody's assistant, took a book along, tore out half of the pages and wrote new ones. That is called a **coaching tree**. Now it is your turn.
+H: Step 1: who are you?
+Write one sentence. "We run outside until you run with us, then we go the other way." Or: "We throw before you arrive." If a play does not fit the sentence, it stays at home, however pretty it is.
+H: Step 2: plays that belong together
+Pick a family and look at it. The tool takes the plays of this school, asks the model what each one does against every defense, and shows where the family is strong and where it is naked.
+W: system
+H: Step 3: the hole
+Every family has a defense it hates. You will not find a system without one. What you need is a plan for it:
+- **One borrowed play** that beats exactly this defense.
+- **A way to see it coming**: motion, or a formation that makes them show it.
+- **A way to live with it**: a run or a screen that does not lose anything.
+H: Step 4: a language and a script
+Name your ideas with one word each. Write 15 plays for the start, a list for third downs and one for the red zone. The call-sheet builder in the playbook tools does that with you, and the button in the tool above fills it with your family.
+H: How to steal
+1. Steal the reason, not the drawing :: What did the defender see, and why was he wrong?
+2. Ask what you have to give up :: Every new play costs practice time of an old one.
+3. Dress it in your clothes :: Run it from a formation you already use, after a first step that looks like something you already do.
+4. Two weeks later, look again :: If it was never called, throw it out.
+TABLE: You want | Look at | In this school
+| Quick, safe, on time | Walsh | Slants, stick, curl flat, Texas
+| Deep threats | Gillman, Coryell | Four verticals, dagger, mills
+| Runs and fakes | Shanahan, Gibbs | Outside zone, bootleg, leak
+| One man wrong | Bellard, Rodriguez | Zone read, run-pass option
+| Pressure without risk | LeBeau | Fire zone, simulated pressure
+| Nothing deep, ever | Carson, Dungy | Cover 2, Tampa 2, quarters
+T(rule) The best system :: The one your players can play fast. A good idea that needs a second of thinking is a bad idea.
+Q: You saw a wonderful trick play on TV. Your game is in three days. What does a good coordinator do? | Put it in, surprise is everything | *Ask why it worked, and keep it for a week when it fits something you already run | Forget it :: The reason is worth stealing. The drawing alone costs you practice time.
+C: What is a coaching tree? | A drawing of the routes | *Who learned from whom, and took which ideas along | The list of coaches of one team :: Ideas travel with assistants.
+C: Your system has a defense it hates. What do you do? | Look for a system without a weakness | *Plan one borrowed play, a way to see it coming, and a call that lives with it | Hope they do not know it :: They know it. They have the same film.
+C: What does a new play cost? | Nothing | *Practice time of an old one | A timeout :: Every page you add makes the others thinner.
+C: Which sentence describes a system? | "We have a lot of good plays" | *"We run outside until you run with us, then we go the other way" | "We have the best quarterback" :: It says who you are and what comes next.
+
+S: sys-46 | Six on the line | off | 2
+sit: 2 9:30 7-7 2&8 @58 to 3-3
+field: {form:"split", call:"f46", view:"near"}
+story: They have come out in an old 46 front: six men on the line, both cornerbacks close, one safety deep. Your tight end stands in the middle of three of them.
++ Shotgun, three or four receivers, slants :: Spread them out, and the men over the tight end have nobody to stand over. Three steps, and the ball is gone.
+~ A screen to the back :: They rush hard, so it can break for 20. If one linebacker stays with the back, it dies.
+- Seven-step drop, two deep routes :: That is the throw this front was built to kill. Nobody has time for seven steps against six rushers.
+- Power, right at them :: Every guard and the center have a man on their nose. Nobody can get to the linebacker.
+S: sys-script | The script meets 3rd & 9 | off | 1
+sit: 1 12:10 0-0 3&9 @69 to 3-3
+story: You wrote 15 plays on Thursday. The first two gained 1 yard together. Play number three on the script is an outside toss.
++ Leave the script, take a play from the third-down list, then go back to number three :: That is how Walsh did it. The script is for normal downs. Third downs have a list of their own.
+~ Skip ahead to the first pass on the script :: Better than the toss. But it was written for a normal down, and its routes may end at 6 yards.
+- Call the toss, a plan is a plan :: Runs on 3rd & 9 work about once in five or six tries. The script was meant to calm you, not to tie you up.
+- Throw the script away :: Two plays say nothing. You still want to know how they line up against your formations.
+S: sys-boot | He chases everything | off | 1
+sit: 1 4:40 0-3 2&4 @52 to 3-3
+field: {play:"oz", call:"c3", mark:["DE:L"], markSide:"d"}
+story: You have run outside zone to the right five times. It gains 3 or 4 yards. Each time the end on the left has chased the back from behind, as fast as he can.
++ Bootleg to the left :: The same first step. The end runs past the quarterback, and there are three receivers on that side.
+~ Outside zone once more :: It works well enough for a first down. But he has told you something, and you did not listen.
+- Counter to the right side again :: The hole is where he comes from, not where he goes.
+- Four verticals from an empty backfield :: Without a back there is no fake, and he goes straight for your quarterback.
+S: sys-light | "Go ahead, run" | off | 2
+sit: 2 13:20 3-7 1&10 @71 to 3-3
+field: {form:"ace", call:"c4", base:"nickel"}
+story: Two tight ends, one back. They stay in their light group: two safeties at 12 yards, six men in the box. They have done it on every first down.
++ Duo or inside zone, and again until a safety comes down :: Seven blockers against six men. Four or five yards a time is a very good first down.
+~ A stick or a hitch in front of the safeties :: Also open against this shell. You would win 5 yards and leave the easier count unused.
+- Play-action shot over the top :: Both safeties are already deep. A fake helps only when somebody bites.
+- Outside toss :: The cornerbacks and safeties of this coverage are free to come up outside. The middle is where they are short.
+S: sys-tampa | The man who runs deep | off | 3
+sit: 3 8:05 14-17 3&7 @49 to 3-2
+field: {form:"gun22", call:"t2", mark:["M"], markSide:"d"}
+story: Third and 7. They have played Tampa 2 on every third down. Whenever your tight end runs up the middle, their middle linebacker turns and runs with him.
++ Texas: the tight end takes him deep, the back cuts inside under him :: He cannot be deep and short. The back catches it with nobody in the middle.
+~ Levels :: The crossing routes find space in front of him too. It needs a little more time.
+- Quick outs :: The cornerbacks of this coverage sit exactly there, with their eyes on the quarterback.
+- Tight end up the seam, alone :: That is the throw the middle linebacker is waiting for.
+S: sys-read | The end sits still | off | 3
+sit: 3 2:50 21-20 1&10 @45 to 3-3
+field: {play:"read", call:"c3", mark:["DE:L"], markSide:"d"}
+story: The zone read has gained 60 yards. Now the unblocked end does not chase any more. He waits, his shoulders square, and a linebacker is already on the way to the outside. That is a scrape.
++ Block the end with the tight end coming across, and give the ball :: They have put two men on the quarterback. Now the end is blocked, and inside they are one man short.
+~ Inside zone without a read :: Simple, and the linebacker is gone from the middle. The end can still tackle from behind.
+- The same read, the quarterback will decide :: Whatever he decides, a free man is waiting. They changed jobs to get exactly this.
+- Quarterback runs outside :: That is where the linebacker is going.
+S: sys-fourstreaks | Four men straight ahead | def | 2
+sit: 2 3:15 10-14 2&10 @55 to 2-3
+field: {play:"verts", call:"c3", hide:["man"]}
+story: Your Cover 3 has been beaten twice by the same play: four receivers run straight up the field, and your free safety has to choose between two of them. The same formation comes out again.
++ Quarters :: Four deep men for four deep routes. That is what broke the old Cover 3 in Cleveland, and this is the plain answer.
+~ Cover 3 with matching rules: the slot men carry the inside receivers :: It keeps a man in the box. It only works if both of them know the rule by heart.
+- Cover 3 again, he will guess right this time :: Two receivers, one safety. It is a guess by design.
+- Zero blitz :: Four men deep and nobody behind your corners. If the ball gets out, it is a touchdown.
+S: sys-safe | He likes your blitz | def | 2
+sit: 3 6:20 17-13 3&6 @48 to 3-3
+story: You have blitzed three times on third down. Each time the quarterback threw a slant to the place your linebacker came from, before anybody was near him. He is smiling.
++ Fire zone, with the lineman on that side dropping into the slant :: It looks like the same blitz. He throws the same throw, and this time somebody is standing there.
+~ Simulated pressure :: Seven in coverage, and still one from a strange direction. But it does not take away the slant as directly.
+- Blitz with one more man :: The ball was out in time against five. It will be out against six, with even more grass behind it.
+- Rush three and drop eight :: He gets all day on 3rd & 6. A good quarterback finds somebody.
+S: sys-widezone | Everything goes sideways | def | 3
+sit: 4 9:10 20-16 1&10 @60 to 3-3
+field: {play:"oz", call:"c3", mark:["DE:L"], markSide:"d"}
+story: They live on outside zone to the right and the bootleg off it. The bootleg has cost you 24 and 31 yards. Your end on the far side is so angry that he now runs after everything that moves.
++ Give him one job: stay home and take the quarterback, on every play :: The run has one chaser less and may gain a yard more. You can live with that. You cannot live with 31.
+~ Send a linebacker from that side and let the end chase :: The two trade jobs. It works if they do not both chase or both stay.
+- Tell him to read it and be faster :: That is what the play was made for. He is wrong either way.
+- Put eight men on the right side :: Then the bootleg has the whole left side for itself.
+S: sys-new-man | One word too many | head | 1
+sit: 2 0:58 13-13 2&5 @47 to 2-1
+story: Your tight end has hurt his knee. The new one joined the team on Tuesday. You are in the two-minute drill without a huddle, and your calls are one-word names. He knows the routes, but he does not know which spot does what in every idea.
++ Use the two or three ideas he practiced this week, and tell him his route with a hand sign :: You keep the speed and take away the thinking. He plays what he knows.
+~ Bring a third receiver instead of a tight end :: Everybody knows the words, but you lose a blocker for the back and show pass.
+- Take a timeout before each play to explain it :: You have two of them, and you need them for the field goal.
+- Call everything as usual, he is a professional :: One man on the wrong route is an interception.
+S: sys-steal | The play of the week | head | 2
+sit: 1 15:00 0-0 1&10 @75 to 3-3
+story: Thursday evening. Last night a team on TV scored with a beautiful play: a fake outside zone, and the tight end alone on the other side. Your quarterback has sent you the clip six times. You run outside zone 12 times a game. There is one practice left.
++ Put it in and take one play out: it starts exactly like what you already do :: The line knows the first step, the back knows the fake. Only one man has something new to learn.
+~ Write it down for next week :: Careful and never wrong. But this one fits so well that ten tries tomorrow are enough.
+- Put it in, together with three others from the same game :: Four new plays in one practice. You will call none of them when it counts.
+- Tell the quarterback to stop watching TV :: The idea is good, and he will throw it better because he likes it.

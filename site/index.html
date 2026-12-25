@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sideline School</title>
+<meta name="claude:search" content="An online school for American football. Students work through 13 courses of short lessons, from never having watched a game to thinking like a coordinator, with drawn and animated plays. They call plays on offense and defense against computer coaches while a coach grades every call, train with drills, watch plays explained by a voice in the film room, ask a coach questions, design plays and call sheets, share snaps and play live against friends, follow a weekly plan, chart real games on TV, and look things up in a library with formations, coverages, referee signals, calculators and a glossary. Dark, cinematic look with chalked plays on green grass.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="showtime.css">
+<link rel="stylesheet" href="school.css">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="football.css">
+<link rel="stylesheet" href="season.css">
+<link rel="stylesheet" href="more.css">
+</head>
+<body class="st">
+<button type="button" class="skip" id="skip">Skip the menu</button>
+<header class="bar st-top st-wrap"><div class="inner">
+  <a class="st-brand" href="#home">Sideline <span>School</span></a>
+  <nav class="st-tabs" aria-label="Main">
+    <a href="#home" data-tab="home">Home</a><a href="#courses" data-tab="courses">Courses</a><a href="#play" data-tab="play">Play</a><a href="#class" data-tab="class">Class</a><a href="#library" data-tab="library">Library</a><a href="#you" data-tab="you">You</a>
+  </nav>
+  <div class="bar-tools"><button type="button" class="st-btn glass small ask-btn" data-ask="" aria-label="Ask the coach"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h14a2.500 2.500 0 0 1 2.500 2.500v8A2.500 2.500 0 0 1 19 17h-7l-5 4v-4H5a2.500 2.500 0 0 1-2.500-2.500v-8A2.500 2.500 0 0 1 5 4z"/></svg><span>Ask the coach</span></button><a class="st-icon-btn sm find-btn" href="#search" aria-label="Search the school"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></a><a class="st-icon-btn sm lib-btn" href="#library" data-tab="library" aria-label="Library"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></a></div>
+</div></header>
+<main id="view"><div class="st-wrap"><p class="note" style="padding-block:80px">Coming out of the tunnel. The school is loading.</p></div></main>
+<nav class="phonebar st-tabbar" aria-label="Main">
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#courses" data-tab="courses"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4.500A1.500 1.500 0 0 1 5.500 3H11v17H5.500A1.500 1.500 0 0 1 4 18.500zM13 3h5.500A1.500 1.500 0 0 1 20 4.500v14a1.500 1.500 0 0 1-1.500 1.500H13z"/></svg>Courses</a>
+  <a href="#play" data-tab="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M20.600 3.400c.9 4.700-.1 9.500-3.300 12.700S9.100 20.900 3.400 20.600c-.4-5.200.3-10.300 3.500-13.500S15.900 2.500 20.600 3.400zM8.300 14.300l1.400 1.400 1.100-1.100-1.400-1.400zm2.200-2.200 1.400 1.400 1.100-1.100-1.400-1.400zm2.200-2.200 1.400 1.400 1.100-1.100-1.400-1.400z"/></svg>Play</a>
+  <a href="#class" data-tab="class"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.500 11.500a3.700 3.700 0 1 0 0-7.400 3.700 3.700 0 0 0 0 7.400zm7.500 0a3.200 3.200 0 1 0-1.400-6.100 5.300 5.300 0 0 1-.5 5.500c.6.400 1.200.6 1.900.6zM1.500 20c.4-3.700 3.300-6.300 7-6.300s6.600 2.600 7 6.300zm15.700 0h5.300c-.4-3.300-2.900-5.700-6.300-5.800-.4 0-.8 0-1.100.1 1.200 1.400 2 3.400 2.100 5.700z"/></svg>Class</a>
+  <a href="#you" data-tab="you"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zm-8.500 9c.6-4.300 4-7 8.500-7s7.900 2.700 8.500 7z"/></svg>You</a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="say" class="sr" role="status" aria-live="polite"></div>
+<!-- the engine: plays, movement, matchups, numbers, rules, coach -->
+<script src="js/plays.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/units.js"></script>
+<script src="js/everyman.js"></script>
+<script src="js/fits.js"></script>
+<script src="js/data.js"></script>
+<script src="js/drives.js"></script>
+<script src="js/model.js"></script>
+<script src="js/endgame.js"></script>
+<script src="js/game.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/own.js"></script>
+<script src="js/league.js"></script>
+<!-- courses -->
+<script src="content/01-football-from-zero.js"></script>
+<script src="content/02-watch-your-first-game.js"></script>
+<script src="content/03-how-offenses-work.js"></script>
+<script src="content/04-how-defenses-work.js"></script>
+<script src="content/05-reading-the-defense.js"></script>
+<script src="content/06-situations.js"></script>
+<script src="content/07-numbers-that-win.js"></script>
+<script src="content/08-calling-the-offense.js"></script>
+<script src="content/09-calling-the-defense.js"></script>
+<script src="content/10-running-the-game.js"></script>
+<script src="content/11-special-teams.js"></script>
+<script src="content/12-positions.js"></script>
+<script src="content/13-systems.js"></script>
+<script src="content/glossary.js"></script>
+<script src="content/numbers.js"></script>
+<script src="content/watch.js"></script>
+<script src="content/interview.js"></script>
+<script src="content/season.js"></script><script src="content/cards.js"></script>
+<!-- the school -->
+<script src="js/field.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/store.js"></script>
+<script src="js/paper.js"></script>
+<script src="js/snaps.js"></script>
+<script src="js/duel.js"></script>
+<script src="js/signals.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/widgets-board.js"></script>
+<script src="js/widgets-numbers.js"></script>
+<script src="js/widgets-kicks.js"></script>
+<script src="js/widgets-men.js"></script>
+<script src="js/widgets-systems.js"></script>
+<script src="js/lesson.js"></script>
+<script src="js/games.js"></script>
+<script src="js/lobby.js"></script>
+<script src="js/ask.js"></script>
+<script src="js/class.js"></script>
+<script src="js/live.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/listen.js"></script>
+<script src="js/watch.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/gamelog.js"></script>
+<script src="js/designer.js"></script>
+<script src="js/sheet.js"></script><script src="js/scout.js"></script><script src="js/cards.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/job.js"></script>
+<script src="js/season.js"></script>
+<script src="js/desk.js"></script>
+<script src="js/drills.js"></script>
+<script src="js/vocab.js"></script>
+<script src="js/search.js"></script>
+<script src="js/news.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

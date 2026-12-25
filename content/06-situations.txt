@@ -1,0 +1,337 @@
+# situations | Situations | Intermediate
+tagline: The same play can be brilliant or stupid. It depends on when.
+about: First down, second down, third and short, third and long, the red zone, your own goal line, two minutes, four minutes and the last play of the game.
+
+## sit-first-down | First and ten | 6
+sum: The most common down in football, and the one most teams waste.
+goals: Know what a good first down is | Know run and pass numbers on first down | Plan for 2nd and short
+L: First and ten is a blank page. Everything is possible, the defense has to respect all of it, and that is worth a lot.
+H: What counts as good
+Coaches use a simple measure called **success**: did this play keep us on schedule?
+- On 1st down: at least 40% of the missing yards. On 1st & 10 that is **4 yards**.
+- On 2nd down: at least 60% of what is left.
+- On 3rd and 4th down: all of it.
+There are smarter versions, and you will meet one in course 7. This one fits on a napkin.
+W: next-down
+TABLE: After 1st & 10 you gained | Chance of a new first down
+| A loss | 45%
+| 0 | 53%
+| 1 to 2 | 59%
+| 3 | 66%
+| 4 to 5 | 71%
+| 6 to 9 | 83%
+cap: Computed from NFL games, 2023 to 2025. It counts the whole set of downs.
+Three yards feel fine and leave you slightly below average. Six yards put the defense in trouble.
+H: Run or pass?
+B: 1st & 10 in a close game | yards per play | Pass=7.3 | Run=4.7
+cap: Computed from NFL games, 2023 to 2025.
+Passes were successful on 52 of 100 tries, runs on 40. Yet NFL teams passed on only 46% of these plays. Most coaches still run too often here. The gap has become smaller over the years, and it is still there.
+Does that mean you should always pass? No. If you did, the defense would play every first down like 3rd & 10. The right mix is somewhat more passing than the average team, and a run whenever the box is light.
+Q: 1st & 10. The defense has two safeties deep and six men in the box. You have six blockers. What does the look suggest? | A deep shot | *A run | A punt :: On average passes are better. Against this look you take what they give.
+H: The best plays for a first down
+- **Play action.** Everybody respects the run, so the fake works. 7.3 yards per play.
+- **Bootleg and run-pass options.** Half a run, half a pass. The defense cannot be right.
+- **Quick throws against a cushion.** Five sure yards beat three average ones.
+- **Outside zone or duo** against a light box.
+T(tip) Take your shots early :: The deep throw you want to try is much cheaper on 1st & 10 than on 3rd & 10. If it falls to the ground, you still have two more tries.
+C: What is a successful gain on 1st & 10 by the simple rule? | 2 yards | *4 yards | 10 yards :: 40% of the distance.
+C: Which gained more per play on 1st & 10 in close games? | Runs | *Passes | They were equal :: 7.3 against 4.7 yards.
+C: Why not pass on every first down? | It is against the rules | *The defense would adjust and play every down like a passing down | The quarterback gets tired :: A mix keeps the defense honest.
+C: You gained 7 on first down. How good is that? | Average | *Very good, about 83% of such series make a new first down | Bad :: You are ahead of schedule.
+
+## sit-second-down | The second down fork | 5
+sum: Second and two is a gift. Second and ten is homework.
+goals: Know what to do on 2nd & short | Know what to do on 2nd & long | Stop running out of habit
+L: Second down comes in two kinds, and they want opposite things.
+H: Second and short: the free shot
+On 2nd & 1 or 2 you will make a new first down almost whatever you do: 89 times out of 100 over the whole series. So one try is free. Use it.
+A deep throw here is worth a lot: if it is caught, you may score, and if it falls, you still have 3rd & 1. In NFL games deep throws on 2nd & 1 or 2 were caught 41% of the time and were among the most valuable calls in football. Yet only 9% of the passes on that down went deep.
+F: {play:"yankee", call:"c3", los:52, togo:2} :: The free shot: everybody expects a run, eight men block, two go deep.
+H: Second and long: get half of it back
+2nd & 8 or more happens after a bad first down. Many coaches run now, to "get to a manageable third down". The numbers do not like it.
+B: 2nd & 9 or 10: did the play make the first down at once? | % | Pass=27 | Run=14
+cap: Computed from NFL games, 2023 to 2025, outside the last two minutes of a half.
+TABLE: 2nd down with | Pass works | Run works
+| 1 or 2 yards | 58% | 61%
+| 3 or 4 | 54% | 51%
+| 5 or 6 | 51% | 45%
+| 7 or 8 | 47% | 39%
+| 9 or 10 | 45% | 32%
+| 11 to 15 | 39% | 30%
+cap: "Works" means the play raised the expected points. Computed from NFL games, 2023 to 2025.
+So the rule is easy: the longer it gets, the more you should throw.
+W: next-down {down:2}
+Q: 2nd & 10 after an incomplete pass. The coach next to you says: "Let's run and see." What do the numbers say? | He is right, runs are safer | *A pass works more often: 45% against 32% | It makes no difference :: A failed run brings 3rd & 8, and that works less than half of the time.
+H: Good calls for 2nd & long
+- Short, safe throws that gain 6: stick, curl flat, a screen.
+- A **draw**, if they rush like crazy. It is the one run that likes this down.
+- Digs and crossing routes behind the linebackers for the whole thing.
+Think of the goal as **3rd & 4 or better**. You make 3rd & 4 about 48% of the time, 3rd & 8 only 33%.
+T(warn) The habit :: Incomplete pass on first down, then a run, then 3rd & 7. Defensive coordinators know this pattern by heart and wait for it. If you have to run on 2nd & 10, do it because the box is light, never because the last pass fell.
+C: 2nd & 1 on their 45. Which call uses the situation best? | A run up the middle, always | *A deep shot now and then, because a miss still leaves 3rd & 1 | A punt :: One try is free. Most teams never use it.
+C: What is a good goal on 2nd & 10? | All ten yards, nothing else | *Get to 3rd & 4 or better | Do not lose yards :: From there you make it almost half of the time.
+C: Which run fits 2nd & long best? | Power | *A draw | A sneak :: It looks like a pass, and the rushers run past it.
+C: How often did passes on 2nd & 9 or 10 make the first down at once? | About 14% | *About 27% | About 60% :: Twice as often as runs.
+
+## sit-third-short | Third and short | 6
+sum: One to three yards, and everyone in the stadium holds their breath.
+goals: Know the best bets for 1, 2 and 3 yards | Know when to pass | Think of fourth down already
+L: You did the work on first and second down. Now collect the reward, without getting clever.
+B: 3rd down made, by distance | % | 1 yard=69 | 2 yards=56 | 3 yards=51 | 4 yards=48
+cap: Computed from NFL games, 2023 to 2025.
+From one yard to two you lose 13 points of a hundred. A yard is not just a yard down here.
+H: One yard
+TABLE: Call | Makes it
+| Quarterback sneak | 82%
+| Any other run | 69%
+| Pass | 58%
+cap: 3rd or 4th & 1, NFL games 2023 to 2025.
+The sneak is the closest thing to a sure bet in football, and coaches still avoid it. Fear for the quarterback is one reason. The other is that they want to look smart.
+F: {play:"sneak", call:"goal", los:50, togo:1, view:"box", hide:["zones","man"], norush:1} :: The sneak: everybody low, everybody forward.
+H: Two yards
+The sneak is gone now: 46%. Runs work on 60%, passes on 55%. Use both. Power, duo and inside zone if the count is even. Slants, stick and quick flats if they pack the middle.
+H: Three yards
+Now it is a passing down. NFL teams throw on 78% of 3rd & 3. The best throws are quick and land **past the marker**: slants, stick, snag, mesh. A route at 2 yards is a prayer that somebody misses a tackle.
+Q: 3rd & 3. Your receiver runs a flat route at 1 yard. What is wrong with it? | Nothing | *He needs luck: he must gain two more after the catch with a defender on him | Flat routes are illegal on 3rd down :: Run routes past the marker when you need the marker.
+H: Count to four
+If you are ready to go on 4th & 1, then 3rd & 2 changes its face. You have **two tries** for two yards, so a deep shot on third down is allowed. Decide about fourth down **before** you call third down. Good teams know the answer before the drive gets there.
+SPOT: Two tries | off
+sit: 2 6:30 10-10 3&2 @44 to 3-3
+story: 3rd & 2 on their 44. You have already decided to go for it on 4th & 1 or 4th & 2. How does that change your call?
++ Any good call works, even a longer throw, because you have another try :: Deciding early gives you freedom now.
+~ Run for the two yards :: Solid, 60%. You just do not use the freedom.
+- A quarterback sneak :: With 2 yards to go it works 46% of the time. It is a one-yard play.
+T(rule) Heavy or light? :: Heavy players bring heavy defenders. On short yardage many teams spread the field with three receivers: five or six men in the box instead of eight, and suddenly a simple run is enough.
+C: Which call works best with one yard to go? | A pass | *A quarterback sneak | Outside zone :: 82% on 3rd or 4th & 1.
+C: And with two yards to go? | *Another run or a quick pass | A sneak | A punt :: The sneak falls to 46%.
+C: Where should routes go on 3rd & 3? | Behind the line | *Past the 3-yard marker | As deep as possible :: The catch itself should be the first down.
+C: When do you decide about 4th down? | After 3rd down | *Before you call 3rd down | At halftime :: It changes what third down is for.
+
+## sit-third-long | Third and long | 6
+sum: Seven or more. The defense knows, you know, and it still has to work.
+goals: Know the odds | Pick routes that reach the marker | Know when a short gain is a good result
+L: On 3rd & 7 everything is against you. They know you will pass. They bring extra defensive backs, and their best rushers are fresh. NFL teams made it 36% of the time on 3rd & 7, 28% on 3rd & 10 and 20% from 11 to 15 yards.
+So the best plan for third and long is to have fewer of them. That is what the last two lessons were about. When you are in one, here is the plan.
+1. Routes past the marker :: A dig at 12 on 3rd & 10. A curl that comes back to 11. At least two receivers should be past the yellow line.
+2. Protection first :: If the ball needs three seconds, keep the back in or slide toward their best rusher. They blitz more here: on 38% of 3rd & 7 to 10.
+3. An answer for man :: They play man on almost half of all third downs. Have a crossing route in the play.
+4. A checkdown with a purpose :: Five yards on 3rd & 14 do not make the first down, but they can make a field goal or a longer punt.
+F: {play:"dagger", call:"c2", los:40, togo:9} :: Dagger on 3rd & 9: the slot pulls the safety deep, X comes in behind him at 15 yards.
+W: concept {mode:"third"}
+H: What does not work
+- **Play action:** nobody believes it. 23% against 31% without it.
+- **Draws and runs:** they made the first down on 17% of 3rd & 7 to 12. Use them if you are happy with a punt or a field goal.
+- **Four men deep, everybody covered, sack:** the slow death of many drives.
+Q: 3rd & 12 on their 38. A sack would take you out of field goal range. What is a sensible play? | A deep shot, whatever happens | *A quick play that gains 6 to 8 and makes the kick easier | A sneak :: From the 38 the kick is 55 yards, about 64%. From the 31 it is 48 yards, about 76%. And no sack.
+H: Tiny percentages are still worth something
+3rd & 15 works about one time in ten to one in seven. That sounds hopeless. But a 50-yard throw that is intercepted is almost the same as a punt. If the field position is right, the risk is smaller than it looks. That is called an **arm punt**, and it is only half a joke.
+T(tip) Look at the marker, then at the clock :: Before halftime a 3rd & long can also be about time. Sometimes the best result is a short gain in bounds, so that the other team gets no time for a drive of its own.
+C: How often do NFL teams make 3rd & 10? | About 45% | *About 28% | About 10% :: A bit more than 1 in 4.
+C: What should at least two routes do on 3rd & 9? | Stay short | *Go past the marker | Cross behind the line :: A catch at 6 yards usually ends at 7.
+C: Why is a play-action pass weak on 3rd & 10? | It is illegal | *The defense does not believe the run | The quarterback cannot see :: They drop back and ignore the fake.
+C: When is a draw on 3rd & 12 fine? | When you need the first down badly | *When you are happy to kick afterward | Never :: It rarely makes it, but it is safe and gains some ground.
+
+## sit-red-zone | The red zone | 7
+sum: Less grass, tighter windows, and 4 points between good and great.
+goals: Know why the red zone is different | Know what works from the 20 to the 1 | Think in four-point plays
+L: Inside the 20 the field shrinks. The deep safeties have nothing deep to protect, so they come closer. Every window gets smaller. This is where drives become 7 points or 3.
+An NFL team gets there 3.3 times per game. It scores a touchdown on 56% of those trips and a field goal on 31%. The difference between a touchdown and a field goal is 4 points, and it often decides the game.
+TABLE: 1st & goal from | Touchdown on the drive
+| The 1 | 89%
+| The 2 | 86%
+| The 3 | 80%
+| The 4 or 5 | 78%
+| The 6 or 7 | 73%
+| The 8 to 10 | 63%
+cap: Computed from NFL games, 2023 to 2026.
+H: From the 20 to the 11
+There is still some room. Seams, corner routes and posts work, but everything has to be thrown earlier: the end line is a defender who never misses. A pass from here is a touchdown about 1 time in 8, a run 1 time in 25.
+H: Inside the 10
+Here people think of passes, and the numbers have a surprise. A pass scores more often on a single play. But runs are worth more over the whole drive, because they rarely lose yards or the ball.
+B: Value of a play from the 4 or 5-yard line | expected points | Run=0.13 | Pass=-0.07
+cap: Computed from NFL games, 2023 to 2026. Course 7 explains expected points.
+F: {play:"snag", call:"c1", los:93, togo:7} :: Snag from the bunch near the goal line: traffic for man coverage, a triangle for zone.
+F: {play:"papop", call:"goal", los:98, togo:2} :: The goal-line pass. It looks like a run for one full second.
+W: red-zone
+H: What works down here
+- **Traffic.** Man coverage is common near the goal line: 40% Cover 0 and 32% Cover 1 inside the 5. Bunch, mesh and rub routes hurt it.
+- **The quarterback as a runner.** He gives you the extra man, and there is no deep field to defend for them.
+- **Fades** only with the right receiver. It is a low-percentage throw.
+- **Four downs.** From the 2 you have four tries. Do not hurry.
+Q: 1st & goal on the 4. You have your power runner and a good line. What is a sound first call? | A fade | *A run | A field goal :: Runs from there are worth more on average, and you still have three tries.
+H: Fourth and goal
+From the 1 or 2, going for it is almost always better than the field goal. Even if you fail, the other team starts at its own goal line, and that is worth something. Course 7 does the math.
+T(rule) Three points are a small loss :: An average trip to the red zone is worth about 5 points. So a field goal from the 5 is a disappointment that feels like success. Good coordinators feel the 4 points that are missing.
+C: Why is passing harder in the red zone? | The ball is heavier | *The defenders have less space to guard | Passes count less :: The end line helps the defense.
+C: How often does an NFL trip to the red zone end in a touchdown? | 30% | *56% | 85% :: And 31% end in a field goal.
+C: Which coverage family is very common inside the 5? | Prevent | *Man coverage | Quarters :: Cover 0 and Cover 1 together make 72% of the passes there.
+C: What are runs from the 4 or 5 worth compared with passes? | Less | *More on average, because they rarely lose yards or the ball | The same :: Passes score more often on one play, but they also fail harder.
+
+## sit-backed-up | Backed up | 5
+sum: Own 2-yard line. Your heels are in the end zone.
+goals: Know what can go wrong | Know safe ways out | Value every yard
+L: You start on your own 2. Behind you is the end zone, where a tackle costs 2 points and the ball. Welcome to the worst place on the field.
+SIT: 2 10:20 7-3 1&10 @98 :: On your own 2. 98 yards to go.
+What happened to NFL drives that began inside the own 5? 47% ended in a punt, 13% in a touchdown, 7% in a field goal, 11% in a turnover and 4% in a safety. So a touchdown is still three times as likely as a safety. Do not panic.
+H: Every yard counts double
+The punter needs about 15 yards behind the ball. If you punt from your own 5, he has only 13 or so, and the kick gets shorter.
+B: Where the other team starts after your punt | yards to your end zone | From your own 5=50 | From your own 10 to 19=59 | From your own 20 to 29=69 | From your own 30 to 39=78
+cap: Computed from NFL games, 2021 to 2026. More is better for you.
+Two first downs from the own 5 change everything, even if you punt later. Coaches call it **flipping the field**.
+H: How to get out
+1. First job: two or three yards :: Get away from the goal line. A sneak or a straight run gives the punter and the quarterback room.
+2. No slow plays in the end zone :: If the quarterback stands 5 yards deep in his own end zone, a sack is a safety. So is holding by a lineman in there.
+3. Then play normal football :: From the own 6 on, throw. Teams that only run here usually punt three plays later.
+F: {play:"duo", call:"load", los:3, togo:10, view:"near", hide:["zones","man"], norush:1} :: Duo from the own 3. No pullers, no waiting, straight ahead.
+W: field-position
+Q: You are on your own 1. Your left guard holds a rusher in the end zone. What does it cost? | Half the distance to the goal | *2 points: a safety | Nothing :: A foul by the offense in its own end zone is a safety.
+H: And on defense?
+If the other team is backed up, you smell points. Seven or eight in the box on first down, because most teams run: 70% of the time from their own 1 to 3. On 3rd & long, a normal rush and tight coverage. If they punt from their end zone, you start near midfield.
+T(tip) The hidden points of field position :: Pinning a team on its own 2 is worth almost 2 points compared with a start on its own 30. That is why a good punt gets applause from people who understand the game.
+C: What is the most common end of a drive that starts inside the own 5? | A safety | *A punt | A touchdown :: 47%. A safety is 4%.
+C: What is a good first call on your own 1? | A deep drop | *A quarterback sneak or a straight run | Outside zone with a deep handoff :: You want two yards of room and no risk behind the line.
+C: What does "flipping the field" mean? | Switching sides at the quarter | *Turning bad field position into good, even without scoring | A trick play :: Two first downs and a punt do it.
+C: Holding by the offense in its own end zone is... | 5 yards | 10 yards | *a safety :: 2 points for the defense, and it gets the ball.
+
+## sit-two-minute | The two-minute drill | 8
+sum: Points against seconds.
+goals: Know what each kind of play costs in time | Use timeouts and the sideline | Know the odds
+L: You are behind, the clock runs, and you have the ball. Now you have two opponents: the defense and the time.
+W: two-minute
+TABLE: Play | Time it uses
+| Incomplete pass | About 6 seconds
+| Catch, out of bounds | About 6 seconds, if the clock stops until the snap
+| Catch in bounds, hurry to the line | About 20 seconds
+| Catch in bounds, spike | About 15 seconds and one down
+| Catch in bounds, timeout | About 6 seconds and one timeout
+| Run in bounds, no hurry | About 40 seconds
+cap: Typical values, computed from NFL games.
+H: What you can do with 60 seconds
+Without timeouts, a minute is roughly 4 or 5 plays: two in bounds, two that stop the clock, and one for the end zone. With three timeouts it is 7 or 8. So a timeout is worth about 15 seconds, or one more play.
+That shows in the results. Drives in the second quarter that began in the own half with 40 to 60 seconds left scored 0.8 points on average without timeouts, and almost 2 points with three.
+H: Where to throw
+- **The sideline:** outs, comebacks, corner routes. A catch and a step out stops the clock.
+- **The middle for big gains:** 18 yards in the middle are worth the 15 seconds. 6 yards in the middle are not.
+- **Never:** a 3-yard checkdown in bounds with 25 seconds left and no timeout.
+F: {play:"outs", call:"prevent", los:45, togo:10} :: Quick outs. The defense gives you the short sideline, and you take it.
+H: Defenses change too
+Now they protect the sidelines and the deep ball and give you the middle. If they rush only three men, you have time. If they go to **prevent**, four or more men deep, take 10 to 12 yards again and again. Prevent defenses give up yards on purpose, in exchange for time.
+Q: You trail by 2 with 0:32 left, on their 38, one timeout. It would be a 55-yard kick. Your running back is open for 4 yards in the middle. Take it? | Yes, every yard counts | *Better a throw to the sideline for 8, or the ball away | Kneel down :: The catch in the middle costs time and a timeout for 4 yards.
+H: How much do you need?
+**Behind by 1 to 3:** a field goal is enough. You need to reach about their 35. Then get closer calmly: every 5 yards adds about 5 to 10 points of percentage.
+**Behind by 4 to 8:** only a touchdown helps. All four downs count, and there is no reason to kick on 4th down.
+B: Drives from the own 15 to 45 with 30 seconds to 2 minutes left in the game | % that did the job | Behind by 1 to 3, any score=48 | Behind by 4 to 8, touchdown=20
+cap: Computed from NFL games, 2021 to 2026. 136 and 138 drives.
+T(rule) Score, but not too early? :: If you are behind by 1 or 2 with 1:30 left on their 20, the other team would love to have the ball back. Let the clock run down before you kick. If you are behind by 6, forget that and take the touchdown.
+H: The spike
+Everybody lines up, the quarterback throws the ball into the ground. It stops the clock and costs a down. Use it when you have downs to spare and no timeout. With 4th down ahead or 40 seconds left, a real play is usually better.
+C: About how much time does a catch in bounds cost if you hurry? | 6 seconds | *20 seconds | 40 seconds :: Everybody has to run to the new line first.
+C: Behind by 5 with 1:10 left. 4th & 4 on their 30. What do you do? | Field goal | *Go for it | Punt :: Three points do not help. You need the touchdown.
+C: What does a prevent defense give you? | Deep balls | *Short and medium gains, in exchange for time | Nothing :: Take 10 yards at a time, as fast as you can.
+C: When is a spike a mistake? | On 1st down with 20 seconds and no timeout | *On 3rd down with a timeout left | Never :: It burns a down. A timeout stops the clock for free.
+
+## sit-four-minute | The four-minute offense | 6
+sum: You lead. The clock is your best runner.
+goals: Know how to end a game | Know when to pass anyway | Know the math of first downs
+L: You lead by 4 with 4 minutes to go, and you have the ball. Now the goal is a different one: **keep the ball until the clock says zero.**
+NFL teams that got the ball back with a lead of 1 to 8 points and 5 to 2 minutes left won 82% of those games. The other 18% usually punted too early.
+H: First downs are the currency
+Without a first down, three runs burn about 2 minutes if the other team has no timeouts. With three timeouts for them, the same three runs burn about 20 seconds. One new first down changes that completely: their timeouts are gone, and the next three runs burn 2 minutes.
+W: kneel
+1. Stay in bounds :: Always. A runner who steps out gives them 40 seconds.
+2. Snap late :: Let the play clock run to 3 or 2 seconds before every snap.
+3. No turnover, no penalty :: Holding stops the clock and costs 10 yards. Two hands on the ball.
+4. But win the down :: Three safe runs into nine men and a punt is the classic way to lose a game you had won.
+H: When to throw
+On 3rd & 6 with 3 minutes left most coaches face the same fear: an incomplete pass stops the clock. NFL teams throw anyway, on 4 of 5 third downs with 4 or more yards to go, and they are right. A new first down nearly ends the game. Forty seconds do not.
+F: {play:"boot", call:"load", los:48, togo:6} :: The bootleg fits this moment: the defense charges at the run, the quarterback can throw, run, or slide in bounds and keep the clock moving.
+Q: You lead by 3 with 2:20 left. 3rd & 5, the other team has one timeout. What is the best idea? | A safe run into the middle, then punt | *A short throw or a bootleg that can make the first down | A deep ball to the end zone :: One first down, and they may never see the ball again.
+H: The other side
+If you are the one without the ball: use your timeouts **on defense**, right after their first and second run. Each one saves about 40 seconds. After the two-minute warning there is one free stop less. And if they reach your 10 with a small lead, think about letting them score: 10 points behind with 1:40 left beats 3 points behind with no ball.
+T(warn) Do not score by accident :: You lead by 1 with 1:45 left and break free on their 30, and they have no timeouts. Slide down at the 2. Three kneel-downs and it is over. A touchdown gives them the ball back.
+C: What is the main goal of a four-minute offense? | Points | *Keep the ball and the clock running | Long passes :: Points are nice. An empty clock is the win.
+C: The runner is near the sideline with a lead and 3 minutes left. What should he do? | Step out to avoid a hit | *Go down in bounds | Throw the ball backward :: 40 seconds more.
+C: Why pass on 3rd & 6 with the lead? | To surprise the fans | *A first down is worth more than the 40 seconds a run would burn | The rules force you to :: Two more minutes of possession beat 40 seconds.
+C: You are the trailing team. When do you use your timeouts? | Save them for your own drive | *On defense after their runs, before the two-minute warning runs away | At kickoff :: They save 40 seconds each there, about 15 on offense.
+
+## sit-last-plays | One play left | 5
+sum: Hail Marys, sideline kicks and other small miracles.
+goals: Know the odds of a Hail Mary | Know when a kick is still possible | Know the lateral play
+L: Four seconds. One play. It almost never works, and people remember it for thirty years.
+H: The Hail Mary
+Three or four receivers run to the same spot in the end zone, the quarterback throws it as high and far as he can. One jumps, the others wait for the ball to bounce off somebody.
+F: {play:"hail", call:"prevent", los:48, togo:10} :: Everybody to one place. The defense keeps everyone behind the ball and **knocks it down**.
+Since 2021 there were 107 such throws at the end of a half in our data. 5 ended in a touchdown. That is a bit less than 1 in 20. The defense intercepted 28%, which costs nothing when the time is up.
+H: Can you still kick?
+Before you throw, ask your kicker. A 62-yard kick goes in more often than a Hail Mary: kicks of 60 yards and more went in 45% of the time, though coaches only try them with strong legs and good weather.
+TABLE: Ball on | Length of the kick | Goes in
+| Their 45 | 62 yards | About 45%
+| Their 40 | 57 | About 64%
+| Their 35 | 52 | About 74%
+| Their 30 | 47 | About 76%
+cap: Computed from NFL games, 2021 to 2026.
+So with 9 seconds left on their 46, a quick out for 8 yards and a kick beats a Hail Mary by far. If you need only a field goal, of course.
+W: last-seconds
+H: How long does a play take?
+- A quick out to the sideline: 4 to 6 seconds.
+- A route of 15 yards to the sideline: 6 to 8 seconds.
+- A Hail Mary: 6 to 9 seconds.
+- A field goal: 4 or 5 seconds.
+With 7 seconds you can throw a quick out **and** kick, if the receiver gets out. With 5 you should kick right away.
+Q: 0:08 left, you trail by 2, ball on their 43, no timeout. What gives you the best chance? | A Hail Mary | *A quick out for 6 to 8 yards, then a kick | A run up the middle :: From the 36 it is a 53-yard kick, about 3 out of 4. A Hail Mary works 1 in 20.
+H: Laterals
+If you are too far away even for a Hail Mary, there is the **hook and lateral**: a short pass, and then the ball goes backward from hand to hand until somebody finds a gap. A backward pass is always legal, as often as you like. It works about never. On the last play of a game about never is better than never.
+T(rule) On defense: knock it down :: Do not catch a Hail Mary. If you jump up and catch it, you may fall and lose the ball. Slap it to the ground and go home.
+C: How often did Hail Marys in our data end in a touchdown? | About half of the time | About 1 in 5 | *About 1 in 20 :: 5 of 107.
+C: What is usually better than a Hail Mary if a field goal is enough? | A punt | *A quick sideline throw and a long kick | A sneak :: Even a 57-yard kick goes in more often than not.
+C: What should a defender do with a Hail Mary? | Catch it and run | *Knock it to the ground | Hold the receiver :: The game is over when it hits the grass.
+C: Can a runner pass the ball backward to a teammate beyond the line? | No, never | *Yes, as often as he likes | Only once :: Only forward passes are limited.
+
+S: sit-s1 | The free down | off | 2
+sit: 2 8:10 7-10 2&1 @52 to 3-3
+story: 2nd & 1 near midfield. The defense packs the line. What is the smartest use of this down?
++ A play-action shot down the field :: Eight men are close, everybody expects a run, and a miss still leaves 3rd & 1.
+~ A run for the first down :: You will probably get it, and you waste a free try.
+- A quick screen that needs the whole line outside :: Slow and risky for a down you do not need to risk.
+S: sit-s2 | Second and eleven | off | 2
+sit: 1 5:55 3-0 2&11 @64 to 3-3
+story: A run lost a yard. 2nd & 11, one safety deep, seven in the box. What now?
++ Curl flat or a crossing route for 6 to 12 yards :: Passes on this distance work clearly more often than runs, and even 6 yards help.
+- Inside zone, to get something back :: 30% of the time that works. Usually it brings 3rd & 9.
+~ A screen :: Fine if they rush hard. Against seven men who sit back it gains little.
+S: sit-s3 | Two yards, two tries | off | 2
+sit: 3 3:15 14-17 3&2 @38 to 3-3
+story: 3rd & 2 on their 38. You have decided to go on fourth down if it is 2 yards or less. What is a good third-down call?
++ A quick play that can also break: slants or an option run :: You have two tries for two yards, so you can aim a bit higher.
+~ Quarterback sneak now and another one if needed :: With 2 yards to go the first one works less than half the time. The second from 1 yard is great. Together it is not bad at all.
+- A field goal on third down :: You give away two good tries, and a touchdown with them.
+S: sit-s4 | Third and thirteen | off | 2
+sit: 2 1:55 10-7 3&13 @36 to 2-3
+story: 3rd & 13 on their 36, just before halftime. Your kicker is reliable up to 50 yards. What do you call?
++ A quick, safe throw for 5 to 8 yards :: From the 36 the kick is 53 yards. From the 30 it is 47, and you avoided the sack that ruins everything.
+~ A dig at 15 yards with seven men protecting :: Brave and possible. A sack costs you three points.
+- A run to the outside :: It loses yards more often than other runs, and it gains little here.
+S: sit-s5 | First and goal | off | 2
+sit: 3 9:40 13-14 1&5 @5 to 3-3
+story: 1st & goal on the 5. What is your plan for the series?
++ Two runs or options first, a pass from the bunch later, and use the fourth down from the 1 or 2 :: Runs are worth more down here, and with four tries you are never in a hurry.
+~ Three passes :: A touchdown about 4 times in 10 per try. You also risk the sack and the interception.
+- Kick on first down to be safe :: 3 points for a position worth almost 6.
+S: sit-s6 | Heels in the end zone | off | 2
+sit: 1 9:05 0-0 1&10 @98 to 3-3
+story: First and ten on your own 2. What do you call?
++ A straight run or a sneak for two or three yards :: Room for the quarterback, room for the punter, then normal football.
+- A deep dropback :: The quarterback would stand 5 yards deep in his own end zone. A sack is a safety.
+~ A quick throw outside :: Safe enough with a good arm. If it falls, you are still on the 2.
+S: sit-s7 | Forty-one seconds | off | 3
+sit: 4 0:41 24-26 1&10 @52 to 1-0
+story: You trail by 2 with one timeout. The ball is on your own 48, and there are 41 seconds left. What is the first call?
++ A 15-yard out or comeback to the sideline :: One catch like that brings you close to a kick, with 34 seconds left and the timeout in your pocket.
+~ A dig over the middle for 18 yards :: It gets you there too, and it costs the timeout.
+- Three-yard checkdown to the back :: 20 seconds for 3 yards.
+S: sit-s8 | They have no timeouts | off | 2
+sit: 4 1:52 20-17 1&10 @61 to 2-0
+story: You lead by 3 with 1:52 left, 1st & 10. The other team has no timeouts. What do you call?
++ Kneel three times :: Each snap burns about 40 seconds. Three of them cover the whole 1:52.
+~ Three careful runs :: The same clock, plus a small risk of a fumble you do not need.
+- A pass to make sure :: You have already won. Only a mistake can change that.

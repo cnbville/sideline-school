@@ -1,0 +1,263 @@
+# zero | Football from zero | Beginner
+tagline: Never watched a game? Start here.
+about: The goal of the game, the four tries, the field, the points, the 22 players and the clock. After this course you can follow any game on TV.
+
+## zero-goal | What the game is about | 4
+sum: Two teams fight over territory, one short burst at a time.
+goals: Say in one sentence what each team wants | Know what a play is and when it ends | Tell the offense from the defense
+L: American football is a fight over **ground**. One team has the ball and tries to move it down the field. The other team tries to stop them.
+Each team has 11 players on the field. The team with the ball is the **offense**. The team without it is the **defense**. At each end of the field lies an **end zone**. Carry the ball into the other team's end zone, or catch it there, and you score a **touchdown**.
+F: {play:"iz", call:"c3", los:35, togo:10, view:{x0:-26.65,x1:26.65,y0:-9.6,y1:16}, norush:1, hide:["zones","man"]} :: The light circles are the offense. They attack toward the top of the picture. The dark squares are the defense. Press play to see one play from start to end.
+H: The game comes in short bursts
+Football does not flow like soccer or basketball. It is played in short bursts called **plays**. A play lasts about 5 seconds. Then everybody stops, both teams talk, and the next play starts from the spot where the last one ended.
+That break is what makes football special. Before every single play, both teams choose a plan in secret. It is chess with very large pieces. The people who choose those plans are the **coordinators**, and by the end of this school you will think like one.
+1. The huddle :: The offense gets the plan for the next play. The defense gets its own plan at the same moment.
+2. The line-up :: Both teams line up face to face. The imaginary line between them, where the ball lies, is the **line of scrimmage**.
+3. The snap :: The player in the middle of the offense, the **center**, passes the ball back between his legs. This is the **snap**. Now the play is live.
+4. The play :: The offense runs with the ball or throws it.
+5. The whistle :: The play ends when the player with the ball is tackled, runs out of bounds, or scores, or when a throw hits the ground.
+H: Two ways to move
+- **Run:** a player carries the ball forward. Safe, steady, usually a few yards.
+- **Pass:** the **quarterback** throws the ball to a teammate farther down the field. More yards, more risk.
+In NFL games from 2023 to 2025 teams tried to pass on about 6 of 10 plays. A run gained 4.2 yards on average, a throw 7.1 yards.
+T(rule) One forward throw per play :: The offense may throw the ball forward once per play, and only from behind the line of scrimmage. It may toss the ball backward or sideways as often as it likes.
+Q: The quarterback throws the ball and it hits the ground before anybody catches it. What happens? | The defense gets the ball | *The play is over and the ball goes back to where the play started | The offense may pick it up and run :: A throw that hits the ground is an **incomplete pass**. Nothing gained, nothing lost, except one try.
+H: When the ball changes hands
+The defense can win the ball too. If a defender catches the quarterback's throw, that is an **interception**. If a runner drops the ball and a defender grabs it, that is a **fumble** the defense has recovered. Both are called **turnovers**, and few things change a game more.
+C: Which team is trying to score most of the time? | *The offense | The defense | Whoever kicked off :: The offense has the ball and moves toward the end zone.
+C: What starts a play? | The referee's whistle | *The snap | A kick :: The center passes the ball back between his legs. From then on the play is live.
+C: What is an interception? | A runner drops the ball | A pass that hits the ground | *A defender catches the quarterback's throw :: The defense takes the ball away in the air.
+C: How many players does each team have on the field? | 9 | *11 | 15 :: Eleven against eleven, on every play.
+
+## zero-downs | Four tries for ten yards | 5
+sum: The one rule that everything else hangs on.
+goals: Read "3rd & 4" and know what it means | Know what happens after each result | Understand why third down is so tense
+L: The offense gets **4 tries to move the ball 10 yards**. If it makes the 10 yards, it gets 4 new tries. If not, the other team gets the ball.
+Each try is called a **down**. The first try is 1st down, the next one 2nd down, and so on. A fresh set of four tries is itself called a **first down**. So when the crowd cheers "first down", their team has just earned four new tries.
+F: {play:"stick", call:"c3", los:42, togo:10, to:"Y", hide:["zones","man"], norush:1} :: The blue line is where the ball lies. The yellow line is 10 yards farther. Get the ball there within four tries.
+H: How to read it
+People say the down first, then the yards that are still missing. **"2nd and 7"** means: it is the second try, and 7 yards are missing. On screen it reads "2nd & 7".
+TABLE: You see | It means
+| 1st & 10 | First try, 10 yards to go. The normal start.
+| 2nd & 4 | Second try. The first one gained 6 yards.
+| 3rd & 12 | Third try. Something went backward.
+| 4th & 1 | Last try, one yard missing. Now the coach has to decide.
+| 1st & goal | The end zone is closer than 10 yards. The only way to get new tries is to score.
+W: chains
+H: The arithmetic
+Every result changes two numbers. The down goes up by one. The distance goes down by the yards you gain, and up by the yards you lose.
+X: From one play to the next = new distance = old distance − yards gained :: 1st & 10, gain 6: now it is 2nd & 4 ;; 2nd & 4, lose 3: now it is 3rd & 7 ;; 3rd & 7, gain 7 or more: 1st & 10 again
+Q: It is 2nd & 7 and the runner gains 4 yards. What comes next? | 2nd & 3 | *3rd & 3 | 1st & 10 | 3rd & 7 :: One more try is gone, and 7 minus 4 leaves 3 yards.
+H: Why third down matters
+On fourth down most teams do not use their last try. They kick the ball away instead, because a failed fourth down hands the other team the ball right there. That makes **third down** the last real chance on most drives.
+B: How often NFL teams made it on 3rd down | % | 1 yard to go=69 | 3 yards=51 | 5 yards=44 | 7 yards=36 | 10 yards=28 | 11 to 15 yards=20
+cap: Computed from all NFL games, 2023 to 2025.
+T(tip) The first thing to learn from this school :: Look at the bars. Third and short works, third and long mostly fails. So a good offense wins on 1st and 2nd down, long before third down comes.
+C: What does "3rd & 2" mean? | 3 yards to go on the 2nd try | *Third try, 2 yards to go | Third quarter, 2 minutes left :: The down comes first, then the missing yards.
+C: It is 1st & 10 and you gain 12 yards. What is next? | 2nd & 2 | *1st & 10 | 1st & goal :: You passed the yellow line, so you start over with four new tries.
+C: It is 2nd & 5 and the quarterback is tackled 8 yards behind the ball. | *3rd & 13 | 3rd & 3 | 2nd & 13 :: You lose the try and the 8 yards. 5 plus 8 is 13.
+C: Why do teams usually kick on 4th down? | The rules demand it | *If they fail, the other team gets the ball right there | A kick is worth more points :: A kick sends the other team far away. A failed try leaves them close to your end zone.
+
+## zero-field | Reading the field | 4
+sum: The lines, the numbers, and whose side you are on.
+goals: Say where the ball is, like a commentator | Know the red zone and the end zone | Know what the hash marks are for
+L: The field is **100 yards long** and a little over **53 yards wide**. Behind each goal line comes an end zone, 10 yards deep.
+The big numbers count from both ends to the middle: 10, 20, 30, 40, 50, and then back down again. The 50 is the middle of the field. A thin line crosses the field every 5 yards.
+W: field-parts
+H: Whose 30 is it?
+Every number except 50 exists twice, so you have to say whose half it is in. Your **own** half is the side you defend. **"On your own 30"** means 30 yards from the end zone you protect, with 70 yards to go. **"On their 30"** means 30 yards from scoring.
+SIT: 2 8:15 7-3 1&10 @70 :: On your own 30: 70 yards to a touchdown.
+SIT: 2 5:02 7-3 1&10 @30 :: On their 30: 30 yards to a touchdown. This is already close enough for a kick at the goal.
+Q: Your team has the ball on the other team's 12. How far is it to a touchdown? | *12 yards | 38 yards | 88 yards :: The number counts from the nearest goal line, and here that is the one you attack.
+H: The parts with names
+D: Goal line = The front edge of the end zone. The ball only has to touch the air above it for a touchdown.
+D: End zone = The last 10 yards on each side. This is where touchdowns happen.
+D: Red zone = The last 20 yards before the end zone you attack.
+D: Sideline = The long edge of the field. Step on it and you are out of bounds, and the play is over.
+D: Hash marks = The short lines in the middle. When a play ends near a sideline, the next one starts from the nearest hash mark, so that there is always room on both sides.
+D: Goal posts = The big yellow fork at the back of each end zone. Kicks have to go between the two arms.
+H: Why the place matters
+The same play is worth more or less depending on where you are. Near your own goal line a mistake can cost you points right away. Near theirs there is less room to throw, because the back of the end zone works like one more defender. Later you will learn numbers for this. For now remember three areas:
+- **Backed up:** inside your own 10. Be careful.
+- **The open field:** between the two 20s. Everything is possible.
+- **The red zone:** inside their 20. Here drives turn into 7 points, 3 points, or nothing.
+T(rule) The other half is worth yards too :: Teams that started a drive on their own 20 to 25 scored 1.6 points on average. Teams that started past midfield, on the other team's 40 to 50, scored 2.5. Every yard counts, even without a touchdown.
+C: The commentator says "first down on their own 25". How far is the end zone? | 25 yards | *75 yards | 50 yards :: Their own 25 is 25 yards from the end zone they protect, so 75 from the one they attack.
+C: What is the red zone? | Your own last 20 yards | *The last 20 yards before the end zone you attack | The area outside the sidelines :: Inside the 20 the field gets short and the points get close.
+C: A runner is tackled right next to the sideline. Where does the next play start? | At the sideline | *At the nearest hash mark, on the same yard line | In the exact middle of the field :: The ball comes back in, so the offense has room on both sides.
+C: Which line has no "own" or "their"? | The 20 | The goal line | *The 50 :: The 50 is the exact middle. There is only one.
+
+## zero-scoring | How points happen | 5
+sum: Six, one, two, three and two: the five ways to score.
+goals: Know all the ways to score | Understand scores like 17 or 20 | Know why three points and seven points matter
+L: The big one is the **touchdown**. It is worth **6 points** and gives you a chance to add one or two more right away.
+TABLE: Score | Points | How | How often it works
+| **Touchdown** | 6 | Carry the ball into the end zone or catch it there | About 1 drive in 5
+| **Extra point** | 1 | After a touchdown: a short kick through the posts | About 95%
+| **Two-point conversion** | 2 | After a touchdown: one play from the 2-yard line | About half
+| **Field goal** | 3 | A kick through the posts, usually on 4th down | About 85%
+| **Safety** | 2 | Tackle the ball carrier in his own end zone | Rare
+cap: Computed from NFL games, 2021 to 2026.
+H: After a touchdown
+The team that scored picks one of two extras. Almost everybody takes the kick, because it nearly always works. Going for two is a real play from very close, and it works about every other time. When a coach should do that is one of the best arguments in football. You will be able to win it after course 7.
+W: scoring
+H: Points without a touchdown
+If the offense gets stuck but is close enough, it can kick a **field goal** on 4th down. The ball has to fly between the two arms of the goal posts, over the bar. The closer, the safer.
+B: Field goals that go in, by distance | % | Under 30 yards=98 | 35 to 39=91 | 40 to 44=84 | 45 to 49=76 | 50 to 54=74 | 55 to 59=64
+cap: Computed from NFL games, 2021 to 2026. The distance counts from the kick, about 17 yards more than the yard line of the ball.
+X: How long is the kick? = yard line + 17 :: The ball lies on their 30 ;; Add 10 yards, because the posts stand at the back of the end zone ;; Add 7 yards, because the ball is snapped back to the kicker ;; 30 + 17 makes a 47-yard field goal
+Q: The offense is stuck on the other team's 25 on 4th & 9. How long is the field goal? | 25 yards | 35 yards | *42 yards :: 25 plus 17 is 42. That goes in about 84 times out of 100.
+H: The rare one
+A **safety** happens when the player with the ball is tackled in his own end zone. The defense gets 2 points, and it gets the ball too. That is why teams get nervous when they start on their own 2-yard line.
+T(tip) Think in scores :: Commentators talk about a "one-score game". One possession can bring at most 8 points: a touchdown plus two. So a team that is behind by 8 or less needs only one good drive. Behind by 9 it needs two.
+C: How many points is a touchdown worth before anything else happens? | 7 | *6 | 3 :: Six. The seventh comes from the kick afterward.
+C: A team has 10 points. What is the most likely way? | Five safeties | *One touchdown with the extra point, and one field goal | Two touchdowns :: 6 plus 1 plus 3 makes 10.
+C: Your team is behind by 8. How many good drives does it need at least? | *One | Two | Three :: A touchdown plus a two-point conversion makes 8.
+C: The ball is on their 33. How long would the field goal be? | 33 yards | 43 yards | *50 yards :: 33 plus 17. That is a long one, good about 3 times out of 4.
+
+## zero-offense | The eleven on offense | 5
+sum: Who they are, where they stand, and what they do.
+goals: Name the players on offense | Know who may catch a pass | See why the big men in the middle decide games
+L: Eleven players, three families: the **line** in front, the **quarterback** behind it, and the players who run and catch.
+W: positions {side:"off"}
+H: The five in the middle
+The **offensive line** is five very large men: a **center**, two **guards** and two **tackles**. Their job is to **block**: push defenders out of the way of a runner, or stand between them and the quarterback. They are not allowed to catch a forward pass.
+You will rarely hear their names, and they decide most games. When they win, everything the offense does looks easy.
+H: The quarterback
+The **quarterback** gets the ball on almost every play. He tells the others the plan, looks at the defense, may change the plan, and then hands the ball to a runner or throws it. He has about two and a half seconds to throw. After that the defense is usually on top of him.
+When a defender tackles him before he can throw, it is a **sack**. The offense loses the try and about 7 yards.
+H: The ones who touch the ball
+D: Running back (RB) = Stands next to or behind the quarterback. Carries the ball, catches short passes, and helps to block.
+D: Wide receiver (X, Z, H) = Fast players who run planned paths, called routes, and catch passes. The one who lines up closer to the line is the slot receiver.
+D: Tight end (Y) = Half blocker, half receiver. Lines up right beside the offensive line.
+D: Fullback (FB) = An extra blocker in front of the running back. Not every team uses one.
+F: {form:"gun22", los:35, nodef:1} :: A typical line-up: three wide receivers (X, H, Z), a tight end (Y), a running back (RB) and the quarterback (QB) behind his five linemen.
+Q: Which of these players may not catch a normal forward pass? | The tight end | The running back | *The left guard :: The five linemen in the middle are blockers. Only the other five, and the quarterback himself, may catch one.
+H: How the work is split on one play
+On a pass, the line protects, the receivers run their routes, and the quarterback finds the open one. On a run, everybody except the runner blocks. Even the star receiver far outside is supposed to keep his defender busy.
+T(rule) Eleven jobs, one plan :: Every player has a job on every play. If one lineman steps the wrong way, a good plan loses 3 yards. That is why football teams practice the same thing a thousand times.
+C: What do the five offensive linemen do? | *They block for the runner and the quarterback | They catch short passes | They kick the ball :: Blocking is their whole job, and it decides most plays.
+C: What is a sack? | A dropped pass | *The quarterback is tackled behind the line before he can throw | A kick that misses :: The offense loses a try and about 7 yards.
+C: Which player is part blocker and part receiver? | The center | The wide receiver | *The tight end :: He lines up beside the line and can do both.
+C: Who gets the ball right after the snap on almost every play? | The running back | *The quarterback | The left tackle :: The center snaps it to him. Then he hands it off or throws it.
+
+## zero-defense | The eleven on defense | 5
+sum: Three layers that try to stop everything at once.
+goals: Name the three layers of a defense | Know who rushes and who covers | Know what a blitz is
+L: The defense stands in three layers. The front fights the big men, the middle reacts, and the back makes sure nothing terrible happens.
+W: positions {side:"def"}
+H: Layer 1: the line
+**Defensive tackles** (T) stand inside and clog the middle. **Defensive ends** (E), also called **edge rushers**, stand outside and hunt the quarterback. Most plays start with four of them right at the line.
+H: Layer 2: the linebackers
+**Linebackers** (W, M) stand a few yards back. They have the hardest reading job on the field: on a run they must charge forward, on a pass they must drop back and cover. The offense spends all day trying to fool them.
+H: Layer 3: the secondary
+D: Cornerback (C) = Covers the wide receivers near the sidelines. The loneliest job in football.
+D: Nickel (N) = An extra cornerback who covers the slot receiver. Named after the 5-cent coin, because he is the fifth man in the back.
+D: Safety (FS, SS) = Stands deepest. The last man between a big play and a touchdown.
+F: {form:"gun22", call:"c3", hide:["zones","man"], norush:1, los:35} :: The dark squares: ends and tackles in front, two linebackers and a nickel behind them, two cornerbacks outside, two safeties in the back.
+H: What they do on a pass
+On every pass some defenders **rush** the quarterback, and the others **cover** the receivers. The usual split is 4 rushers and 7 in coverage. If five or more come, it is called a **blitz**. More rushers mean less time for the quarterback, and fewer defenders behind them.
+Q: The defense sends 6 players after the quarterback. How many are left to cover the receivers? | 4 | *5 | 6 :: 11 minus 6. Each rusher is one man less in coverage. That is the price of a blitz.
+H: Two ways to cover
+- **Man to man:** each defender follows one receiver wherever he goes.
+- **Zone:** each defender guards an area and watches the ball.
+Most of the chess in football starts with this choice. Course 4 is all about it.
+T(tip) What to watch :: On the next pass play, do not look at the ball. Look at the deepest defenders. If they run backward before the ball is snapped, they are afraid of something long.
+C: Who stands deepest on defense? | The defensive tackle | *The safety | The linebacker :: The safety is the last man. If he misses, it is often a touchdown.
+C: What is a blitz? | A long pass | *Five or more defenders rush the quarterback | A fake kick :: The defense trades cover men for pressure.
+C: Which defenders usually cover the wide receivers near the sideline? | The defensive ends | *The cornerbacks | The linebackers :: They play outside, often without help.
+C: Why is a linebacker's job hard? | He may not tackle | He has to call the plays for the offense | *He must stop the run and cover the pass, and he has a moment to decide which one it is :: Offenses use fakes to make him choose wrong.
+
+## zero-drive | One drive from start to finish | 6
+sum: Follow eight plays and everything from this course comes together.
+goals: Follow a whole drive | See how each result leads to the next call | Know the four ways a drive ends
+L: A **drive** is everything one offense does from the moment it gets the ball until it loses it or scores. Let us walk through one.
+Your team is behind 7 to 10 in the second quarter. The other team has just kicked off, and you start on your own 30.
+SIT: 2 9:20 7-10 1&10 @70 :: First play. 70 yards to go.
+1. 1st & 10, own 30: run for 4 :: A handoff up the middle. Nothing special, and that is fine. Now it is 2nd & 6.
+2. 2nd & 6, own 34: pass for 9 :: The receiver catches it past the yellow line. **First down**, four new tries.
+3. 1st & 10, own 43: incomplete :: The throw is too high. The ball comes back to the 43. Now 2nd & 10.
+4. 2nd & 10, own 43: run for 3 :: Everybody expected a pass after the miss. A small gain. 3rd & 7.
+5. 3rd & 7, own 46: pass for 19 :: The defense blitzes, the quarterback throws just in time. First down on their 35.
+F: {play:"dagger", call:"blitz1", los:46, togo:7, out:{kind:"complete",to:"X",gain:19}} :: Play 5. X runs across the middle at 15 yards while the slot receiver pulls the safety away. Press play.
+6. 1st & 10, their 35: sack :: The left tackle loses his man. 7 yards back. 2nd & 17.
+7. 2nd & 17, their 42: pass for 12 :: Not enough for a first down, but a lot closer. 3rd & 5.
+8. 3rd & 5, their 30: incomplete :: Now it is 4th & 5 on their 30.
+SIT: 2 4:55 7-10 4&5 @30 :: Last try. What would you do?
+Three choices: go for it, kick a field goal from 47 yards, or punt. The kicker trots out, and the ball sails through. **10 to 10.**
+Q: Why did the team not punt on 4th & 5 from their 30? | Punting is not allowed there | *It is close enough for 3 points, and a punt would gain almost nothing | They had no time :: A 47-yard kick goes in about 3 times out of 4. A punt from there would move the other team back only 10 or 20 yards.
+H: Four ways a drive ends
+B: How NFL drives end | % | Punt=35 | Touchdown=22 | Field goal=16 | Turnover=10 | End of the half=7 | Stopped on 4th down=6 | Missed field goal=3
+cap: Computed from NFL games, 2023 to 2025.
+So the most common end is a **punt**: a long kick on 4th down that hands the ball over, far away from your own end zone. A little more than a third of all drives bring points.
+T(rule) Drives are the real unit of the game :: Each team gets about 11 drives in a game. Two or three good ones more than the other team, and you win. That is why coaches hate to waste one.
+W: chains {start:"drive"}
+C: What is a drive? | One single play | *All plays from getting the ball until losing it or scoring | A long run :: Teams get about 11 of them per game.
+C: What is the most common end of an NFL drive? | A touchdown | A turnover | *A punt :: 35 of 100 drives end with one. Touchdowns come second, with 22.
+C: On 2nd & 17 the offense gains 12 yards. Was that a bad play? | Yes, no first down | *No, 3rd & 5 is much easier than 3rd & 17 | It does not matter :: Third and 5 works 44% of the time. Third and very long less than 10%.
+C: 4th & 6 on your own 25, second quarter. What do most teams do? | Kick a field goal | Go for it | *Punt :: A field goal from there would be 92 yards long, and a failed try would hand the other team 3 points or more.
+
+## zero-clock | The clock and the end of the game | 5
+sum: Sixty minutes that take three hours, and why the last two feel like twenty.
+goals: Know when the clock stops | Know what a timeout is worth | Know how overtime works
+L: An NFL game has **four quarters of 15 minutes**. With all the breaks it takes about three hours. After the second quarter comes **halftime**.
+The clock is a weapon. The team that leads wants it to run. The team that is behind wants it to stop. So you need to know when it does which.
+W: clock
+TABLE: What happened | The clock
+| Runner tackled in bounds | Keeps running
+| Complete pass, tackled in bounds | Keeps running
+| Incomplete pass | Stops until the next snap
+| Runner goes out of bounds | Stops, then usually starts again on the referee's signal
+| Touchdown, field goal, change of possession | Stops
+| Timeout | Stops until the next snap
+cap: Late in each half the sideline becomes stronger: in the last 2 minutes before halftime and the last 5 minutes of the game, going out of bounds stops the clock until the next snap.
+H: Two clocks
+Besides the game clock there is the **play clock**. The offense has 40 seconds from the end of one play to start the next. If it is too slow, it loses 5 yards. A team that leads lets those 40 seconds melt away. In NFL games about 38 seconds pass between two plays when the clock keeps running.
+H: Timeouts and the two-minute warning
+Each team has **3 timeouts per half**. A timeout stops the clock. Unused timeouts from the first half are gone after halftime. The clock also stops once by itself with two minutes left in each half: the **two-minute warning**.
+Q: Your team leads by 4 with 1:50 left and has the ball. The other team has no timeouts. What do you want? | Throw long passes | *Stay in bounds and keep the clock running | Score as fast as possible :: Every second that runs is a second they do not get.
+T(warn) The incomplete pass :: Late in a game an incomplete pass by the leading team is a gift. It stops the clock for free, as if the other team had one more timeout.
+H: If the score is level after 60 minutes
+Then comes **overtime**. In the regular season it is one extra period of 10 minutes. Both teams get the ball at least once. If it is still level after that, the next score wins. If nobody scores, the game ends in a tie. In the playoffs they play until somebody wins.
+Only about 1 game in 20 goes to overtime. Yet more than half of all games are within one score at the end, 8 points or less. That is why clock skill decides seasons.
+C: Which result stops the clock until the next snap at any time of the game? | A run for 6 yards | A catch in the middle of the field | *An incomplete pass :: The ball hits the ground, the clock stands.
+C: How many timeouts does a team have? | 3 per game | *3 per half | 1 per quarter :: And you cannot carry them over halftime.
+C: The leading team has the ball with 3 minutes left. Which play fits best? | *A run up the middle | A long pass to the sideline | A trick play :: A run keeps the clock moving and rarely goes wrong.
+C: A regular season game is level after overtime. What happens? | They play on until somebody scores | *It ends in a tie | A kicking contest :: Only playoff games go on until there is a winner.
+
+S: zero-s1 | A yard to go | off | 1
+sit: 2 6:10 7-7 3&1 @55 to 3-3
+story: Third down, one yard missing, in the middle of the field. What do you call?
++ A run straight ahead behind your biggest men :: Runs on 3rd or 4th & 1 work about 7 times out of 10, and a quarterback who dives straight ahead makes it 8 times out of 10.
+~ A short pass :: Fine as a surprise, but passes on 3rd or 4th & 1 work less often, about 58%.
+- A long throw to the end zone :: You need one yard. A long throw fails more often than not and wastes an easy first down.
+S: zero-s2 | Fourth down far from home | head | 1
+sit: 1 8:40 0-0 4&8 @78 to 3-3
+story: It is early, the score is level, and you are on your own 22 with 8 yards missing on 4th down. What now?
++ Punt :: You make 4th & 8 only about 3 times out of 10. If you fail here, the other team is already close enough to kick a field goal.
+- Go for it :: Seven times out of ten they get the ball 22 yards from your end zone.
+- Kick a field goal :: From here it would be a 95-yard kick. The NFL record is 68.
+S: zero-s3 | Points or a gamble | head | 1
+sit: 2 0:09 10-10 4&6 @21 to 0-3
+story: Nine seconds before halftime. 4th & 6 on their 21, and you have no timeouts. What do you do?
++ Kick the field goal :: 38 yards, good about 9 times out of 10. Three points before halftime, and there is no time left to miss them.
+~ Throw into the end zone :: It could work, but you would trade an almost sure 3 points for a throw that mostly fails.
+- Run up the middle :: Even a gain of 6 leaves you with the clock running out and nothing on the board.
+S: zero-s4 | Whose clock is it? | off | 1
+sit: 4 1:35 21-17 2&8 @60 to 1-0
+story: You lead by 4 with 1:35 to go, and the other team has no timeouts left. Your ball, 2nd & 8. What do you call?
++ A run, and tell the runner to stay in bounds :: About 40 seconds go by after each run. Two of them and the game is almost over.
+- A pass to the sideline :: If it falls to the ground, the clock stops. You give them the time they do not have.
+~ Kneel down with the quarterback :: Safe, but let us count: two kneels burn about 80 seconds, and then you may have to punt with a few seconds left. Close, but a run burns the same time and can win it outright.
+S: zero-s5 | They need everything | def | 1
+sit: 4 0:20 24-20 1&10 @55 to 1-0
+story: You are on defense and lead by 4. They have 55 yards to go, 20 seconds and no timeouts. What matters most?
++ Keep everything in front of you and in bounds :: Short gains in the middle do not hurt you. Only the end zone does. Tackle them in bounds and the clock does the rest.
+~ Send six men at the quarterback :: It can end the game with a sack. It also leaves your deepest players alone, and one missed tackle is a touchdown.
+- Cover the short passes tightly :: They cannot win with short passes. You would open the only door that beats you.
+S: zero-s6 | First down near midfield | off | 1
+sit: 1 12:00 0-0 1&10 @52 to 3-3
+story: First and 10 near the middle of the field, early in the game. Your running back gained 5 yards last time. What is a sensible plan?
++ Anything on your list, with a pass a little more often than people think :: On 1st & 10 passes gain 7.3 yards on average, runs 4.7. A mix keeps the defense honest.
+~ Run again :: Safe and fine. Always running on first down makes you easy to stop.
+- Punt right away to win ground :: You have four tries. Giving them away is the worst thing you can do.

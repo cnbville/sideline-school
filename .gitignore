@@ -1,0 +1,9 @@
+# downloads and results of the scripts in tools/data
+nfl-data/
+# test pictures and builds
+out/
+build/
+node_modules/
+__pycache__/
+*.dmg
+.DS_Store

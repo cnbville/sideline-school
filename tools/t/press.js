@@ -1,0 +1,24 @@
+// Type into a field and press a button at once: does the press arrive? A change that draws the page again can swallow it.
+// node tools/t/press.js [site folder]
+const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path"), root = path.resolve(process.argv[2] || "site"), poker = fs.existsSync(path.join(root, "js/poker.js"));
+const TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2" };
+const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split("?")[0]).replace(/\/$/, "/index.html")); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": TYPE[path.extname(f)] || "application/octet-stream" }); r.end(d); }); });
+const state = ["state-real.json", "state.json"].map(f => path.join(__dirname, "..", f)).find(f => fs.existsSync(f)), KEY = poker ? "showdown-school" : "sideline-school", FIELD = 'main input[type="text"], main input:not([type]), main input[type="number"], main textarea';
+let bad = 0; const no = (...t) => { bad++; console.log("LOST", ...t); };
+srv.listen(0, "127.0.0.1", async () => {
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 1000 }, reducedMotion: "reduce" }), p = await c.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message)); p.setDefaultTimeout(4000);
+  await c.addInitScript(([k, s]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, s); }, [KEY, fs.readFileSync(state, "utf8")]); await p.goto(`http://127.0.0.1:${srv.address().port}/`); await p.waitForSelector("h1");
+  await p.evaluate(() => { const name = e => { const x = e.target.closest("button, a, select"); return x ? x.textContent.trim().slice(0, 40) : ""; }; window.__c = []; document.addEventListener("pointerdown", e => { window.__d = name(e); }, true); document.addEventListener("click", e => { window.__c.push(name(e)); }, true); });
+  const go = async h => { await p.evaluate(h => { location.hash = "#search"; }); await p.waitForTimeout(30); await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(90); };
+  // football: a real game in the log and a signed job, so that both forms are there
+  let pages = poker ? ["clock", "nights", "you", "class", "check", "library-tools", "courses"] : ["you", "class", "courses", "sheet", "designer", "gamelog", "season"];
+  if (!poker) { const id = await p.evaluate(() => { const S = window.Store; S.s.jobs.off = [Date.now(), 9]; return S.book.save("games", { a: "Geese", b: "Otters", title: "", d: S.dayKey(), sa: 0, sb: 0, c: [], note: "" }); }).catch(() => null); pages.push("contract"); if (typeof id === "string") pages.push("game-" + id); else { await go("gamelog"); const n = p.locator("main button", { hasText: /new game|chart a game|start/i }).first(); if (await n.count()) { await n.click(); await p.waitForTimeout(100); const d = p.locator("dialog[open]"); if (await d.count()) { await d.locator("input").nth(0).fill("Geese"); await d.locator("input").nth(1).fill("Otters"); await d.locator('button[type="submit"], .st-btn.primary').first().click(); await p.waitForTimeout(150); } const h = await p.evaluate(() => location.hash.slice(1)); if (/^game-/.test(h)) pages.push(h); else no("no game page to test", h); } } }
+  let n = 0; for (const h of pages) { await go(h); const nf = Math.min(6, await p.locator(FIELD).count()), nb = Math.min(9, await p.locator("main button:visible").count()); let k0 = n;
+    for (let i = 0; i < nf; i++) for (let k = 0; k < nb; k++) {
+      await go(h); const f = p.locator(FIELD).nth(i); if (!await f.count() || !await f.isVisible() || !await f.isEditable()) continue; const kind = `${await f.getAttribute("type")} ${await f.getAttribute("inputmode")}`; await f.fill(/number|numeric|decimal/.test(kind) ? String(3 + k) : "Test " + k).catch(() => {});
+      const t = p.locator("main button:visible").nth(k); if (!await t.count() || await t.isDisabled()) continue; await t.scrollIntoViewIfNeeded().catch(() => {}); const bb = await t.boundingBox().catch(() => null); if (!bb) continue; await p.evaluate(() => { window.__c = []; window.__d = ""; });
+      await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down(); await p.waitForTimeout(25); await p.mouse.up(); await p.waitForTimeout(25); const [down, clicks] = await p.evaluate(() => [window.__d, window.__c]); n++; if (down && !clicks.includes(down)) no(h, "field", i, "button", down); await p.keyboard.press("Escape");
+    }
+    if (process.argv.includes("-v")) console.log(h, n - k0); }
+  if (errs.length) { bad++; console.log("BAD ", errs.slice(0, 2)); } console.log(bad ? bad + " wrong" : `typing and pressing at once: ok, ${n} tries on ${pages.length} pages`); await b.close(); srv.close(); process.exit(bad ? 1 : 0);
+});

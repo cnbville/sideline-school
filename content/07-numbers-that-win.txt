@@ -1,0 +1,347 @@
+# numbers | Numbers that win | Advanced
+tagline: What a yard, a down and a timeout are really worth.
+about: Expected points, success rate, win probability, fourth down, two-point tries, field position, run and pass, and how much of it all is luck.
+
+## num-expected-points | What is this spot worth? | 7
+sum: Every situation has a price in points. Learn to read the price tag.
+goals: Explain expected points | Say what a play was worth | See why 8 yards can be worse than 3
+L: Two teams both have the ball. One stands on its own 10, the other on the opponent's 10. Nobody has scored, and still they are not level. How many points is that difference?
+H: The idea
+Take thousands of old games. Look at every time a team had 1st & 10 at midfield. Then ask: who scored next, and how much? Count points for the other team as minus. The average is about 2.2.
+So 1st & 10 at midfield is worth **2.2 points**. That number is called **expected points**, or EP.
+B: Expected points on 1st & 10 | points | Own 1=-0.4 | Own 10=0.1 | Own 20=0.6 | Own 30=1.2 | Midfield=2.2 | Their 30=3.2 | Their 20=3.8 | Their 10=4.2 | Their 1=5.4
+cap: The school's own model, built from about 105,000 NFL plays from 2021 to 2026.
+Two things to notice. On your own 1 the number is below zero: the other team is more likely to score next. And on their 1 it is not 7, because sometimes you get stopped.
+W: ep-curve
+H: Downs have a price too
+TABLE: At midfield, 10 yards to go | Worth
+| 1st down | 2.2
+| 2nd down | 1.7
+| 3rd down | 1.0
+| 4th down | -0.1
+cap: The school's model.
+An incomplete pass on first down does not move the ball an inch. It still costs half a point, because a try is gone.
+H: What a play is worth
+The value of a play is simple: the price after it, minus the price before it. That is **expected points added**, or EPA.
+X: EPA = value after the play − value before it :: 3rd & 2 at midfield is worth 1.7 ;; You gain 3 yards: 1st & 10 on their 47 is worth 2.4 ;; EPA is +0.7
+Now the famous example. 3rd & 9 at midfield, and you gain 8 yards. It looks like a good play. Before it you were worth 1.1. After it you have 4th & 1, worth 1.0. The 8 yards were worth **minus 0.1**.
+Three yards beat eight yards, because one of them kept the drive alive.
+W: epa
+Q: 1st & 10 at midfield is worth 2.2. You are sacked for 7 yards and now it is worth 1.1. What was the play worth? | +1.1 | *-1.1 | -7 :: After minus before: 1.1 − 2.2.
+H: The big swings
+TABLE: What happened | Average value
+| Pass that gains 20 yards or more | +2.1
+| Incomplete pass | -0.7
+| Sack | -1.4
+| Interception | -3.5
+| Lost fumble | -4.0
+cap: Computed from NFL games, 2023 to 2026.
+One interception eats the profit of almost two long passes. That is why coaches turn grey.
+T(tip) Use it like a price tag :: You will never calculate EPA on the sideline. But you will start to feel it: a sack hurts twice as much as an incompletion, and a first down is worth more than the yards.
+C: What does "2.2 expected points" at midfield mean? | You will score 2.2 points | *On average the next score is worth 2.2 points to you | The field goal chance is 22% :: An average over thousands of games, with their points counted as minus.
+C: 3rd & 9, gain 8. Why is the play not worth much? | Eight yards are too few to count | *It does not make the first down, so a punt or a hard 4th & 1 follows | The clock keeps running :: The down matters more than the yards.
+C: Which one costs the most on average? | A sack | An incomplete pass | *An interception :: About 3.5 points.
+C: Why is 1st & 10 on your own 1 worth less than zero? | You cannot run a play there | *The other team is more likely to score next | The referee takes a point :: A punt from there gives them a short field.
+
+## num-success | Success and explosion | 6
+sum: Good offenses do two things: they stay on schedule, and now and then they explode.
+goals: Use success rate | Know what an explosive play is worth | Judge an offense fairly
+L: "They gained 400 yards!" Nice. But were they good? Yards alone can lie. Two better questions: how often did a play help, and how often did one break the game open?
+H: Success rate
+A play is a **success** when it raised the expected points. Count the successes, divide by all plays, and you have the **success rate**.
+- NFL average: **about 45%**.
+- A very good offense: 50%.
+- A bad day: 38%.
+So even the best offenses fail on every second play. That should calm you down after a bad call.
+In course 6 you met the napkin version: 4 yards on 1st & 10, 60% of the rest on 2nd down, all of it on 3rd. The two versions agree most of the time.
+H: Explosive plays
+A run of 12 yards or more, or a pass of 16 or more, is an **explosive play**. About 13 of 100 pass plays and 8 of 100 runs are explosive.
+Now look at what they do to a drive.
+B: Chance to score on a drive, by explosive plays in it | % | None=16 | One=61 | Two=83 | Three or more=93
+cap: Computed from NFL drives, 2023 to 2025. Touchdowns and field goals together.
+Without a single big play you need ten or twelve good snaps in a row. That is hard: only 17% of all drives even last ten plays. One big play lifts your chance from 16% to 61%.
+T(rule) Two jobs of a coordinator :: On offense: stay on schedule, and create two or three explosive plays a game more than the other team. On defense: exactly the opposite.
+H: Which numbers go with winning?
+We looked at every NFL game from 2021 to 2026. How often did the team that was better at something win?
+B: The better team in this number won | % of games | Fewer turnovers=76 | Yards per pass play=75 | Success rate=73 | More rushing yards=72 | Explosive plays=67 | More passing yards=59
+cap: Computed from NFL games, 2021 to 2026.
+Compare two of these rows. Yards **per** pass play say a lot. Total passing yards say little, because teams that are behind throw all day.
+Q: Team A threw for 380 yards on 58 passes. Team B threw for 240 yards on 26 passes. Who passed better? | Team A | *Team B | Equal :: 6.6 yards per pass against 9.2. Team A probably threw so much because it was behind.
+H: Bad plays kill drives
+Drives without a sack or a run for a loss score 44% of the time. With just one of them it is 36%. That is why patient defenses want one negative play per drive. It is often enough.
+W: next-down
+C: What is a normal success rate for an NFL offense? | 25% | *About 45% | 80% :: Even good offenses fail on half of their plays.
+C: What is an explosive play? | Any touchdown | *A run of 12 yards or more, or a pass of 16 or more | A play with a fumble :: Different people draw the line a bit differently. This school uses 12 and 16.
+C: A drive without any explosive play scores | *About 16% of the time | About half of the time | Almost always :: Long marches in small steps rarely work out.
+C: Which number says the least about who won? | Turnovers | Yards per pass play | *Total passing yards :: Teams that are losing pass a lot.
+
+## num-win-probability | Who is winning, and by how much? | 6
+sum: Points are the currency. Winning is the goal. Late in a game they are not the same thing.
+goals: Read a win probability | Know what a lead is worth | Switch from points to wins at the right time
+L: You lead by 6 with the ball. In the first quarter that is a small edge. With one minute left it is a party. The score is the same, and everything is different.
+H: From points to wins
+**Win probability** is the chance that a team wins from here. It uses the score, the time, the ball, the spot, the down and the timeouts. TV shows it as a line that jumps up and down.
+B: The leading team at the start of the 4th quarter wins | % | By 1 to 3=62 | By 4 to 7=72 | By 8 to 10=87 | By 11 to 14=93 | By 15 to 21=96 | By 22 or more=99
+cap: Computed from NFL games, 2021 to 2026.
+See the jump from 7 to 8? With 8 points or more the other team needs two scores, or a touchdown and a two-point try. That is the most expensive single point in football.
+TABLE: Leading at halftime by | Wins
+| 1 to 3 | 57%
+| 4 to 7 | 69%
+| 8 to 10 | 81%
+| 11 to 14 | 90%
+| 15 to 21 | 93%
+cap: Computed from NFL games, 2021 to 2026.
+W: win-chance
+H: When to switch
+For most of the game, think in points. Three points are three points. But at some point only the win counts:
+- **Until the middle of the third quarter:** take the option with the most expected points.
+- **In the fourth quarter:** ask what each result does to your chance to win.
+- **Late and far behind:** you want big swings. A safe three points that leaves you behind by two scores helps nobody.
+- **Late and ahead:** you want small swings, and a running clock.
+SIT: 4 4:10 13-20 4&3 @26 to 2-3 :: Down 7 with four minutes left. A field goal makes it 4, and you still need a touchdown.
+Q: You are down 7 with 4:10 left, 4th & 3 on their 26. What does a field goal change? | It makes you the favorite | *Little: you still need a touchdown afterwards, with less time | It ties the game :: 3 points that do not change what you need are nearly worthless late.
+H: Swings are a tool
+Say you are 14 points behind a better team. Playing the "normal" way means losing slowly. Throw deep, go for it on fourth down, try the onside kick. Your average result gets a bit worse, and your chance to win gets better.
+The favorite wants the opposite: many plays, few surprises. Coaches call this raising or lowering the **variance**.
+T(warn) The number is an average :: A win probability of 95% still loses one time in twenty. If you never lose from there, the number was wrong. If you lose from there today, it was not.
+C: Why is a lead of 8 so much better than a lead of 7 late in a game? | It is not | *The other team needs a touchdown and a two-point try just to tie | Teams with 8 get the ball back :: And about half of the two-point tries fail.
+C: You are 10 behind with 5 minutes left. Which style helps? | Long, safe drives with runs | *Fast and brave: you need two scores | Punting and waiting :: You want big swings now.
+C: A team leads by 4 to 7 at the start of the fourth quarter. How often does it win? | 50% | *About 72% | 99% :: Good, and far from safe.
+C: When should you think in win probability and stop thinking in points? | Always from the first snap | *Late in the game, when only certain scores change the result | Only in overtime :: Early on both lead to the same decisions anyway.
+
+## num-fourth-down | Fourth down: the big one | 8
+sum: Go, kick or punt. The most famous argument in football has an answer.
+goals: Compare three options on 4th down | Remember a simple go chart | Know when the clock changes the answer
+L: For decades coaches punted by habit. "Trust your defense." Then people did the math. Now teams go for it far more often, and the math says: still not often enough.
+H: Three options, three prices
+- **Go for it.** If it works, you keep the drive. If it fails, they get the ball right here.
+- **Field goal.** Three points, or they get the ball at the spot of the kick.
+- **Punt.** About 44 yards of field, and the ball is theirs.
+Weigh each by its chance and take the biggest. That is all the magic there is.
+B: Fourth down tries that worked | % | 1 yard=70 | 2 yards=60 | 3 yards=54 | 4 yards=52 | 5 yards=52 | 6 to 7=35 | 8 to 10=29
+cap: Computed from NFL games, 2023 to 2025.
+X: Is going for it right? = chance × value if it works + (1 − chance) × value if it fails :: 4th & 1 at midfield: 70% make it, worth about 2.3 points ;; 30% fail, and the other team has the ball at midfield: −2.2 ;; 0.7 × 2.3 − 0.3 × 2.2 = +0.95 ;; A punt leaves them near their own 13: about −0.2. Going is better by more than a point
+W: fourth-down
+H: A go chart you can remember
+TABLE: Where you are | Go for it | Close call | Kick
+| Own 20 | up to 4 yards | 5 to 7 | 8 or more
+| Own 40 | up to 5 | 6 to 9 | 10 or more
+| Midfield | up to 7 | 8 to 11 | 12 or more
+| Their 45 | up to 7 | 8 to 11 | 12 or more
+| Their 40 | 1 | 2 to 4 | 5 or more
+| Their 30 | 1 with a sneak | 1 | 2 or more
+| Their 20 | 1 with a sneak | 1 | 2 or more
+| Their 10 | 1 | 2 | 3 or more
+| Their 2 | always | none | never
+cap: The school's model, for an average offense in a normal situation (first three quarters, close score). "Close call" means less than 0.3 points between the options.
+The shape makes sense. Around midfield a punt gains little and a field goal is too far, so you go. Around their 25 the field goal is almost sure, so you kick. At the goal line you go again: a touchdown is worth more than twice the kick, and if you fail they are stuck on their own 2.
+T(rule) The short version :: 4th & 1: go almost everywhere. Around midfield: go with 5 or fewer. Between their 35 and their 10: kick, unless it is 1 yard.
+H: Real coaches are more careful
+On 4th & 1 in the first three quarters NFL teams went for it 77% of the time in 2025, up from 69% in 2021. On 4th & 2 it is only a bit more than one in three. And deep in their own half they still punt: from their own 34 or worse they went on only 23% of the 4th & 1s since 2025.
+Why? If you punt and lose, your players lost. If you go for it and fail, **you** lost. Every newspaper will say so. The math does not read newspapers.
+Q: 4th & 1 on your own 35, second quarter, tied. What does the model say? | Punt, it is your own half | *Go: 70% success beats giving the ball away for free | Field goal :: Going is better by about a point. A sneak even works 8 times in 10.
+H: When the clock talks
+Late in the game, forget the chart and ask three questions:
+1. Down first :: Do I need a touchdown or a field goal?
+2. Ball next :: If I kick, will I get the ball back in time?
+3. Then distance :: What is my best play for this many yards?
+SIT: 4 2:20 17-21 4&6 @38 to 1-2 :: Down 4 with 2:20 left. A field goal is useless, a punt may be the end. You go, even with 6 yards.
+SPOT: Fourth and two | head
+sit: 2 6:40 10-10 4&2 @44 to 3-3
+story: 4th & 2 on their 44 in the second quarter. The kick would be 61 yards. Your punter is warming up.
++ Go for it :: About 60% of these work, and a punt gains only 30 yards or so.
+- Punt and trust the defense :: You give up a drive that is worth more than 2 points to win a few yards.
+~ Try the 61-yard kick :: Kicks from 60 and more go in less than half of the time, and a miss gives them the ball near midfield.
+C: 4th & 1 at midfield. What is the average chance to make it? | 30% | 50% | *70% :: And about 8 in 10 with a sneak.
+C: Why is midfield the best place to go for it? | The grass is better | *A punt gains little and a field goal is too far away | The defense is tired there :: Both alternatives are weak, so going wins easily.
+C: 4th & 6 on their 25, first quarter, tied. What is right? | Go | *Kick the field goal, about 42 yards | Punt :: Six yards work about 35% of the time. The kick goes in 84% of the time.
+C: Down 5 with 1:50 left, 4th & 8 on their 30. What now? | Kick the field goal | *Go for it: three points do not help enough | Punt :: You would still be behind, and they would run out the clock.
+
+## num-two-point | One or two? | 6
+sum: After a touchdown you have a choice, and some scores have a clear answer.
+goals: Compare one and two points | Learn the magic scores | Pick a play for two yards
+L: The extra point is nearly automatic. The two-point try is nearly a coin flip. Which one is better?
+X: Average points = chance × points :: Kick: 95.5% × 1 = 0.96 points ;; Two-point try: 48.5% × 2 = 0.97 points
+They are equal. So on average it does not matter, and that is the interesting part: **the score decides**.
+B: Two-point tries that worked | % | 2021=49 | 2022=48 | 2023=55 | 2024=41 | 2025=46 | 2026=51
+cap: Computed from NFL games. The 2026 season is not finished yet.
+H: The magic scores
+Look at the score right after the touchdown, before the try. This table is for the second half, mostly the fourth quarter.
+TABLE: You are now | Best choice | Why
+| Down 2 | **Two** | It ties the game
+| Down 4 | **Two** | Behind by 2 a field goal wins, behind by 3 it only ties
+| Down 8 | **Two** | If it works, the next touchdown and a kick win
+| Down 10 | **Two** | It brings you within one score
+| Up 1 | **Two** | Behind by 3 they need the field goal just to tie
+| Up 5 | **Two** | A lead of 7 instead of 6
+| Down 1 | Kick | It ties the game
+| Down 3 | Kick | Behind by 2, a field goal wins
+| Down 7 | Kick | Behind by 6, a touchdown and a kick win
+| Level | Kick | It gives you the lead
+| Up 2 | Kick | A lead of 3
+| Up 8 | Kick | A lead of 9 means two scores
+cap: The school's drive-by-drive model, built from NFL drives 2021 to 2026.
+W: two-point
+H: The one that starts fights: down 8
+You were down 14 and scored. Now it is 8. Most fans shout: "Kick! Then another touchdown and another kick, and we are tied."
+Watch what happens if you go for two **now**.
+1. It works (about 48%) :: You are down 6. The next touchdown and a kick **win** the game.
+2. It fails (about 52%) :: You are down 8. After the next touchdown you try again to tie, and you have known it for a long time.
+You get two chances to be right once, and winning outright is better than a coin flip in overtime. With the kick you can only tie.
+Q: You trailed by 14 and just scored a touchdown with 6 minutes left. What is the better choice? | The kick, always | *Two points now | It makes no difference at all :: Success means the next touchdown can win it. The gain is small, about one or two percent, and it is free.
+H: The play
+Two yards, one try. Everything you know about the goal line works here.
+- Designed runs worked on **59%** of two-point tries since 2021. Passes worked on **44%**.
+- Coaches still pass three times out of four.
+Runs here are often used by teams with a strong line or a running quarterback, so part of the gap is about who does it. Still: do not throw just because everybody throws.
+F: {play:"read", form:"gun31", call:"c0", los:98, togo:2, view:"near"} :: A quarterback who can keep the ball gives you an extra blocker at the 2.
+T(tip) Bring your play on Tuesday :: You do not invent a two-point play during a game. Good staffs have two or three ready, practiced, and never shown before.
+C: What does a two-point try bring on average? | Much more than a kick | *Almost the same as a kick | Much less :: 0.97 against 0.96 points.
+C: Your touchdown brings you from 16 behind to 10 behind. What now? | Kick, 9 is fine | *Two: 8 points is one score, 9 is two | Onside kick first :: Within 8 points one good drive can tie it.
+C: Your touchdown puts you up by 1 with four minutes left. | Kick for 2 | *Go for two: a field goal then only ties | Kneel :: If you kick and lead by 2, a field goal still beats you. So the kick is worth little.
+C: Which plays worked more often on two-point tries? | Passes | *Designed runs | Kicks :: 59% against 44%.
+
+## num-field-position | Hidden yards | 5
+sum: Nobody cheers for a good punt. The scoreboard does, ten minutes later.
+goals: Put a price on field position | Judge punts and returns | Find the hidden yards in a game
+L: Two teams gain the same yards. One wins by ten. How? It started every drive ten yards closer.
+H: Ten yards are half a point
+B: Points per drive by starting spot | points | Own 1 to 10=1.2 | Own 10 to 20=1.3 | Own 20 to 25=1.6 | Own 25 to 30=1.7 | Own 30 to 40=2.0 | Own 40 to 50=2.4 | Their 50 to 40=2.5 | Their 40 to 20=3.5 | Inside their 20=4.6
+cap: Computed from NFL drives, 2023 to 2025.
+As a rule of thumb, **10 yards of field are worth about half a point**. Each team has about 11 drives a game. If you start 5 yards better every time, that is almost 3 points. Many games are decided by 3.
+W: field-position
+H: Where hidden yards come from
+- **Kickoff returns.** Since the new rules almost every kick comes back. After a return the average start is now around the own 30.
+- **Punts.** About 47 yards in the air and on the ground, about 44 after the return.
+- **Penalties.** 15 yards for a silly push is 0.8 points.
+- **Turnovers and failed fourth downs.**
+- **Running out of bounds or fighting for 3 more yards.** Small things add up.
+TABLE: A punt from | Leaves them on average on
+| Your own 5 | Midfield
+| Your own 10 | Their own 41
+| Your own 25 | Their own 31
+| Your own 35 | Their own 22
+| Your own 45 | Their own 16
+| Midfield | Their own 13
+| Their 40 | Their own 11
+cap: Computed from NFL games, 2023 to 2025.
+Look at the last rows. From midfield a punt wins you 37 yards of field. From their 40 it wins 29, and you gave up a real chance to score. Now you see why the go chart says go around here.
+Q: Your drive ends on your own 45 with 4th & 9. What does a punt do for you? | Nothing | *It pushes them from your 45 back to about their own 16, worth around 2 points | It scores one point :: From 1st & 10 on your 45 to 1st & 10 on their 16: about 2.4 against 0.4 points.
+H: Pinned deep
+If you put them inside their own 5, good things happen for you: 47% of those drives end in a punt from the end zone, 11% in a turnover and almost 4% in a safety. Only 13% become a touchdown.
+The best punters are artists of the last ten yards: they make the ball land on the 5 and stop. The players who race down to catch it before the goal line are called **gunners**.
+T(tip) Read the game like a coach :: Write down where each drive starts. At halftime compare the two averages. You often see who is really winning, whatever the score says.
+C: About how much are 10 yards of field position worth? | *Half a point | 3 points | Nothing :: Small per drive, big over a game.
+C: Why is a punt from their 40 a weak idea? | It is illegal | *It wins less than 30 yards and gives up a chance to score | The punter could get hurt :: They start on average on their own 11.
+C: What does the average NFL drive start at after a kickoff now? | Own 10 | *Around the own 30 | Midfield :: The new kickoff brought more returns and better starts.
+C: What is a gunner? | A strong-armed quarterback | *A fast player who runs down the sideline to cover a punt | A fan with a T-shirt cannon :: He tries to stop the returner or the ball before the goal line.
+
+## num-run-pass | Run or pass: the truth | 7
+sum: Passing is worth more. Running still matters. Both are true, and here is how they fit together.
+goals: Know what runs and passes are worth | Understand mixing | Spot the oldest mistake in football statistics
+L: "You have to establish the run." You will hear this every Sunday. Let us see what is true about it.
+H: The averages
+TABLE: | Pass plays | Runs
+| Yards per play | 6.2 | 4.2
+| Expected points per play | +0.03 | -0.03
+| Success rate | 46% | 43%
+| Gains of 20 yards or more | 8% | 2%
+| Lost the ball | 3% | 1%
+cap: Computed from NFL games, 2023 to 2025. Pass plays include sacks and scrambles.
+Per play the pass is worth a little more. On first and second down in close games the gap is bigger: 7.3 yards per pass against 4.7 per run on 1st & 10.
+H: And over a season?
+How strongly does a team's quality in each part go together with its wins? 1 would be perfect, 0 nothing.
+B: Link with winning over a season | correlation | Passing offense=0.73 | Pass defense=0.58 | Running offense=0.45 | Run defense=0.36
+cap: Computed from 192 NFL team seasons, 2021 to 2026, using expected points per play.
+If you can be good at only one thing, throw the ball well. If you can be good at two, stop the pass.
+H: The oldest mistake
+Here is a statistic that announcers love: "Teams that run 30 times win 81% of their games." It is true. So run 30 times and you win?
+No. It is the other way around. Teams that are **ahead** run to burn the clock. In the fourth quarter teams that lead by 8 or more run on 65% of their plays. Teams that are behind by 8 or more run on 19%.
+The team with more runs in a whole game wins 75% of the time. In the first half, before the score takes over, it is only 59%, and a part of that is still the score.
+T(rule) Ask what came first :: Winning makes you run. Running does not make you win. Whenever you hear "teams that do X win Y percent", ask if winning caused X.
+H: So why run at all?
+Because of the other side of the ball. A defense that knows a pass is coming takes away the easy throws. Every run call buys respect for the next fake. It is a game of rock, paper, scissors with yards.
+W: mix
+The answer is a **mix**: run often enough that they must defend it, pass more than half of the time, and be hard to guess. The perfect mix is the one where the defense no longer gains anything by guessing.
+Q: Your passes gain more than your runs today. Should you only pass? | Yes, always take the better play | *No, move toward passing until the defense changes and both work equally well | No, always split 50 to 50 :: When one option is clearly better, do more of it. When they adjust, the other one opens up.
+H: Do you need to "establish" the run for play action?
+We checked: how well a team runs has almost no link with how much play action helps it (correlation 0.1). The fake works because linebackers react to the picture, and they do it in the first quarter as well as in the fourth.
+H: When running really is better
+- 1 yard to go, and at the goal line.
+- A light box: six defenders or fewer against six blockers.
+- A lead and a clock to kill.
+- Bad weather or a quarterback in trouble.
+C: Which has the stronger link with winning over a season? | Running offense | *Passing offense | Time of possession :: 0.73 against 0.45.
+C: "Teams that run 30 times win 81% of the time." What is the catch? | The number is invented | *Winning teams run more because they are ahead | 30 runs are not allowed :: The lead comes first, the runs follow.
+C: What does a good mix of run and pass look like? | Always 50 to 50 | *The defense gains nothing by guessing either one | Run on first, pass on third :: The last answer is a pattern, and defenses love patterns.
+C: You want play action to work. What do you need? | At least 20 runs before it | *A good fake and linebackers who react, which works from the first drive on | A fast running back :: The numbers show no need to "establish" the run.
+
+## num-luck | How much is luck? | 6
+sum: A funny-shaped ball, 17 games, and one bounce. Learn what to believe.
+goals: Separate skill from luck | Know which numbers last | Stay calm after a win and after a loss
+L: The ball is not round. When it falls to the ground, nobody on earth knows where it will go. The whole season can hang on that bounce.
+H: Seventeen games are few
+Imagine a league where all 32 teams are exactly equal. Every game is a coin flip. After 17 games some teams would still look great and some terrible.
+W: luck
+With pure coin flips, about 7 teams out of 100 win **12 games or more**. In a league of 32 that is two or three "great" teams every year that are not better than anyone. As many would lose 12 and fire the coach.
+H: What lasts and what does not
+We compared the first half and the second half of each season. A number that measures skill should look similar in both.
+B: How well the first half of a season predicts the second | correlation | Offense=0.58 | Passing offense=0.52 | Running offense=0.42 | Defense=0.31 | Turnover margin=0.10
+cap: Computed from NFL team seasons, 2021 to 2026, using expected points per play.
+Good offenses stay good. Defenses change more. And turnover margin, the number that decides so many games, is almost pure weather.
+- **Fumbles.** The offense loses about 43% of its own fumbles. Forcing the ball loose is a skill. Who falls on it is mostly luck.
+- **One-score games.** More than half of all games end within 8 points. Teams that won at least 75% of those won less than half of them the next year.
+T(warn) The 7 and 1 trap :: "They know how to win close games." Maybe. More often they had a few good bounces, and next year they will not. Look at how a team plays, more than at its record.
+Q: A team is 11-6. It won 8 of 9 close games and had 14 more takeaways than giveaways. What would you expect next year? | Even better | *Probably fewer wins, both of these usually fall back | Exactly 11-6 again :: Close games and turnovers do not repeat well.
+H: How a coach should think
+A good decision can fail. 4th & 1 fails 3 times in 10, and it was still right. A bad decision can work. That is the hard part of the job.
+1. Judge the decision :: What did you know at the time, and was it the best choice?
+2. Then the execution :: Did the players do their job?
+3. The result comes last :: It counts for the table. It teaches you the least.
+Poker players say the same: judge the decision first, the cards later.
+T(tip) This school grades like that :: Your coach here grades your call before the ball is snapped. A great call that gets intercepted is still a great call.
+C: Which number of a team repeats best from one half of a season to the next? | Turnover margin | Defense | *Offense :: 0.58 for offense, 0.31 for defense, 0.10 for turnovers.
+C: Why do turnover margins jump around so much? | Referees decide them | *Bounces, tips and who falls on the ball are mostly luck | Teams hide the ball :: The offense loses about 43% of its fumbles, and nobody is much better than that.
+C: You went for it on 4th & 1 at midfield and got stopped. What does a good coach say? | Never again | *Right call, wrong result, and I will do it again | It was the player's fault :: 70% also means 30%.
+C: In a league of 32 equal teams, how many would win 12 games or more by luck alone? | None | *Two or three | Sixteen :: About 7% of teams with a 50% chance per game.
+
+S: num-s1 | The first real test | head | 2
+sit: 1 9:20 0-0 4&1 @66 to 3-3
+story: First drive of the game, 4th & 1 on your own 34. The punter puts on his helmet and looks at you.
++ Go for it with a sneak :: It works about 8 times in 10. Even an average play is worth more than the punt here.
+~ Go for it with a deep pass :: Going is right. The play is not: passes on 4th & 1 work 58% of the time, a sneak 82%.
+- Punt, it is too early for risks :: The risk is giving the ball away for nothing. The clock says nothing here.
+S: num-s2 | Kick or go | head | 2
+sit: 2 3:10 7-10 4&5 @24 to 3-3
+story: You trail by 3 in the second quarter, 4th & 5 on their 24. The kick is 41 yards.
++ Kick the field goal :: About 84% go in. 4th & 5 works half of the time. Three nearly sure points are better here.
+~ Go for it :: Not crazy, but you give up more than half a point on average.
+- Punt :: From their 24 a punt wins almost nothing.
+S: num-s3 | Down eight | head | 3
+sit: 4 7:30 20-28 try to 3-3
+story: You were down 14 and have just scored a touchdown. The board says 20 to 28 with 7:30 left. What about the try?
++ Two points now :: If it works, the next touchdown and a kick win the game. If it fails, you still have the other chance to tie.
+~ Kick :: The normal thing. It gives up one or two percent, because it can only lead to a tie.
+- Fake the kick for a surprise :: Then you could just as well line up for two with your best players.
+S: num-s4 | Up by one | head | 3
+sit: 4 4:05 27-26 try to 2-1
+story: Your touchdown puts you ahead 27 to 26 with four minutes left. Kick or two?
++ Two points :: Leading by 3, a field goal only ties. Leading by 2 or by 1, a field goal beats you either way, so the kick is worth little.
+- Kick the extra point :: A lead of 2 and a lead of 1 lose to the same field goal.
+~ Ask the kicker how he feels :: Nice of you. The answer does not depend on him.
+S: num-s5 | The surprise report | head | 2
+story: Your analyst says: "Teams with more rushing yards win 72% of their games. We should run on every first down." What do you answer?
++ "Winning teams run at the end because they lead. Show me the first half only." :: The lead causes the runs. In the first half the link gets much weaker.
+~ "Good idea, but only against a light box." :: The second part is right. It does not fix the thinking.
+- "Great, 40 runs on Sunday." :: You just confused the umbrella with the rain.
+S: num-s6 | Midfield, third quarter | head | 2
+sit: 3 8:00 14-17 4&3 @52 to 3-3
+story: 4th & 3 on your own 48, down 3 in the third quarter. What do you do?
++ Go for it :: More than half of these work, and a punt from here wins you about 35 yards of field.
+- Punt and play defense :: It gives up about a point on average. That is a big price for feeling safe.
+~ Line up to go, hope for an offside, then punt :: You might get the free 5 yards. Usually you just end up punting.
+S: num-s7 | The hot team | head | 1
+story: A journalist asks: "You lost four games by 3 points or less. Can your team not finish?" What is the best answer, and the true one?
++ "Close games come and go. We look at how we played, down by down." :: Records in close games hardly repeat. Playing well does.
+~ "We need to want it more." :: Every coach says it. It explains nothing.
+- "I will bench the kicker, the quarterback and the bus driver." :: Changing good things because of bad luck is the most expensive mistake a coach can make.

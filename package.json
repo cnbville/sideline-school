@@ -1,0 +1,15 @@
+{
+  "name": "sideline-school",
+  "version": "1.6.0",
+  "private": true,
+  "description": "An online school for American football, from the first game to calling plays for both sides of the ball",
+  "scripts": {
+    "start": "node tools/serve.js site 8099",
+    "build": "node tools/build-content.js && node tools/build-cards.js",
+    "test": "bash tools/test.sh 1",
+    "test:all": "bash tools/test.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

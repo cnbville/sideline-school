@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent}
+.canvas{position:relative;width:1024px;height:1024px;overflow:hidden}
+.tile{position:absolute;left:100px;top:100px;width:824px;height:824px;border-radius:186px;overflow:hidden;
+  background:radial-gradient(100% 80% at 76% -4%, #ffb457 0%, #d9631e 24%, #7a2a14 56%, #1c0d10 100%);box-shadow:0 14px 28px rgba(0,0,0,.32)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:186px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35), inset 0 0 0 2px rgba(255,255,255,.08), inset 0 -40px 90px rgba(0,0,0,.35)}
+.stage{position:absolute;inset:0;perspective:2100px}
+.slab{position:absolute;left:78px;top:86px;width:640px;height:640px;border-radius:64px;transform:scale(.92) rotateX(34deg) rotateZ(-20deg);transform-style:preserve-3d;
+  background:linear-gradient(160deg,#36b56c,#167a43 55%,#0d5a30);box-shadow:-3px 8px 0 #0b4826,-7px 18px 0 #0a4122,-11px 28px 0 #093a1e,-15px 38px 0 #08331a,-19px 48px 0 #072c17,-40px 110px 90px rgba(0,0,0,.6)}
+.slab svg{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body><div class="canvas"><div class="tile"><div class="stage"><div class="slab"><svg viewBox="0 0 640 640" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#fff" stroke-opacity=".34" stroke-width="9"><path d="M0 128H640M0 256H640M0 384H640M0 512H640"/></g>
+<g stroke="#fff" stroke-opacity=".34" stroke-width="7"><path d="M232 176v24M232 304v24M232 432v24M408 176v24M408 304v24M408 432v24"/></g>
+<circle cx="164" cy="486" r="66" stroke="#fff" stroke-width="38"/>
+<path d="M392 118L512 238M512 118L392 238" stroke="#fff" stroke-width="42"/>
+<path d="M164 372V286Q164 190 252 190Q330 190 330 276V330Q330 404 408 404H498" stroke="#ffd60a" stroke-width="36"/>
+<path d="M452 338L522 404L452 470" stroke="#ffd60a" stroke-width="36"/></svg></div></div></div></div></body></html>

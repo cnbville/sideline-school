@@ -1,0 +1,289 @@
+# reading | Reading the defense | Intermediate
+tagline: Look for four seconds. Know what is coming.
+about: The quarterback's checklist: safeties, box, corners, motion, reads after the snap, the blitz, what beats each coverage, and how to change the play.
+
+## read-safeties | Count the safeties | 6
+sum: One, two or none. The first look decides half of everything.
+goals: Sort a coverage in two seconds | Know what one high and two high allow | Watch out for the lie
+L: Every quarterback starts with the same question: **how many safeties are deep in the middle?** The answer cuts the list of possible coverages in half.
+FF: {form:"gun22", call:"c3", los:40, mark:["FS","SS"], markSide:"d", hide:["zones","man"], norush:1} One high :: One in the middle, the other one came down. Cover 1 or Cover 3.
+FF: {form:"gun22", call:"c4", los:40, mark:["FS","SS"], markSide:"d", hide:["zones","man"], norush:1} Two high :: Both deep, on the hash marks. Cover 2, Quarters, Cover 6 or 2-Man.
+FF: {form:"gun22", call:"c0", los:40, mark:["FS","SS"], markSide:"d", hide:["zones","man"], norush:1} None :: Nobody is home. Cover 0. Get rid of the ball fast.
+TABLE: You see | It is probably | Think about
+| One high, nobody else deep | Cover 3 or Cover 1 | Seams, throws outside, and one man more against your run
+| Two high | Quarters, Cover 2, 2-Man | Run, short passes, the deep middle
+| None | Zero blitz | A quick throw to the best matchup
+H: The middle of the field
+Coaches use two short words. **Middle closed** means a safety stands in the deep middle. **Middle open** means nobody does. A post route against a closed middle runs into the safety. Against an open middle it is a touchdown.
+F: {play:"mills", call:"c2", los:40, togo:10, to:"Z"} :: Middle open. The post splits the two safeties.
+Q: Two safeties stand on the hash marks, 13 yards deep. Which area is the least crowded? | *The deep middle between them | The deep sideline in Quarters | The area behind the quarterback :: Middle open. One linebacker may try to run there, but he has a long way.
+H: Depth and width tell more
+- A safety who creeps forward from 14 to 9 yards is thinking about the run, or about to rotate.
+- A safety who stands wider than the hash mark helps his cornerback. Expect Cover 2 on that side.
+- Both safeties flat-footed at 10 yards smell like Quarters: they want to read the slot receiver and come down fast.
+T(warn) The picture can lie :: Defenses turn two high into one high at the snap, and the other way round. So the first look gives you a guess. The first second after the snap gives you the answer. Look at the same safety again when you have the ball.
+In the games of this school the computer defenses lie as well, some of them more than others. The scouting report tells you who.
+C: One safety deep in the middle. Which two coverages come first to your mind? | Cover 2 and Quarters | *Cover 1 and Cover 3 | Cover 0 and Cover 6 :: One high means one of those two most of the time.
+C: What does "middle open" mean? | The center may catch a pass | *No safety stands in the deep middle | The stadium roof is open :: That is an invitation for a post or a seam.
+C: Nobody is deep. What should the quarterback do? | Wait for a long route | *Throw quickly | Call a run around the end :: Six or more rushers are coming, and every receiver is alone with one man.
+C: When do you check the safety a second time? | At halftime | *Right after the snap | Never, the first look counts :: That is when a disguise falls apart.
+
+## read-box | Count the box | 6
+sum: Blockers against bodies. The oldest math in football.
+goals: Count the men in the box | Decide run or pass from the count | Know the runner in the count
+L: After the safeties comes the **box**: the men within about 5 yards of the line, between the tackles or just outside them. Those are the ones who can stop a run up the middle.
+F: {form:"gun22", call:"c4", los:40, view:"near", hide:["zones","man"], norush:1, mark:["DE","DT","NT","W","M"], markSide:"d"} :: Four linemen and two linebackers: six in the box.
+F: {form:"gun22", call:"load", los:40, view:"near", hide:["zones","man"], norush:1, mark:["DE","DT","NT","W","M","S","SS"], markSide:"d"} :: A third linebacker instead of the nickel, and one safety has come down on the left: eight in the box. Look who has nobody near him now: the slot receiver.
+H: Now count your own men
+You have five linemen. A tight end beside them makes six. Six blockers against six defenders: everybody has one man, and the runner only has to beat nobody.
+- **Blockers equal or more than defenders:** run it.
+- **One defender more than blockers:** the runner has to make one man miss. Fair, not great.
+- **Two more:** throw, or change the play.
+W: box-count {side:"off"}
+TABLE: Men in the box on 1st & 10 | Yards per run
+| 5 | 5.1
+| 6 | 4.8
+| 7 | 4.6
+| 8 | 4.5
+| 9 | 3.5
+cap: Computed from NFL games, 2023 to 2025. In every row 15 to 21 of 100 runs gain nothing or lose yards.
+You see that the difference between 6 and 8 is only a third of a yard on average. Yet it matters twice: for this play, and for what stands open behind the box.
+Q: Your formation has six blockers. You count seven defenders in the box. What is the safest thought? | Run up the middle anyway | *One man is free. Throw, or make the quarterback part of the run | Call a timeout :: With a running quarterback you can leave one defender unblocked and read him. That repairs the count.
+H: The quarterback as a number
+In a normal run the quarterback hands the ball off and watches. So the defense always has one man more than you. If the quarterback can run, that changes. On a **zone read** you leave one defender alone and let him choose. He cannot tackle two men. That is how a running quarterback adds a blocker without blocking.
+F: {play:"read", call:"c3", los:40, togo:10, view:"near", hide:["zones","man"], norush:1} :: Zone read. The end on the left side is not blocked. If he runs after the back, the quarterback keeps the ball.
+T(rule) Safeties and box belong together :: One high usually means seven or eight near the ball. Two high means six. You do not have to count from zero each time: look deep, and you know what the box should be. If the numbers do not fit, somebody is hiding.
+C: How many men are usually in the box with two safeties deep in nickel? | 8 | *6 | 4 :: Four linemen and two linebackers.
+C: You have six blockers and count six defenders. What do you like? | *A run | A punt | A deep pass :: Everybody is blocked. That is as good as it gets.
+C: How does a running quarterback help the count? | He blocks a safety | *One unblocked defender must choose between him and the runner | He makes the box smaller :: The offense gets back the man it normally wastes.
+C: You see one safety deep and only six in the box. What do you think? | Nothing special | *Somebody is in an unusual place, maybe about to blitz or drop | The defense has ten men :: One high should mean seven near the line. Find the missing man.
+
+## read-corners | What the corners tell you | 5
+sum: Press or off, inside or outside, eyes on you or on him.
+goals: Read man or zone from a cornerback | Use the cushion | Find the side with the easy throw
+L: The cornerbacks stand far away from all the noise. That makes them easy to read, and they are bad liars.
+TABLE: The cornerback | Tells you | Easy throw
+| Right in front of the receiver, body square | Press, usually man | Fade, slant if he stands outside
+| 7 yards off, turned toward the middle | Zone: he watches the quarterback | Hitch, quick out
+| 7 yards off, facing the receiver | Man, but afraid of the deep ball | Hitch, comeback
+| 5 yards off, outside of the receiver | Cover 2: he owns the flat | Corner route behind him
+FF: {form:"gun22", call:"c1", los:40, mark:["CB"], markSide:"d", hide:["zones","man"], norush:1} Man look :: Tight, inside of the receiver.
+FF: {form:"gun22", call:"c3", los:40, mark:["CB"], markSide:"d", hide:["zones","man"], norush:1} Zone look :: Seven yards off, a step outside.
+H: The cushion
+The free grass between the receiver and the cornerback is the **cushion**. If it is 7 yards, a 5-yard hitch is almost free. Good quarterbacks take it all day: 5 yards on first down is a win.
+In NFL games hitches were caught 75 times out of 100 and gained 6.8 yards per throw. Against zone they did clearly better than against man.
+H: Follow the man, find the coverage
+Send a receiver from one side to the other before the snap. If a cornerback runs with him, it is man. If everybody just shifts a step, it is zone. The next lesson is about this trick.
+Another clue costs nothing: put your running back or tight end out wide. If a **linebacker** walks out there with him, it is man. If a cornerback stands across from the back, it is zone, because in zone the cornerback stays where he is.
+F: {form:"empty", call:"c1", los:40, hide:["zones","man"], norush:1} :: Empty. A linebacker follows the running back outside: man coverage.
+Q: Your running back lines up near the sideline. A cornerback stands across from him, and a linebacker covers your best receiver in the slot. What is it? | Man, and a mistake | *Zone, and a very good matchup inside | A blitz :: In zone the places stay the same. Your best receiver has a linebacker in front of him. Throw it there.
+H: Pick a side
+You do not have to read the whole field. Most plays have a man side and a zone side, or a quick side and a long side. The corners tell you which half to use. Half the field is a lot easier than all of it.
+T(tip) The best matchup wins :: Coverages are drawings. Players are people. If your best receiver stands alone against their third cornerback, throw it, whatever the coverage is called.
+C: The cornerback stands 7 yards away. What is the easy throw? | *A hitch | A fade | A Hail Mary :: The cushion is the gift. Take it.
+C: What does a cornerback's body turned toward the middle suggest? | He is hurt | *Zone, he wants to see the quarterback | Press man :: In man he faces the receiver.
+C: You put your running back out wide and a linebacker walks with him. What is it? | Zone | *Man coverage | A fake punt :: In zone the linebacker would stay inside.
+C: Tight press coverage with the cornerback standing on the outside. Which route is good? | A deep out | *A slant | A screen to the back :: He gives you the inside.
+
+## read-motion | Motion: ask the defense a question | 5
+sum: Move one man, and the defense has to answer.
+goals: Know the three things motion does | Read the answer | Know when motion hurts
+L: Motion is the cheapest weapon in football. One man runs behind the line before the snap, and eleven defenders have to talk, point and move.
+1. It gives information :: If one defender runs across with the man, it is **man** coverage. If the others only slide a step, it is **zone**. Not always, but most of the time.
+2. It creates an advantage :: The defense needs a second to adjust. Snap the ball in that second and somebody is in the wrong place.
+3. It gives a running start :: A receiver who is already moving is hard to press and arrives faster.
+F: {form:"gun22", call:"c1", los:40, hide:["zones","man"], norush:1, mark:["H","N"], lines:[[[[-12,-3.2],[-4,-4],[5,-3.6],[9,-2.6]],"",1],[[[-11,5.6],[0,7.4],[8.4,5.4]],"",1]]} :: The slot receiver (H) goes across, the nickel (N) follows him. That is man coverage.
+B: Passes with and without motion before the snap | points added per play | With motion=0.046 | Without=0.015
+cap: Computed from NFL games, 2023 to 2025. This uses expected points, which course 7 explains. On runs there was no difference.
+H: Kinds of motion
+D: Jet motion = Full speed behind the line. The runner may get the ball, or only pretend.
+D: Orbit motion = Around behind the quarterback, for a swing pass or a fake.
+D: Short motion = A few steps to change the split, for example into a bunch.
+D: Return motion = Goes one way and comes back. The defender who follows is out of breath and maybe out of place.
+W: motion
+Q: You send a receiver across. Nobody follows, but the linebackers all take one step to that side. What do you conclude? | *Zone | Man | They are asleep :: In zone the areas move a little, and nobody chases a man.
+H: When it hurts
+- With the play clock at 3 seconds there is no time for it.
+- In a very loud stadium the timing gets worse, and you risk a flag for two men moving.
+- If the defense knows your habits, motion may tell **them** something: "when H moves, they run to that side."
+T(rule) Motion with a reason :: Good coordinators can say for every motion what it is for: information, advantage or speed. If it is none of the three, leave it out.
+In the games of this school you can use motion at the line. It gives away man or zone nearly every time, and from the third time on you will feel blind without it.
+C: A cornerback runs across the field with your motion man. What is it? | Zone | *Man | Prevent :: He follows his man.
+C: What is jet motion? | A long flight | *A receiver runs at full speed behind the line before the snap | A shift of the line :: It forces the defense to respect a run around the end.
+C: Why can motion beat press coverage? | It is louder | *The receiver already has speed, and the defender cannot touch him easily | It is against the rules to press then :: A moving target is hard to hit.
+C: The play clock shows 2. Should you send a man in motion? | Yes, always | *No, snap the ball | Only on third down :: A delay penalty costs 5 yards. The information is not worth it.
+
+## read-progression | Reads after the snap | 7
+sum: One defender, one decision, half a second each.
+goals: Know pure progression, high-low and half-field reads | Know why footwork is a clock | Know when to give up on a play
+L: The snap is here. Everything you saw before was a guess. Now you check it and throw, all within about three seconds.
+1. Confirm :: While you catch the ball, look at the safety again. Did he stay or move? That takes a third of a second.
+2. Read your man :: Every concept has one defender it wants to hurt. Find him. High or low? In or out?
+3. Throw or move on :: If the first answer is no, the feet move a little and the eyes go to the next one.
+4. Live to play again :: Checkdown, throw it away, or run. Everything is better than a sack or an interception.
+H: Three ways to read
+TABLE: Type | How it works | Example
+| **Full progression** | First, second, third receiver in a fixed order, whatever the coverage | Dagger, Y cross
+| **Key defender** | Watch one man and throw where he is not | Curl flat, stick, smash
+| **Half field** | Coverage tells you which side, then two receivers there | Mirrored plays such as all hitches
+F: {play:"smash", call:"c2", los:40, togo:10, mark:["CB"], markSide:"d"} :: Key defender: the cornerback. If he sinks back, throw the short hitch. If he stays low, throw the corner route over him.
+W: progression
+H: Feet are a clock
+Coaches tie the feet to the reads. A five-step drop ends exactly when the first receiver makes his cut. One small hop later the second one is due, and another hop later the third. If the feet stop and nobody is open, time is up.
+That is why you hear "he went through his reads": first, second, third, checkdown, in under three seconds.
+Q: On stick, the linebacker runs out to the flat with the short receiver. Where does the ball go? | *To the tight end who turned at 6 yards | To the flat | Out of bounds :: The defender chose the flat, so the stick is open.
+H: When to give up
+A thrown-away ball costs a down. A sack costs a down and about 7 yards. An interception costs about 3.5 points on average. So:
+- Nobody open after three reads: checkdown to the running back.
+- Checkdown covered: throw it over the sideline. Outside the area between the tackles that is legal, if the ball gets back to the line.
+- Inside that area it is **intentional grounding**, a flag that costs the down and the spot.
+B: What pressure does | % of passes completed | No pressure=70 | Under pressure=47
+cap: Computed from NFL games, 2023 to 2025.
+T(tip) Boring is beautiful :: The best quarterbacks are proud of 5-yard checkdowns. A checkdown on 1st & 10 leaves you with 2nd & 5, and from there teams make a new first down 72% of the time.
+C: What does a quarterback check first after the snap? | The scoreboard | *The safety again | The kicker :: A disguise shows itself in the first half second.
+C: On smash the cornerback sinks deep under the corner route. Where do you throw? | The corner route | *The short hitch in front of him | A checkdown to the center :: He chose high, so low is open.
+C: What is worse, a ball thrown away or a sack? | They are the same | *The sack: it costs the down and about 7 yards | The ball thrown away :: Never lose yards for nothing.
+C: Your first and second read are covered. What next? | Hold the ball longer | *Third read, then the checkdown | Run backward :: The feet move on, and so do you.
+
+## read-blitz | See the blitz, beat the blitz | 6
+sum: Six are coming and you have five blockers. Smile.
+goals: See the signs of a blitz | Know the three answers | Know where the hole is
+L: A blitz looks scary and is a gift, if you see it in time. The man who rushes has left a place. Throw the ball there.
+H: The signs
+- A linebacker or safety stands closer than before, or walks up at the last moment.
+- A cornerback on a receiver suddenly has a safety standing behind him: the cornerback may be coming.
+- A defender leans on his front foot. A man who drops into coverage stands upright.
+- The safeties look at each other and shift toward one side.
+- Down and distance. NFL teams sent 5 or more on 38% of passes on 3rd & 7 to 10, on 25% of first downs, and on 17% on 3rd & 11 or longer.
+F: {form:"gun22", call:"c0", los:40, hide:["zones","man"], norush:1, mark:["FS","W","M"], markSide:"d"} :: Three men near the line who usually are not. And nobody deep.
+H: Three answers
+1. Block it :: Keep the back or the tight end in and slide the line to that side. You have time, but one receiver less.
+2. Throw hot :: Leave the extra man free and throw before he arrives, to the receiver who runs into the empty place.
+3. Use it :: Screens and draws let the rushers run past the ball.
+W: protection {mode:"blitz"}
+FF: {play:"slants", call:"blitz1", los:40, togo:7} Slants against a blitz :: The ball is out in under 2 seconds.
+FF: {play:"slip", call:"blitz1", los:40, togo:7} Screen against a blitz :: Five men run away from the play.
+Q: The nickel, who covers your slot receiver, rushes the quarterback. Where is the hole? | Deep in the middle | *Right where the nickel stood, in front of the slot receiver | Behind the center :: The slot receiver is your hot route. The next defender has a long way to him.
+H: Free man or not?
+Count again. Five linemen and a back who stays make six. Five rushers: all blocked, take your time. Six rushers: all blocked, but nobody is left to help. Seven: one is free, always.
+If you keep seven men in, only three run a route against at least four men in coverage. Blocking everybody is not free either.
+T(warn) Panic is the real sack :: Under pressure passes were still caught 47% of the time in NFL games. The disaster is running backward: that is how a loss of 7 becomes a loss of 14.
+SPOT: They show seven | off
+sit: 2 3:15 14-10 3&5 @48 to 3-3
+field: {form:"gun22", call:"c0", los:52, togo:5, hide:["zones","man"], norush:1}
+story: 3rd & 5. You called dagger, a slow play. Now you see this: nobody deep, everybody close. What do you do?
++ Change to slants and throw at once :: Everybody is alone with one man, and the ball is gone before the free rusher comes.
+~ Keep the back and the tight end in to block :: You buy time. Three receivers against five defenders in tight coverage will need it.
+- Run the play as called :: Dagger needs three seconds. You have about two.
+C: A linebacker leans forward on his toes near the line. What do you expect? | He is tired | *He is coming | He will drop deep :: Men who drop stand tall, men who rush lean.
+C: What is a hot route? | *A quick throw into the place the blitzer left | A deep post | A run around the end :: Speed beats the free man.
+C: Seven rushers, six blockers. What is sure? | It is a run | *One rusher comes free | The pass is complete :: The ball must be out before he arrives.
+C: On which down and distance do NFL teams blitz least? | 3rd & 7 to 10 | *3rd & 11 or longer | 1st & 10 :: 17%. They drop back and protect the marker.
+
+## read-beaters | What beats each coverage | 8
+sum: The answer sheet. Learn it, then learn why.
+goals: Name a good concept against every coverage | Explain why it works | Know what not to call
+L: Now it comes together. You know the coverages and you know the concepts. This lesson matches them.
+W: concept {mode:"beat"}
+TABLE: Coverage | Its hole | Good answers | Leave these at home
+| **Cover 0** | Nobody deep, everybody alone | Slants, quick outs, fades, the goal-line fade | Anything slow
+| **Cover 1** | One man against one man | Mesh, crossing routes, bunch, your best receiver | Hitches in front of a tight corner
+| **Cover 2** | Deep sideline, deep middle | Smash, four verticals, a post up the middle | Quick throws to the flat
+| **Tampa 2** | Short middle, in front of the runner | Digs, Texas, runs | Seams
+| **Cover 3** | Seams and flats | Four verticals, curl flat, flood, runs away from the safety | Go routes outside
+| **Quarters** | Flats and the short middle | Runs, curl flat, dagger, quick game | Smash, four verticals
+| **2-Man** | Quarterback runs, crossing routes, the run | Mesh, draw, runs | Deep outside throws
+| **Fire zone** | Flats and hooks, quickly | Quick game, screens | Slow play action
+cap: Coaching judgment, the same one the coach in this school uses.
+H: Why smash beats Cover 2
+In Cover 2 the cornerback guards the flat, and the safety has half the field. The hitch holds the cornerback low. The corner route breaks away from the safety. There are 20 yards of grass between them.
+F: {play:"smash", call:"c2", los:40, togo:10} :: The corner route goes into the space behind the cornerback.
+H: Why four verticals beats Cover 3
+Three men are deep, four receivers run deep. The middle safety stands between two of them. He has to choose, and the quarterback looks at one and throws to the other.
+F: {play:"verts", call:"c3", los:40, togo:10} :: Two seams, one safety.
+H: Why mesh beats man
+Man defenders have to run with their receiver. When two receivers cross shoulder to shoulder, the defenders have to go around each other. Two steps late is enough.
+F: {play:"mesh", call:"c1", los:40, togo:10} :: Watch the defenders in the traffic.
+Q: You are sure it is Quarters: four men deep. What do you call? | Four verticals | *Curl flat | A Hail Mary :: Four routes against four men is even. Take the free space underneath.
+H: When you do not know
+Often you cannot tell. Then call something with an answer against both. **Stick**, **levels** and **snag** have a man part and a zone part in the same play. Coaches call them **all-purpose** plays. They are never perfect and never terrible.
+T(rule) The hole is always the same :: Every coverage leaves something open, because eleven men cannot cover everything. Defense is the art of hiding the hole. Offense is the art of arriving there on time.
+C: Which coverage hates smash? | Quarters | *Cover 2 | Cover 0 :: The corner route lands behind the low cornerback.
+C: What is the classic answer to man coverage? | Hitches | *Crossing routes such as mesh | A deep out against press :: Traffic and running away from the defender.
+C: Why is four verticals bad against Quarters? | It is illegal | *There are four defenders deep, one for each receiver | It takes no time :: The extra man makes it even.
+C: You cannot tell man from zone. What do you call? | *A play with an answer for both, such as stick | The slowest play you have | Always a run :: That is what all-purpose plays are for.
+
+## read-audibles | Change the play | 6
+sum: "Kill, kill!" What the quarterback is shouting.
+goals: Know audible, check and kill | Know when to change and when to stay | Know dummy calls
+L: You called a run into eight men. The play clock says 11. You can still save this down.
+D: Audible = The quarterback replaces the play with a different one at the line.
+D: Check = A small change inside the play: another protection, another side for the run, another route.
+D: Kill = Two plays are called in the huddle. "Kill" means: forget the first one, run the second.
+D: Dummy call = Shouting that means nothing. The defense must not learn which words count.
+H: The kill system
+Most NFL teams send in two plays at once, for example "outside zone, **kill** to stick". The quarterback checks one thing. Six in the box: run. Eight in the box: "Kill, kill!" and everybody knows it is stick now.
+It takes one word. Nobody has to invent anything with 8 seconds on the clock.
+FF: {play:"oz", call:"load", los:40, togo:10, form:"single", view:"near", hide:["zones","man"], norush:1} The first call :: Outside zone into a loaded box.
+FF: {play:"slants", call:"load", los:40, togo:10, form:"gun22", hide:["man"]} After the kill :: Quick slants behind the linebackers who came down.
+H: What is worth a change
+- **Yes:** a zero blitz and you have a slow play. Eight in the box and you have a run. Nobody covers your slot receiver.
+- **No:** the look is just a bit worse than you hoped. Your team practiced the called play a hundred times. A good play against a bad look often beats a perfect play that two men did not hear.
+W: audible
+Q: You called four verticals. At the line you see four men deep. The clock shows 9 seconds. What is reasonable? | Keep it, they might fall | *Change to a short concept such as curl flat | Take a sack :: You see the one coverage that has an answer for your play. That is a clear reason to change.
+H: Things that go wrong
+- The crowd is loud and the left side runs a different play.
+- Two seconds left, everybody is still pointing: delay of game.
+- The defense saw the change and changes too. Good defenses wait until 5 seconds are left.
+That last game of cat and mouse is why quarterbacks shout so many words. Some mean nothing.
+T(tip) From the same formation :: You can only change to plays that fit the formation and the players on the field. That is why good offenses can run eight or ten plays from their favorite formation. In the games of this school it works the same way.
+C: What does "kill" mean? | The play clock is broken | *Forget the first play and run the second one | Tackle harder :: Two plays were called, and one word picks.
+C: When is a change worth it? | Whenever something moves | *When the look clearly beats your play | Never :: A practiced play against an average look is fine.
+C: What is a dummy call? | A bad play | *Shouting without meaning, to hide the real signals | A call for a substitute :: The defense listens too.
+C: Why can a quarterback not switch to any play he likes? | The referee must approve it | *It has to fit the formation and the men on the field | Plays may only be used once :: He cannot call a goal-line run with four wide receivers.
+
+S: read-s1 | One high, eight in the box | off | 2
+sit: 1 7:20 0-0 1&10 @62 to 3-3
+field: {form:"single", call:"load", los:38, togo:10, hide:["zones","man"], norush:1}
+story: You called outside zone. This is what you see. What now?
++ Play action or a quick pass behind the linebackers :: Eight men came to stop the run. The space is behind them.
+~ Run it anyway to the side away from the safety :: Backs do beat one man. You start with bad odds.
+- Four verticals from under center without a fake :: It needs three seconds, and nobody is fooled.
+S: read-s2 | Two high, light box | off | 1
+sit: 2 9:00 7-7 1&10 @70 to 3-3
+field: {form:"gun22", call:"c4", los:30, togo:10, hide:["zones","man"], norush:1}
+story: Two safeties 12 yards deep, six men in the box, and you have six blockers. What is the honest answer?
++ Inside zone :: Six blockers for six men. The defense is asking you to run.
+~ A quick hitch outside :: The corners are 7 yards off. Also free yards.
+- A deep post :: Four men are waiting back there.
+S: read-s3 | He followed | off | 2
+sit: 3 6:10 10-13 3&5 @55 to 3-3
+story: You sent the slot receiver across and a defender ran with him all the way. 3rd & 5. You can still change the play. What do you want?
++ Mesh :: Man coverage. Two crossing receivers and a lot of traffic.
+~ Slants :: Also a man beater. The tight corners stand inside, so the window is smaller.
+- All hitches :: Every receiver would stop right in front of a man who is glued to him.
+S: read-s4 | The empty place | off | 2
+sit: 2 0:58 17-20 2&10 @46 to 2-1
+story: Just before the snap the nickel leaves your slot receiver and walks toward the line. The safety behind him comes closer. What does the quarterback do?
++ Throw to the slot receiver at once :: The nickel is coming, and the safety has 10 yards to run. That is a free 8 yards.
+~ Point the running back at the nickel and run the play :: Safe. You lose the gift.
+- Look at the deep side first :: By the time you come back, the nickel has arrived.
+S: read-s5 | Post against a closed middle | off | 2
+sit: 4 11:30 17-17 2&7 @58 to 3-3
+story: You called a deep post. One safety stands exactly in the middle, 14 yards deep. What do you tell the quarterback?
++ Look the safety off, and if he stays, throw the dig or the checkdown underneath :: The post runs into the only man who is waiting for it.
+- Throw the post anyway, the receiver is fast :: That is an interception drawn on paper.
+~ Change to an outside throw at the line :: Good, if there is time on the clock.
+S: read-s6 | Nobody is home | off | 2
+sit: 4 2:30 20-24 3&6 @40 to 2-2
+field: {form:"gun22", call:"c0", los:60, togo:6, hide:["zones","man"], norush:1}
+story: Nobody deep. Your best receiver is alone on the right side with one cornerback in front of him. What is the call?
++ Slant or fade to him, ball out in two seconds :: One man beaten, and there is nobody behind him.
+~ Quick out for the first down :: Safe, and probably 6 yards. You leave the big prize on the table.
+- Play-action shot :: The fake takes a second you do not have.
+S: read-s7 | Do you kill it? | off | 2
+sit: 1 2:45 3-0 2&4 @57 to 3-3
+story: You called power. The box is seven against your seven blockers. The quarterback asks if he should kill it. Six seconds on the play clock.
++ No, run power :: Even numbers and a play your team knows. Six seconds are too short for anything fancy.
+- Yes, find something perfect :: With six seconds you may get a delay penalty and a confused left side.
+~ Call a timeout to talk about it :: You save the down and lose a timeout you may miss at the end of the half.

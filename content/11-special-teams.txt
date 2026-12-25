@@ -1,0 +1,440 @@
+# special | Special teams | Extra
+extra
+tagline: Kickoffs, punts, field goals and the men who only play then
+about: One play in six is a kick. This course shows how both sides of every kick work, how to win the hidden yards, and what a special teams coordinator does all week.
+
+## st-third | The third phase | 6
+sum: Offense, defense, and the part of the game that nobody talks about until it goes wrong.
+goals: Name the six units | Put a price on ten yards | Know who plays on them
+L: A team has three parts: offense, defense and **special teams**. The third one gets the least attention, and it is on the field for one play in six.
+B: Plays in a game, both teams together | plays | Passes=69.6 | Runs=52.5 | Kickoffs=10.3 | Punts=7.3 | Extra points=4.7 | Field goals=4.1
+cap: Computed from NFL games, 2025 and 2026 up to week 16.
+H: Six teams inside the team
+TABLE: Unit | When | Its one job
+| Kickoff | After your scores and at the start of a half | Stop them before the 30
+| Kick return | They kick off | Get past the 30 with the ball in your hands
+| Punt | Your fourth down, too far to go for it | 42 yards after the runback, and no disaster
+| Punt return | Their fourth down | First the ball, then the yards
+| Field goal | Fourth down in range, and after touchdowns | 1.3 seconds from snap to kick
+| Field goal block | They kick for points | Get a hand up in the middle
+cap: Each unit has eleven men, its own calls and its own film.
+H: What a kick is worth
+A single punt moves the chances less than a long pass. But there are many of them, and the yards add up.
+B: How much one play changes the expected points, on average | points | Pass=0.96;up or down | Field goal=0.76 | Run=0.56 | Punt=0.48 | Kickoff=0.21
+cap: Computed from NFL games, 2025 and 2026.
+Ten yards of field are worth about **half a point**. First and ten on your own 25 is worth a bit over one point, on your own 35 one and a half. Now compare the best and the worst punting teams: 43.7 yards after the runback against 38.8.
+X: Points per game = 3.6 * 4.9 / 10 * 0.5 :: 3.6 punts a game ;; 4.9 yards better each time ;; half a point for every ten yards ;; nearly a point a game, from one unit
+Six units, a little better each: that is a field goal every Sunday. Coaches call these **hidden yards**, because no headline ever mentions them.
+W: field-position
+H: Who are these men?
+Mostly the ones who do not start: the fourth linebacker, the third safety, the fifth receiver. A few players make a career of it. Coaches call the man who plays on kickoff, kick return, punt and punt return a **core** special teams player.
+Three men do nothing else: the **kicker**, the **punter** and the **long snapper**. The punter usually also holds the ball for field goals.
+T(tip) For a young player :: The last places on a roster go to the men who can help on fourth down. A receiver who can tackle on punts beats a receiver who is a little faster.
+Q: Your offense starts every drive 5 yards farther up the field than before. You have 11 drives a game. About how many points is that? | Nothing you would notice | *Close to 3 | About 10 :: 5 yards are worth a quarter of a point, times 11 drives makes 2.75.
+C: How many plays in a game are kicks? | One in three | *About one in six | One in twenty :: About 26 of 150: kickoffs, punts, field goals and extra points.
+C: What are ten yards of field position worth? | *About half a point | About two points | Nothing before the red zone :: The value of a first down rises about half a point for every ten yards.
+C: Who is a "core" special teams player? | The kicker | *A man who plays on kickoffs, kick returns, punts and punt returns | The best tackler of the defense :: He may never play a down on offense or defense.
+C: Why do coaches speak of hidden yards? | They are not in the rule book | *They decide drives, but no statistic on TV shows them | They are gained at night :: Five yards on a punt never make the highlights.
+
+## st-kickoff | Covering a kickoff | 7
+sum: Ten men stand still, the ball is in the air, and then everything happens at once.
+goals: Line up a kickoff by the rules of 2026 | Give every man a lane | Choose where the ball should land
+L: Since 2024 a kickoff looks like a run play that starts 60 yards away from the ball. That is exactly how coaches treat it.
+F: {unit:"kickoff", gain:25} :: Light: the kicking team, numbered from the outside in. Dark: nine blockers in the setup zone and two returners. Press play. Nobody but the kicker and the returners moves until the ball comes down.
+H: The rules you line up by
+- Your ten men stand with the front foot on **their 40**. They may go when the ball hits the ground, or touches a man in the landing zone or the end zone.
+- The kicker stays behind the 50 until then.
+- The other team has at least nine men in the **setup zone** between their 35 and 30, at least five of them on the 35.
+- Two returners may stand in the **landing zone**, from the 20 to the goal line, and may move whenever they like.
+H: Four things every man does
+1. Get off the spot :: The first step decides. All eyes are on the returner's hands, because the catch is the starting gun.
+2. Win your block :: The man in front of you is 5 yards away. Use your hands, keep him off your chest, and do not run around him. Whoever runs around a block leaves a hole.
+3. Keep your lane :: Each man owns the strip of grass in front of him. The two outside men (1) keep the ball inside: nothing gets around them.
+4. Squeeze and tackle :: The closer the ball, the closer you get to the man beside you. Two arrive: one at his left shoulder, one at his right.
+The kicker is the last man. That is why some teams like kickers who can tackle.
+T(rule) Count to three :: If your man blocks you to one side, you are not beaten as long as you can still reach your lane. If you cross into your neighbor's lane, the ball will find the empty one. It always does.
+H: Where should it land?
+The kick is a choice, not a wish. A ball that falls close to the goal line gives the returner a longer way to go. A ball that falls near the 15 is a gift.
+B: Where the next drive starts, by landing spot | own yard line | Goal line to 2=28.0 | 3 to 5=29.5 | 6 to 8=30.4 | 9 to 12=31.2 | 13 to 16=32.4
+cap: Computed from returned NFL kickoffs, 2025 and 2026.
+But the goal line is a cliff. One yard too long and it is a touchback to the 35. Good kickers aim at the 2 to 5.
+H: The ball that bounces
+Some kickers hit a low ball that lands around the 10 and jumps around. The trick is in the rules: the coverage may run as soon as it touches the **ground**, while the returner still has to pick it up.
+F: {unit:"kickoff", roll:true, at:12, gain:19, x:-3} :: The ball bounces at the 12. The coverage is already running while the returner is still bending down.
+The risk: if it rolls out of bounds before the goal line, or never reaches the 20, they start on their 40.
+Q: The kick bounces in the landing zone and rolls into the end zone. The returner kneels down with it. Where do they start? | On the 35 | *On the 20 | On the 25 :: Only a ball that reaches the end zone in the air comes out to the 35.
+C: When may the ten coverage men start to run? | When the kicker hits the ball | *When the ball touches the ground or a returner | When the referee waves :: Until then only the kicker and the two returners may move.
+C: Your blocker pushes you to the outside. What is the worst thing you can do? | Push back | *Run around him on the wrong side and leave your lane | Shout for help :: The lane you leave is the one the ball takes.
+C: Why do kickers aim at the 2 to 5 and not at the 15? | It is easier | *From there the returner has a longer way, and the drive starts 3 to 4 yards farther back | The rules forbid the 15 :: Landing at the goal line to 2 means a start at the 28, landing at the 13 to 16 a start past the 32.
+C: What makes a low, bouncing kick useful? | It cannot be returned | *The coverage may go when it hits the ground, before the returner has the ball | It always rolls out of bounds :: Half a second of head start for ten men.
+
+## st-kickreturn | The kick return is a run play | 7
+sum: Combination blocks, a crease and one cut. If you know zone and power, you know kick returns.
+goals: Draw up a return | Know what the second returner does | Judge a good starting spot
+L: The kick return is now the biggest run play in football: eleven on eleven, 53 yards wide, with a runner who is already at full speed when he reaches the line.
+H: Three ways to block it
+FF: {unit:"kickoff", ret:"mid", gain:28} Middle :: Everybody blocks the man in front of him. The returner runs straight at the middle and takes the first crease. Fast, simple, few mistakes.
+FF: {unit:"kickoff", ret:"left", x:5, gain:34} Side :: The front moves to one side like on outside zone. The ball starts right and ends left, and the man on the far side is left alone: he is too far away.
+The third way is a **counter**: the returner takes three steps one way, blockers from the other side come across, and he cuts back behind them. It takes longer, and it hits hard when the coverage runs too fast.
+H: The jobs
+1. Front five :: They stand on the 35, five yards from the coverage. Their job is the first hit. They do not need to knock anybody down, they need to stay between their man and the ball.
+2. The four behind them :: They double a man at the spot where the ball will go, or take whoever comes through. Two against one at the **point of attack**, just like power or duo.
+3. The second returner :: He is the lead blocker. He may move before the ball comes down, so he is on his way up the field when his partner catches it.
+4. The returner :: Catch the ball while you are already moving forward. Then hit the crease at full speed.
+T(rule) One cut :: A returner gets one cut. The holes on a kick return are open for half a second. A man who dances meets ten men who do not.
+H: What is good?
+TABLE: Start after a return | How often
+| Short of your 20 | 8%
+| 20 to 24 | 13%
+| 25 to 29 | 31%
+| 30 to 39 | 38%
+| 40 or better | 10%
+cap: Computed from 4,106 returned NFL kickoffs, 2025 and 2026. The middle one of all returns starts at the 29.
+A touchback would have given you the 35 for free. So the average return is a small win for the kicking team. That is why they let you run.
+A touchdown is a rare guest: about one in 400 returns.
+T(warn) The flag :: One kickoff in ten has a penalty, and holding by the return team is by far the most common one. A 40-yard return with a hold in front of it starts on your own 15. Hands inside, and let go when he is past you.
+H: Which returner takes it?
+Before the kick the two agree on a simple rule: the ball belongs to the one it flies to, and the deeper man calls. The other one is a blocker from that moment on. A ball between two silent men is the most expensive silence in football.
+Q: The ball comes to your returner on the right side. Your call is a return to the left. Which coverage man do you leave unblocked? | The one straight ahead of the ball | *The one farthest to the right side of the field, away from where the ball goes | The kicker :: He has the longest way. Everybody else gets a blocker.
+C: What does the second returner do? | He waits for a lateral | *He runs ahead as a lead blocker | He stays back as a safety :: He may move before the kick comes down, so he can be 6 or 7 yards in front.
+C: Which is a normal start after a return? | *Around your own 30 | Around your own 20 | Midfield :: Half of all returns start between the 25 and the 33.
+C: Why does the front use double teams? | Because there are more blockers than coverage men | *To open one crease for certain, at the spot where the ball will go | To protect the returner from the kicker :: Two on one at the point of attack. The price is a man left alone far away.
+C: What costs return teams the most yards? | Dropped balls | *Holding | Slow returners :: One flag wipes out the return and moves you 10 yards back.
+
+## st-punt | The punt team | 8
+sum: Eight men who may not leave, two who may, and one who needs two seconds.
+goals: Know every man on the punt team | Understand the two seconds | See how the protection counts
+L: A blocked punt costs almost four points on average, more than any field goal is worth. So a punt is a protection first and a kick second.
+F: {unit:"punt", ret:"fair", hang:4.5} :: LS long snapper, W wings, PP personal protector, G gunners, P punter. The line blocks until it hears the ball leave the foot. Only the two gunners go at the snap.
+H: The rule that shapes everything
+Before the ball is kicked, only the **two men on the ends** may run downfield. In college everybody may go at once, which is why college teams use a different formation with a wall of three men in front of the punter. In the NFL eight men have to stay and block.
+H: Two seconds
+TABLE: What | Seconds | How it goes wrong
+| Snap, 14 to 15 yards | 0.65 to 0.75 | Too high, too low, a lazy spiral
+| Catch, one or two steps, drop, kick | about 1.3 | The ball turns in the hands, the punter takes a third step
+| Together | about 2.0 | Every tenth over 2.1 is an invitation
+cap: Snap time: Jets long snapper Thomas Hennessy to AP, 2024. Targets: Special Teams Weekly.
+H: Who is in charge
+The **personal protector** is the quarterback of the punt team. He stands 5 to 6 yards behind the line and does four things: he counts the men who can rush, he calls who blocks whom, he tells the snapper that everybody is ready, and he takes the first free man in the middle.
+Bill Belichick, who coached special teams early in a long career, called him the last line of defense and compared him to a quarterback.
+1. Count :: Six men in the box, seven, eight, or ten? With eight or more somebody will come free quickly if one blocker makes a mistake.
+2. Slide or man :: Either each blocker takes the man in the gap to one side (**area**), or each one takes his own man. Most teams mix.
+3. Inside first :: The shortest way to the ball is through the middle. If two men come, block the inside one and let the outside one take the long way around.
+4. Kick step, then hold :: Line men step back slowly with square shoulders. Nobody lunges. When they hear the thump, they go.
+FF: {unit:"punt", vs:"block", ret:"none"} Ten men come :: Nobody stands deep. The protector keeps everybody in and the gunners are free. Kick it fast, and it may roll for 60 yards.
+FF: {unit:"punt", vs:"safe", ret:"fair"} Punt safe :: The normal defense stays on the field and watches for a fake. Expect a fair catch.
+H: When it breaks
+Blocked punts are rare: about 1 in 200. When it happens, one in three goes straight into the end zone for a touchdown. After a block behind the line the punter may still pick the ball up and run or throw. It is fourth down, so falling on it does not save the ball, but it may save six points.
+T(tip) Bad snap :: The punter has one rule when the ball rolls behind him in his own end zone: kick it out of the back or fall on it. Two points are cheaper than seven.
+Q: You punt from your own 6. How much room does the punter have? | Enough, he stands 14 yards back as always | *Only 12 to 14 yards behind the snap up to the back line, so he stands closer and kicks faster | None, punting is forbidden there :: The end zone is 10 yards deep. From the 6 there are 16 yards to the back line, and he has to stay inside.
+C: Who may run downfield before the punt is kicked? | Everybody | *Only the two men on the ends of the line | Nobody :: That is why gunners exist.
+C: How long should a punt take from snap to kick? | 1.3 seconds | *About 2 seconds | 3 seconds :: 0.7 for the snap and 1.3 for the punter. The 1.3 alone is the whole time of a field goal.
+C: Two men rush through your area, one inside, one outside. Whom do you block? | The bigger one | *The inside one | The outside one :: He has the shorter way to the ball.
+C: What does the personal protector do before the snap? | Tells the punter a joke | *Counts the rushers and sets the protection | Goes in motion :: He is the last man between the rush and the punter.
+
+## st-gunners | Hang time and net yards | 7
+sum: A 60-yard punt can be terrible and a 40-yard punt perfect.
+goals: Read net yards | Match distance and hang time | Know what gunners do
+L: TV shows how far a punt flies. Coaches look at **net yards**: where the ball lies when everything is over, runback and touchback included.
+D: Gross = how far the ball travels from the line of scrimmage
+D: Net = gross minus the runback, and minus 20 yards when it goes into the end zone
+B: Yards per punt in the NFL | yards | Gross 2021=45.7 | Net 2021=40.6 | Gross 2026=47.5 | Net 2026=42.1
+cap: Computed from NFL games. 2026 up to week 16.
+H: The race
+A ball in the air is time for your runners. A good punt hangs for 4.5 seconds or more. The gunners leave at the snap, so they get two seconds extra.
+W: punt-lab
+A punt that flies farther than your men can run in that time is **outkicked**: the returner catches it with open grass in front of him. That is how a 60-yard punt turns into a touchdown for the other team.
+H: The gunner's job
+F: {unit:"punt", vs:"single", ret:"mid", gain:4, at:44, hang:4.7} :: One man on each gunner. Watch how early the gunners arrive when nobody helps against them.
+1. Release :: Beat the man in front of you in the first two yards, with your hands and a quick step to one side. Outside is the longer way, but it keeps you free.
+2. Stay in bounds :: Running out of bounds on your own costs 5 yards. If you were pushed out, come back in at once: staying out costs 15.
+3. Run through the hip :: Do not look for the ball. Watch the returner's eyes, they tell you where it comes down.
+4. Break down :: Three yards in front of him get your feet under you. A gunner who flies past at full speed has done nothing.
+Against the best gunners teams use a **vise**: two men on one. It works, and it takes a man away from the rush or the return.
+H: Where you punt from
+TABLE: Snap from | Net yards | Inside their 20 | Touchbacks
+| Their 41 to 45 | 32 | 79% | 19%
+| Midfield | 36 | 79% | 15%
+| Your 40 to 44 | 42 | 62% | 13%
+| Your 30 to 34 | 44 | 31% | 4%
+| Your 20 to 24 | 44 | 5% | 1%
+cap: Computed from 11,673 NFL punts, 2021 to 2026. Inside 20 means that the next drive starts there.
+Near midfield the job changes. Now distance is easy and stopping is the art: high, short, and inside the 10. A gunner may bat the ball back as long as he has not touched the goal line.
+H: One punter, many balls
+Sam Koch of the Ravens changed the job in 2014. He stopped kicking the same high spiral every time and brought golf clubs to the game: a "hook" that bends away and hangs 4.5 to 4.7 seconds, a low **liner** that lands early and runs, a **knuckler** that wobbles. The net of his punts went from 39.0 to 44.4 yards. Returners hate balls they cannot read.
+Q: Punt A: 58 yards, returned for 16. Punt B: 44 yards, fair catch. Which is better for the kicking team? | Punt A by far | *They are almost equal, 42 against 44, and B is safer | Punt B by 20 yards :: Net counts: 58 minus 16 is 42.
+C: A punt from midfield flies 50 yards into the end zone. What is the net? | 50 yards | *30 yards | 40 yards :: The touchback brings it out to the 20.
+C: What does more hang time buy you? | Distance | *Time for the coverage to arrive | A better angle for a field goal :: Every tenth of a second is almost a yard for a running man.
+C: Which punt is outkicked? | A short, high one | *A long, low one | One that goes out of bounds :: The ball is there before your men are.
+C: They put two men on each of your gunners. What does that tell you? | They rush with everybody | *They want to return it, and fewer men can rush | They expect a fake :: Four men outside plus the returner leave six in the box.
+
+## st-puntreturn | Catch it, leave it or run | 7
+sum: One man alone under a ball that falls from the sky, with ten men on their way to hit him.
+goals: Decide between fair catch, return and letting it go | Know the difference between a muff and a fumble | Block for a return
+L: The punt returner has the loneliest job in football. First rule: **the ball**. Second rule: the ball. Yards come third.
+H: The three choices
+1. Fair catch :: One arm high above the head and waved from side to side. Nobody may touch you, you may not run. If you signal and drop it, they may take it.
+2. Leave it alone :: If it will go into the end zone, let it go: you get the 20.
+3. Return it :: When the first man is far enough away. Most returners want at least 8 to 10 yards.
+T(rule) Heels on the 10 :: Stand on your 10-yard line and do not take a step back. A ball that flies over your head will probably reach the end zone. Everything in front of you, you can catch.
+B: What happens to punts | % | Returned=41 | Fair catch=31 | Downed by the kicking team=12 | Out of bounds=11 | Touchback=8
+cap: Computed from NFL games. Returned: 2021 to 2026. The others: 2026. Rounded, so they do not add up to 100.
+H: Is running worth it?
+Returns bring 9.9 yards on average, but the middle one is 9. One in 11 goes for 20 yards or more, one in 131 for a touchdown. And in 100 returns the ball is lost almost three times.
+X: What 100 returns bring = 100*9.9*0.05-2.8*4.1 :: 100 returns of 9.9 yards at 0.05 points a yard ;; minus 2.8 lost balls at 4.1 points each ;; about 38 points for 100 returns
+So a normal return is worth a third of a point. A lost ball costs four. That is why a safe catcher plays before a fast one.
+H: The dropped ball
+A returner who touches the ball and never has it under control has **muffed** it. The kicking team may take it, but may not run with it. If he had it and loses it, it is a **fumble**, and they may run with it into the end zone.
+T(warn) "Peter! Peter!" :: That is what many teams shout when a punt bounces: stay away. If the ball touches one of your blockers on the leg, anybody may take it. The returner's second job is to get his own men away from the ball.
+Leon Lett did it on Thanksgiving 1993. Dallas had blocked Miami's field goal with 15 seconds left and had won the game. The ball lay in the snow. Everybody stepped away, except Lett. He slid into it, Miami fell on it near the goal line and won 16 to 14 with a second kick.
+H: Blocking for him
+FF: {unit:"punt", ret:"left", gain:19} Wall left :: The rushers turn around and build a wall to one side. The returner gets outside of it and runs up the field with a fence at his right hand.
+FF: {unit:"punt", ret:"mid", gain:12} Middle :: Each man stays with his own blocker as long as he can. The returner goes straight up and finds a hole.
+- The **vise** on the gunners comes first. Without it there is no return.
+- The rushers still push, at least for a second. If nobody rushes, the punter has all day.
+- **From the front, above the waist.** A block in the back is the most common way to lose a touchdown. In 12% of all returned punts there is a flag.
+Q: A high punt comes down at your 7, and a gunner is 4 yards away. What do you do? | Catch and run | *Let it bounce, or take a fair catch if you must | Kick it back :: Four yards are nothing. Inside the 10 the ball often reaches the end zone by itself.
+C: What is the first job of a punt returner? | Ten yards | *To have the ball at the end | To run sideways :: A lost ball costs about 4 points, a normal return brings a third of one.
+C: The returner drops the ball before he has it under control. The kicking team picks it up and runs into the end zone. What counts? | Touchdown | *Their ball at the spot where they got it, no touchdown | A new punt :: A muff may be recovered, but not advanced.
+C: What is a vise? | A trick play | *Two men holding up one gunner | The wall on the side :: It buys the returner the seconds he needs.
+C: The punt bounces near your blockers. What should they do? | Fall on it | *Get far away from it | Bat it out of bounds :: As long as nobody from your team touches it, it cannot be lost.
+
+## st-fieldgoal | 1.3 seconds | 7
+sum: Three specialists, eight blockers and less time than it takes to read this sentence.
+goals: Follow the ball from snap to kick | Know what the line does | Read the numbers by distance
+L: The snap flies 8 yards, the holder catches it and puts it down, the kicker hits it. All of it takes 1.3 seconds. If it takes 1.5, it gets blocked.
+F: {unit:"fg", los:72} :: The kicker starts when the ball reaches the holder's hands, not when it stands on the ground. Press play and count.
+H: The chain
+1. The snap :: Low and hard, always with the same number of turns, so that the laces look at the posts when the holder catches it. Snappers call that "laces at 12 o'clock".
+2. The hold :: The holder reaches out, catches, puts the point on the spot and turns the ball if the laces are wrong. One finger on top.
+3. The kick :: The kicker stands three steps back and two to the side. He looks at the spot, not at the posts. His first step comes when the ball reaches the holder's hands.
+A kicker who hits the laces sends the ball somewhere, but nobody knows where.
+H: The wall
+Nobody on the line tries to win. Each man steps inside with one foot, closes the gap to his neighbor and stays low. The inside gaps matter most, because the way through the middle is short. The **wing** on each side has the hardest job: he blocks the man inside first, then gets a hand on the one outside.
+From the corner it is about 6.4 yards to the ball. The best men in the world do not get there in time if the wing touches them once.
+H: How good are they?
+B: Field goals made, by distance | % | Up to 29=98 | 30 to 34=96 | 35 to 39=91 | 40 to 44=83 | 45 to 49=77 | 50 to 54=73 | 55 to 59=65 | 60 and more=41
+cap: Computed from 6,525 NFL field goals, 2021 to 2026.
+Something has changed. In 2021 every sixth try came from 50 yards or more, in 2026 it is every fourth. One reason is the ball. Until 2024 the kicking balls came to the stadium new, and a team had one hour to prepare three of them. Since 2025 each team gets 60 balls before the season and may work on them in peace. In 2025 Cam Little hit one from 68 yards, the longest ever.
+T(tip) What the coordinator tells the head coach :: Before every game the kicker tries both directions. Then you write down two numbers, such as "their 38 going left, their 34 going right". In the fourth quarter there is no time to think about wind.
+H: The extra point
+It is a kick of 33 yards, and it goes in 95 times out of 100. If the defense blocks it and carries it all the way back, it gets 2 points.
+Q: The ball lies on their 34. How long is the kick? | 34 yards | 41 yards | *51 yards :: Add 17: ten for the end zone and seven for the holder.
+C: When does the kicker start to run? | When the ball stands on the ground | *When the ball reaches the holder's hands | When the holder nods :: If he waits until it stands, the kick comes half a second too late.
+C: Why do snapper and holder care about the laces? | They look better on TV | *A foot that hits the laces sends the ball off course | The rules demand it :: They should point at the posts.
+C: Which gap does the line protect first? | *The inside | The outside | All the same :: From the outside the way is longer.
+C: From 50 to 54 yards NFL kickers make about... | 50% | *73% | 90% :: And from 55 to 59 yards still about 65%.
+
+## st-block | How kicks get blocked | 6
+sum: Almost nobody wins this race around the corner. The hand comes from the middle.
+goals: Know the rules for rushing a kick | Understand push and hands | Know what to do with a blocked ball
+L: A blocked field goal costs the kicking team about three points and usually changes the mood of the whole stadium. Teams plan for it all week and get it perhaps once a season.
+F: {unit:"fg", out:"blocked", los:70} :: One man gets a yard and a half deep in the middle and has both hands up. The men around the corner arrive when the ball is long gone.
+H: What you may not do
+- At most **six men on one side** of the snapper.
+- Nobody lines up over the snapper. The whole body has to be outside his shoulders.
+- No **pushing** a teammate from behind, no standing on others, no lifting. 15 yards.
+- No running jump over the line.
+- Touching the kicker costs 5 yards, hitting him 15 and a first down. Unless you touched the ball first.
+H: Middle or edge?
+An analyst who charted 55 blocked field goals found only 4 that were touched by a man from the edge. He has to run 6 to 7 yards in about a second and a half, with a turn in it.
+In the middle nobody has to run. Two big men push the guard back a yard and a half, and then six hands go up. The ball has to go over them.
+W: kick-height
+That explains the next picture. On a long try the kicker puts everything into distance, and the ball leaves lower.
+B: Blocked field goals, by distance | % | Up to 29=0.5 | 30 to 39=1.7 | 40 to 49=2.4 | 50 to 59=2.4 | 60 and more=9.3
+cap: Computed from 6,525 NFL field goals, 2021 to 2026.
+H: Punts are different
+The ball is held longer and the punter stands far back. Here the free runner comes from the edge or through a wrong count in the middle. He aims for a spot **one yard in front of the foot**, not for the punter, and takes the ball off the foot with crossed hands. Whoever runs at the punter arrives late and gets the flag.
+FF: {unit:"punt", vs:"block", out:"blocked"} The free man :: Nine men rush against eight blockers. One wrong step in the middle and there is a lane.
+H: And now the ball is loose
+TABLE: Where it lies | What you do
+| Behind the line, your team blocked it | Pick it up and run. If you are not sure, fall on it
+| Beyond the line | Leave it alone. It is your ball anyway, like after a punt
+| In their end zone, after a punt | Fall on it: touchdown
+cap: One blocked punt in three became a touchdown on the same play, 20 of 57 since 2021. For field goals it was 9 of 122.
+T(ex) Counting to nine :: A rush has two goals. Even if you never block one, a team that has to keep everybody in for protection sends nobody down the field. Then your returner has room.
+Q: You rush a punt and are about to be late by a step. What now? | Jump anyway | *Turn away from the punter and run past him | Grab his leg :: Running into him keeps their drive alive. Roughing him is a new first down.
+C: Where do most blocked field goals come from? | The edge | *The middle of the line | A man who jumps over the line :: Push plus raised hands.
+C: How many men may line up on one side of the snapper? | As many as you like | *Six at most | Four at most :: Since 2013, to protect the men in the middle.
+C: You block a punt and the ball rolls past the line of scrimmage. What do your men do? | Dive on it | *Stay away, it is your ball anyway | Kick it out :: If one of you touches it there and loses it, they get a new first down.
+C: Where does a punt blocker aim? | At the punter's chest | *At a spot in front of his foot | At the snapper :: That is where the ball will be.
+
+## st-fakes | The fake | 6
+sum: Two out of three work. So why do teams try so few?
+goals: See when a fake is there | Know who may do what | Defend against it
+L: In the last six seasons NFL teams tried 100 fake punts that were not broken plays. 64 of them brought a first down. That is better than most third-down plays.
+B: Fake punts that made it, by yards to go | % | 1 yard=87 | 2 yards=68 | 3 to 4=59 | 5 to 7=81 | 8 and more=32
+cap: Computed from NFL games, 2021 to 2026. The groups are small, so read them with care. Fake field goals: 1 of 12.
+It works **because** it is rare. A fake is a run or a pass against people who are thinking about something else. The moment they think of you, it is a bad play.
+H: Three fakes you should know
+FF: {unit:"punt", out:"run", vs:"safe", gain:7} The direct snap :: The snap goes to the personal protector and not to the punter. A quick run up the middle for the short ones.
+FF: {unit:"punt", out:"pass", gain:9} The throw to the gunner :: The punter throws to the outside. It is there when they leave one gunner alone, or when the man on him turns his back early.
+FF: {unit:"fg", out:"run", gain:6} The holder runs :: The holder is often the punter, sometimes the second quarterback. He gets up and goes around the end.
+H: How a coordinator finds it
+1. Film :: You see that their left end always turns around at the snap and runs back to block. Two weeks in a row, and then a third time.
+2. The look :: You do not call a fake, you call a fake **against a look**. "If they have only five in the box, run it. If not, punt." The protector decides at the line.
+3. The place :: Around midfield. If it fails, they get the ball where they would hate to give it to you, but you are not beaten.
+4. The yes :: The head coach has to know before the series starts. Nobody wants to be surprised by their own team.
+H: The rule that catches everybody
+As long as a formation looks like a punt, the defense may hold up the gunner, and **pass interference is not called** on him. So a deep throw to a gunner who is being shoved is just a wasted ball. Throw it only if he is free.
+H: On the other side
+- Shout it out: "watch the fake" when it is 4th and 3 or less between the 40s.
+- Call **punt safe**: leave the normal defense on the field with one returner deep.
+- Somebody has to watch the personal protector, and nobody turns his back before the ball is in the air.
+T(rule) The price :: A failed fake from your own 40 costs about as much as a turnover. If you only want it because it is fun, punt.
+Q: 4th & 2 at midfield. They have seven men in the box and shout "watch the fake". What do you do? | Fake it anyway, it is in the plan | *Punt, or go for it with the real offense | Ask for a new ball :: A fake is a call against a look. The look is gone.
+C: Why do two out of three fake punts work? | Punters are great athletes | *They are rare and come when nobody expects them | The defense may not tackle :: If teams did it every week, the number would fall.
+C: Who decides on the field whether the fake is on? | The punter | *The personal protector, by the look | The referee :: He counts the men in the box anyway.
+C: The punter throws to the gunner while the defender is still holding him up. Is that pass interference? | Always | *No, not while it looks like a punt | Only in the red zone :: The rule is there because gunners are held up on every punt.
+C: What does "punt safe" mean? | A punt out of bounds | *The normal defense stays on the field against a fake | A safety after a punt :: You give up some of the return to be sure.
+
+## st-strange | Strange kicks | 7
+sum: Onside kicks, giving away two points on purpose, and a free kick that nobody has seen for fifty years.
+goals: Know the onside rules of 2026 | Understand the free kick after a safety | Recognize a fair-catch kick
+L: Some kicks come once a year. A coordinator who knows them wins a game with one, and everybody asks how you could possibly know that.
+H: The onside kick
+F: {unit:"onside"} :: One line behind the ball, one line ten yards away. The first bounce goes into the ground, the second one high into the air. The front men block, the others jump.
+- You have to **announce** it to the referee before the play clock starts. No more surprises.
+- Since 2026 you may do it at any time, also when you lead.
+- The ball has to go 10 yards or touch one of them first.
+- If it flies past their setup zone untouched, they get it on **your 20**.
+B: Onside kicks recovered by the kicking team | % | 2021=17 | 2022=8 | 2023=5 | 2024=6 | 2025=10 | 2026=7
+cap: Computed from 284 NFL onside kicks. 2026 up to week 16. Nobody has tried one with a lead yet.
+One in eleven. That is why the better question comes earlier: with three timeouts and two and a half minutes you kick deep and get the stop.
+T(tip) The hands team :: When you expect an onside kick, you send your receivers and backs and not your blockers. The front row blocks, and the man behind it catches the ball. Nobody runs, everybody falls on it.
+H: The free kick after a safety
+After a safety the team that gave up the two points has to **kick the ball away** from its own 20. It may punt it.
+Now and then a team gives the two points on purpose. Say you lead by 5, it is 4th down on your own 3, and 12 seconds are left. A punt could be blocked or returned. So the punter runs around in the end zone until the clock is almost out, and steps over the line.
+SIT: 4 0:12 34-29 4&7 @92 to 0-0 :: Super Bowl after the 2012 season, Baltimore against San Francisco. Punter Sam Koch used up 8 of the 12 seconds in his own end zone and took the safety. 34 to 31, and the free kick ended the game.
+The sum is simple: a lead of 5 becomes a lead of 3, they still need a score, and now they get the ball far away with no time.
+H: The fair-catch kick
+After a fair catch a team may try a **field goal without a snap**. The ball is held on the spot of the catch, and the defense has to stand 10 yards away. It counts three points.
+It even works when the clock has run out: if the fair catch ends the half, you still get this kick.
+In December 2024 Cameron Dicker of the Chargers made one from 57 yards just before halftime. It was the first since 1976.
+T(rule) When to think of it :: They punt from deep in their own half with less than 10 seconds left in the half. Tell your returner: fair catch, whatever happens. Then look at your kicker.
+H: Two small rules for smart people
+- **First touch.** If the kicking team touches a punt first, the spot of that touch belongs to you. Your returner may pick the ball up and try: if it goes wrong, you can usually still take the spot.
+- **Feet count.** A gunner who stops a punt on the 1 with one foot on the goal line has made a touchback. That is why he turns his back to the end zone and lets the ball come to him.
+Q: They punt with 6 seconds left in the half. Your man makes a fair catch at midfield, and the clock shows 0:00. What can you do? | Nothing, it is halftime | *Try a fair-catch kick from 60 yards | Run one normal play :: The half may be extended for that one kick. Fifty plus ten yards: no seven yards for a holder, because there is no snap.
+C: When may a team try an onside kick in 2026? | Only in the 4th quarter when behind | *At any time, if it announces it | Never again :: The limits of 2024 and 2025 are gone. The announcement stays.
+C: How often does the kicking team get the ball back? | One in three | *About one in eleven | Half the time :: 9% since 2021.
+C: Why would a team give up a safety on purpose? | To confuse the scoreboard | *To run the clock down and get a free kick from the 20 instead of a punt from the end zone | To get the ball back :: Only when two points do not change who needs what.
+C: What is special about a fair-catch kick? | It is worth 4 points | *No snap, and the defense stands 10 yards away | It has to be a punt :: So a long kick can fly low without being blocked.
+
+## st-coordinator | A week with six units | 7
+sum: Half the players, a quarter of the meeting time and all the blame.
+goals: Fill six units from one roster | Plan a week | Make the right calls on Sunday
+L: The special teams coordinator is the only coach besides the head coach who works with **almost everybody** on the team. And they have the least time.
+H: The puzzle
+On Sunday 48 men may dress, if eight of them are offensive linemen. You need eleven for each of six units, and the starters should do as little as possible.
+1. Start with the specialists :: Kicker, punter, snapper. Fixed.
+2. Then the core :: Four or five men who play on four units. Safeties, linebackers, one tight end, one receiver. If one of them gets hurt, you need four new men, not one.
+3. Then the starters you cannot do without :: One or two. The best corner as a gunner in the fourth quarter of a close game? Some coaches do it.
+4. Then the chain :: For every man write down who comes next. When a starting linebacker is hurt on defense, his replacement goes to the defense, and your punt team loses its left tackle. Who is that now?
+T(rule) Ten men :: The most common mistake on special teams is not a bad block. It is ten men on the field, or twelve. Somebody on the sideline counts to eleven before every kick. Every single one.
+H: The week
+TABLE: Day | What
+| Monday | Grade every man on every kick. Hidden yards: ours minus theirs
+| Tuesday | Their film: who is their best cover man, who gets tired, who turns his back early
+| Wednesday | Punt and punt return, 15 minutes on the field
+| Thursday | Kickoff and kick return, 15 minutes. One fake, once
+| Friday | Field goals, and all the strange ones: onside, hands team, safety kick, last-second kick
+| Saturday | Walk through the substitutions. "Punt team!" and eleven men stand there
+cap: One way to do it. Times differ from team to team.
+H: Two questions a week
+- **Who beats us?** One returner, one gunner, one rusher. You plan for that man first. Doubling the best gunner or kicking away from the best returner is worth more than ten new plays.
+- **Whom do we beat?** One slow blocker, one lazy lane. You find one thing per unit, not five.
+H: On Sunday
+SIT: 2 0:14 10-10 4&6 @47 to 1-2 :: Your ball on their 47. Too far for a field goal, too close for a normal punt. What does the head coach need from you?
+Answers, and fast ones: "The wind is with us. From here he is good from the 45, not from the 47. High punt to the 10, they have 7 seconds left." A coordinator who says "maybe" is useless.
+Your own call sheet has six short lists: for each unit two or three calls, what triggers them, and who comes in.
+H: The Monday number
+Add it all up: net punting, starts after kickoffs, returns, blocks, penalties and missed kicks. Turn it into points with one rule: ten yards are half a point.
+X: Hidden points = (4 * 3 + 5 * 2 + 6) / 10 * 0.5 :: 4 punts, each 3 yards better than normal ;; 5 kickoffs, each 2 yards better ;; 6 yards more on returns ;; a point and a half, and nobody on TV said a word
+Q: Your third safety plays on four units. He gets hurt in the first quarter. What is your problem? | None, he is a backup | *You need a new man on four units at once | You must take a starter out of the game :: That is why coordinators keep a chain for every core player.
+C: What is the most common mistake on special teams? | A wrong block | *The wrong number of men on the field | A bad kick :: Eleven. Count them.
+C: What do you plan for first? | A new trick | *Their best man on each unit | The weather in two weeks :: One gunner or one returner decides most games between two units.
+C: Why does a coordinator like safeties and linebackers? | They are cheap | *They run and tackle, so they fit on almost every unit | They know the playbook :: Kick coverage is running and tackling.
+C: Your units were 28 yards better than normal on Sunday. How many points is that? | About 3 | *About one and a half | None :: 28 divided by 10, times half a point.
+
+S: st-s-roll | A gift from the wind | head | 2
+sit: 2 3:20 10-7 to 2-3
+field: {unit:"kickoff", ret:"none"}
+story: You have just scored and kick off into a strong wind. In warm-up your kicker barely reached the 8. Their returner is one of the best in the league.
++ A low kick that bounces around the 12 :: The wind does not matter much, your men start when it hits the ground, and the returner has to look at the ball instead of the crease.
+~ A normal high kick and hope for the 5 :: It may work. Into the wind it often comes down around the 10 to 15, and from there he starts past the 31.
+- Kick it as hard as possible for a touchback :: Into this wind it will not get there, and a touchback would give them the 35 anyway.
+- An announced onside kick :: You lead and give up 25 yards for a chance of one in eleven.
+
+S: st-s-fifteen | Close to midfield | head | 2
+sit: 1 9:10 0-0 4&9 @44 to 3-3
+field: {unit:"punt", ret:"fair", at:36, x:-9, hang:4.8, los:56}
+story: Fourth and nine on their 44. A field goal would be 61 yards. You choose to punt. What do you ask of the punter?
++ High, about 35 yards, toward the sideline :: Your gunners have time to get under it. From here three of four punts end inside the 20.
+~ Straight out of bounds at the 12 :: Safe, no return. But few punters hit that well, and a miss is a 20-yard punt.
+- As far as he can :: It flies into the end zone. Net 24 yards.
+- A low liner to the middle :: The best way to give a returner a running start.
+
+S: st-s-heels | Falling out of the lights | def | 1
+sit: 1 4:45 0-3 to 3-3
+field: {unit:"punt", ret:"fair", at:45, hang:4.6, los:49}
+story: You coach the returner. The punt is coming down at your 6. He stands with his heels on the 10 and a gunner is 5 yards away.
++ Leave it and block the gunner :: Over his head means it probably reaches the end zone. If it bounces back, you lose a few yards. Backing up means catching it at the 6 with a man in your face.
+~ Fair catch at the 6 :: You have the ball, that is worth something. But you start on your own 6.
+- Back up, catch and run :: With a man 5 yards away and your own goal line behind you. This is how games turn.
+
+S: st-s-count | Eight in the box | off | 2
+sit: 3 8:30 14-13 4&8 @81 to 3-3
+field: {unit:"punt", vs:"block", ret:"none", los:19}
+story: You punt from your own 19. They show nine men at the line and nobody deep. Your personal protector looks to the sideline.
++ Keep everybody in, short steps, kick it fast :: Nobody waits for the ball. Even a plain 40-yard punt rolls and rolls.
+~ Take a timeout and talk about it :: Better than a blocked punt, and it costs a timeout in the third quarter.
+- Release the wings early to cover the kick :: They leave the two shortest ways to your punter open, and before the kick they may not even cross the line.
+- Run the fake :: Fourth and 8 on your own 19 against nine men at the line.
+
+S: st-s-safe | It smells like a fake | def | 2
+sit: 3 2:10 20-17 4&2 @52 to 2-3 def
+field: {unit:"punt", vs:"safe", ret:"none", los:48}
+story: They line up to punt on 4th and 2 near midfield. They are behind, and their coach has tried two fakes this season.
++ Punt safe: the normal defense stays, one man deep :: You give up part of the return and take the easy yards away.
+~ Normal return team, but shout "watch the fake" :: It helps. But your return team is made of returners and blockers, and two yards are not much.
+- All-out block :: If the ball goes to the protector, there is nobody behind the line.
+
+S: st-s-safety | Two points on purpose | head | 3
+sit: 4 0:11 27-22 4&9 @96 to 0-0
+story: You lead by 5 with 11 seconds left. Fourth down on your own 4. The other team has no timeouts.
++ The punter holds the ball in the end zone as long as he can and then steps out :: The lead shrinks to 3, they still need a score, and most of the clock is gone. Then you kick free from the 20, without a rush.
+~ A normal punt from the end zone :: It works most of the time. But a block is a touchdown and the game, and a return is one tackle away from it.
+- A quarterback sneak for nine yards :: You will not make it, and they get the ball at the 4 with time for a play.
+- A long pass :: Everything that can go wrong here loses the game.
+
+S: st-s-onside | Two minutes and forty | head | 3
+sit: 4 2:40 17-24 to 3-3
+story: You have just scored and are down 7 with 2:40 left. You have all three timeouts, and the two-minute warning is still to come. Now you kick off.
++ Kick deep and trust the defense :: Four clock stops. If you stop them, you get the ball back with about two minutes to play. An onside kick works one time in eleven.
+~ Onside kick :: Not mad. If it fails, a stop still leaves you some time, but one more first down puts them in field goal range.
+- Kick it out of bounds on purpose :: That gives them the 40 for nothing.
+
+S: st-s-block | Do we go after it? | def | 2
+sit: 4 1:55 20-17 4&5 @86 to 1-1 def
+field: {unit:"punt", vs:"return", ret:"none", los:14}
+story: You lead by 3. They have to punt from their own 14 with 1:55 left.
++ A safe return: hold up the gunners, fair catch :: You only need the ball. They have one timeout, so one first down ends the game.
+~ Rush eight and catch it :: A block would end the game. A man who hits the punter gives them a first down.
+- Ten men and nobody deep :: The one flag that can beat you is roughing the kicker.
+
+S: st-s-half | The kick nobody remembers | head | 3
+sit: 2 0:07 13-14 @52 to 0-1
+field: {unit:"punt", ret:"fair", at:44, los:8}
+story: They punt from their own 8. Your returner makes a fair catch at your own 48, and 7 seconds are left in the half.
++ One quick pass to the sideline, then a normal field goal if it works :: 12 yards bring a kick from 57 with a snap and a holder. If it falls incomplete, the free kick is gone, but it was from 62 yards.
+~ A fair-catch kick from 62 yards :: Nobody rushes, and he may take a run-up. If your kicker has that leg, go ahead: a miss costs nothing now.
+- Take a knee and go to halftime :: Free chances are not that common.
+- A deep pass to the end zone :: Seven seconds are gone after it, and it works about one time in twelve.
+
+S: st-s-returner | Fast or safe | head | 1
+sit: 4 6:00 24-20 to 2-2
+story: You lead by 4. Two men can return punts. One averages 12 yards and has dropped three balls this season. The other averages 7 and has dropped none.
++ The safe one :: Five yards more are worth a quarter of a point. A lost ball costs four points, and today it costs the game.
+~ The fast one, but only with fair catches :: Then you use his legs for nothing and keep his hands.
+- The fast one, as always :: Behind in the score you might take that risk. With a lead you do not.

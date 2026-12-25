@@ -1,0 +1,16 @@
+// Saves the contract and the call sheet as PDF and as a picture, and checks the files.
+// node paper.js [url] [--out=dir]   Needs a server that serves site/ (see README.md).
+const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
+const args = process.argv.slice(2), url = args.find(a => !a.startsWith("--")) || "http://localhost:8099/index.html", dir = (args.find(a => a.startsWith("--out=")) || "--out=/tmp").slice(6);
+const C = "zero watch offense defense reading situations numbers offcoach defcoach gameday".split(" "), now = Date.now(), S = { v: 1, epoch: 0, name: "Åsa O'Neill-Süß", certs: Object.fromEntries(C.map(c => [c, now])), exams: Object.fromEntries(C.map(c => [c, { best: 80, tries: 1 }])), job: now, jobs: { off: [now, 12], def: [now, 14] } };
+let bad = 0; const check = (ok, what) => { console.log(ok ? "ok  " : "BAD ", what); if (!ok) bad++; };
+(async () => {
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 860 }, acceptDownloads: true }); await c.addInitScript(s => { if (!localStorage.getItem("sideline-school")) localStorage.setItem("sideline-school", s); }, JSON.stringify(S));
+  const p = await c.newPage(); p.on("pageerror", e => check(false, "page error " + e.message)); const save = async (sel, name) => { const [d] = await Promise.all([p.waitForEvent("download", { timeout: 15000 }), p.click(sel)]), f = path.join(dir, name); await d.saveAs(f); return { f, name: d.suggestedFilename(), data: fs.readFileSync(f) }; };
+  const pdf = (r, what) => { const t = r.data.toString("latin1"), x = +t.match(/startxref\n(\d+)/)[1]; check(t.startsWith("%PDF-1.4") && t.slice(x, x + 4) === "xref" && /\/Length (\d+)/.test(t), `${what}: "${r.name}", ${Math.round(r.data.length / 1024)} KB, the table of contents stands where the file says`); const at = [...t.slice(x).matchAll(/(\d{10}) 00000 n/g)].map(m => +m[1]); check(at.length === 5 && at.every((n, i) => t.slice(n, n + 7) === `${i + 1} 0 obj`), `${what}: all five parts are found`); };
+  await p.goto(url + "#contract"); await p.waitForSelector(".sheet-paper"); check(await p.$$eval("[data-k]", x => x.length) === 3, "three contracts with both jobs"); await p.click("#ct-write");
+  pdf(await save('[data-save="pdf"]', "contract.pdf"), "contract"); const g = await save('[data-save="png"]', "contract.png"); check(g.data[0] === 137 && g.data.toString("latin1", 1, 4) === "PNG", `picture "${g.name}", ${Math.round(g.data.length / 1024)} KB`);
+  // signing with the mouse
+  await p.click("#ct-clear"); await (await p.$("#ct-pad")).scrollIntoViewIfNeeded(); const box = await (await p.$("#ct-pad")).boundingBox(); await p.mouse.move(box.x + 20, box.y + 50); await p.mouse.down(); for (let i = 0; i < 20; i++) await p.mouse.move(box.x + 20 + i * 9, box.y + 50 + Math.sin(i) * 20); await p.mouse.up(); check((await p.getAttribute("#ct-pad path", "d")).length > 100, "signed with the mouse"); await p.reload(); await p.waitForSelector("#ct-pad"); check((await p.getAttribute("#ct-pad path", "d")).length > 100, "the signature is still there after a reload");
+  await p.goto(url + "#sheet"); await p.waitForSelector('[data-s="pdf"]'); pdf(await save('[data-s="pdf"]', "sheet.pdf"), "call sheet"); await b.close(); console.log(bad ? bad + " problems" : "all good"); process.exit(bad ? 1 : 0);
+})();

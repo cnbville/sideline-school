@@ -1,0 +1,287 @@
+# watch | Watch your first game | Beginner
+tagline: Everything you need for a Sunday on the couch.
+about: What the screen tells you, how kicks work in 2026, what the flags mean, where to look on every play, and how a season works.
+
+## watch-screen | What the TV shows you | 4
+sum: The little box in the corner tells you almost everything.
+goals: Read the score bar in one glance | Know which lines are real | Know what happens in the 40 seconds between plays
+L: A game on TV throws a lot at you. Four things matter: the score, the clock, the down and distance, and the yellow line.
+SIT: 3 4:31 17-20 2&6 @42 to 2-3 :: Your team trails by 3. Third quarter, 4:31 left. Second down, 6 yards to go, on their 42. Under each name you see the timeouts that are left.
+H: Lines that are not there
+The **yellow line** marks where the offense has to get for a first down. The **blue line** marks where the ball lies now. Both are drawn by a computer. The players cannot see them. They look at the sideline instead, where helpers hold two orange poles joined by a chain that is exactly 10 yards long. That is where the phrase **"move the chains"** comes from.
+F: {form:"gun31", call:"c2", los:58, togo:6, hide:["zones","man"], norush:1} :: Blue: the ball. Yellow: 6 yards farther. On a real field neither line exists.
+H: What happens between two plays
+You will notice that most of a broadcast is waiting. A lot goes on in that time:
+1. Seconds 0 to 10 :: Both coaches look at the result. New players run on, tired ones run off.
+2. Seconds 10 to 25 :: The offensive coordinator picks a play and says it into a radio. The quarterback has a speaker in his helmet. One defender has one too. The radio switches off when 15 seconds are left on the play clock.
+3. Seconds 25 to 38 :: The offense lines up. The quarterback points at defenders and shouts. He may be changing the play, or pretending to.
+4. The snap :: Five seconds of chaos.
+T(tip) Watch the wait :: Beginners look at the phone between plays. Fans look at who comes on the field. Three wide receivers on 3rd & 8 tells you: pass.
+Q: What do the chains on the sideline measure? | The length of the kick | *The 10 yards the offense needs | How far the quarterback can throw :: One pole stands where the first try started, the other one 10 yards farther.
+H: Words the commentators love
+D: Possession = Having the ball. "A two-possession game" means the team behind has to score twice.
+D: Drive = All plays of one possession.
+D: Series = One set of downs, from 1st down until a new 1st down or the end of the drive.
+D: Snap count = How many plays a player was on the field for.
+D: Three and out = Three tries, no first down, punt. The best thing a defense can do without taking the ball.
+C: The bar shows "3rd & 8" and "1:12" next to "Q2". What does it tell you? | 8 minutes left | *Third try with 8 yards missing, 1:12 before halftime | Third quarter, 8 plays left :: Q2 is the second quarter, and it ends at halftime.
+C: Who can see the yellow line? | Players and referees | *Only people watching on a screen | Only the quarterback :: It is added by a computer. On the field they use the poles and the chain.
+C: What is a "three and out"? | Three touchdowns in a row | A player leaves with an injury | *Three tries without a first down, then a punt :: The defense gets the ball back for its team at once.
+C: Your team is behind by 10. How many possessions does it need at least? | One | *Two | Three :: One possession brings at most 8 points.
+
+## watch-kickoffs | Kickoffs in 2026 | 5
+sum: The strangest-looking play in football, explained in five minutes.
+goals: Know when there is a kickoff | Know where the next drive starts | Understand what an onside kick is
+L: Each half starts with a **kickoff**, and so does the game again after every score. One team kicks the ball deep, the other team catches it and runs back as far as it can.
+Since 2024 kickoffs look odd. The two teams stand only a few yards apart in the middle of the receiving team's half, and nobody except the kicker and the returners may move until the ball comes down. The league did this to avoid the worst collisions, which happened at full speed.
+H: Who stands where
+- The **kicker** stands alone on his own 35-yard line.
+- His ten teammates line up far ahead, on the other team's 40.
+- At least nine men of the receiving team stand just in front of them, between their own 35 and 30.
+- One or two **returners** wait near their goal line, in the **landing zone**: the area from the 20 to the goal line.
+F: {unit:"kickoff", gain:27} :: Press play. The ball is in the air, and 19 men are standing still. The numbered men may go when it comes down.
+W: kickoff
+TABLE: Where the kick comes down | What happens | Next drive starts
+| Short of the landing zone, or out of bounds | Mistake by the kicker | Their own 40
+| In the landing zone | It must be returned | Where the returner is tackled
+| Lands there, then rolls into the end zone and is downed | Allowed | Their own 20
+| Flies into or through the end zone | **Touchback** | Their own 35
+cap: NFL rules for the 2026 season.
+Kickers now try to drop the ball into the landing zone and make the other team run. In 2025 and 2026 the average drive after a kickoff started around the 30.
+Q: The kick flies through the end zone without being touched. Where does the receiving team start? | Its own 20 | *Its own 35 | Midfield :: That is a touchback. It is generous on purpose, so that kickers avoid it.
+H: Keeping the ball: the onside kick
+A team that is behind late in the game does not want to give the ball away. It can try an **onside kick**: a short, bouncing kick that it tries to recover itself. The ball has to travel at least 10 yards. The kicking team has to announce it first.
+B: Onside kicks recovered by the kicking team | % | 2021=17 | 2022=8 | 2023=5 | 2024=6 | 2025=10 | 2026=7
+cap: Computed from NFL games. 2026 up to week 16.
+As you can see, it hardly ever works. It is a last hope.
+T(rule) Who gets the ball first? :: Before the game a coin is thrown. The winner may choose now or wait for the second half. Almost all winners wait, because then they get the ball first after halftime.
+C: When do you see a kickoff? | After every punt | *At the start of each half and after a score | Only at the start of the game :: After a safety there is a free kick from the 20 instead.
+C: The ball lands on the 8-yard line of the receiving team. What now? | Touchback | *The returner has to run with it | The kick is repeated :: The 8 lies in the landing zone, so the ball must be played.
+C: Why do teams rarely try an onside kick? | It is forbidden before the 4th quarter | *The other team recovers it more than 9 times out of 10, close to your end zone | It costs a timeout :: You only do it when you need the ball right now.
+C: Most teams that win the coin toss... | want the ball at once | *wait and take the ball after halftime | choose the side of the field :: Having it first after halftime can mean two scores in a row.
+
+## watch-kicks | Punts and field goals | 5
+sum: Fourth down, and the kicking team runs on. What are they up to?
+goals: Tell a punt from a field goal | Know what a fair catch is | See why a good punt is worth points
+L: On fourth down two very different kicks are possible. A **field goal** tries to score. A **punt** gives the ball away on purpose, but far from home.
+FF: {unit:"punt", ret:"mid", gain:8} Punt :: The punter (P) stands about 15 yards behind the ball, drops it on his foot and kicks it high and far. The two fast men outside, the **gunners** (G), race to the man who catches it.
+FF: {unit:"fg", los:82} Field goal :: The holder (H) puts the ball on the ground 7 yards back. The kicker (K) aims between the posts, and everybody else blocks.
+H: The punt
+A punt flies about 47 yards. After the runback the ball has moved about **44 yards**. So a punt from your own 30 leaves the other team on about their own 26.
+The man who catches it has three choices:
+1. Return it :: Catch and run. Risky, because eleven men are coming.
+2. Fair catch :: He waves one arm above his head. Now nobody may hit him, and he may not run. The ball stays where he catches it.
+3. Leave it :: If the ball bounces into the end zone it is a **touchback**, and his team starts on its own 20.
+Punters love to land the ball inside the 10. A team that starts there scores only 1.2 points on average, against 1.7 from the 25 to 30.
+Q: The returner waves his arm above his head and catches the punt on his 18. What next? | He may still run | *His team starts on the 18 | The ball goes to the 20 :: That is a fair catch. Safe, but the ball stays put.
+H: The field goal
+Remember the sum from course 1: take the yard line and add 17. In the NFL, kicks up to 40 yards are close to sure. Beyond 55 they are close to a coin flip with a good coin.
+What happens after a miss? The other team gets the ball where it was kicked from, so 7 yards behind the old line, or on its own 20 if that is farther out. A miss from far away hurts twice.
+W: field-goal
+T(ex) Why not always try the long one? :: 4th & 9 on their 40. The kick would be 57 yards, good about 64 times out of 100. If it misses, the other team starts near midfield. If you punt, it starts around its own 11. Coaches weigh exactly this.
+H: The fake
+Now and then a team only pretends to kick. The punter throws, or the holder runs. It works because nobody expects it. Watch the defense shout "safe" when it smells one: that means stay home and watch for a trick.
+C: What is a punt for? | Three points | *Giving up the ball as far away as possible | Winning a new first down :: You trade the last try for about 44 yards of ground.
+C: The kicker misses from 52 yards. The ball was on their 35. Where does the other team start? | On its own 20 | *On about its own 42 | On its own 35 :: The ball goes back to the spot of the kick, 7 yards behind the line: 35 plus 7.
+C: What does a fair catch do? | Gives five extra yards | *Protects the catcher, who may not run | Ends the quarter :: No contact, no return.
+C: Your punt rolls into their end zone. Where do they start? | *Their 20 | Their 35 | Their 1 :: On punts a touchback brings the ball to the 20. On kickoffs it is the 35.
+
+## watch-flags | The flags you will see most | 5
+sum: A yellow cloth flies. Here is what the referee is about to say.
+goals: Know the ten most common penalties | Know who gets punished | Read the referee's arms
+L: An official who sees a foul throws a yellow **flag**. The team that broke the rule loses yards, and sometimes the other team gets a free first down.
+You will see about 12 flags in a game. A handful of fouls make up most of them.
+TABLE: Foul | Who | What it is | Costs
+| **False start** | Offense | A player moves early, before the snap | 5 yards
+| **Holding** | Offense | A blocker grabs a defender | 10 yards
+| **Defensive holding** | Defense | A defender grabs a receiver without the ball | 5 yards and a first down
+| **Pass interference** | Defense | A defender hits or grabs a receiver while the ball is in the air | First down at that very spot
+| **Offside** | Defense | A defender is over the line at the snap | 5 yards
+| **Delay of game** | Offense | The play clock ran out | 5 yards
+| **Unnecessary roughness** | Both | A late or dangerous hit | 15 yards
+| **Roughing the passer** | Defense | Hitting the quarterback late, low or on the head | 15 yards and a first down
+| **Face mask** | Both | Pulling the bars of a helmet | 15 yards
+| **Illegal contact** | Defense | Hitting a receiver more than 5 yards past the line | 5 yards and a first down
+cap: The foul on top, false start, comes 2.4 times per game, holding by the offense 2.3 times (NFL 2023 to 2025).
+W: signals
+H: Five, ten, fifteen
+There is a simple logic behind the numbers:
+- **5 yards** for a foul of order: too early, too slow, too many men.
+- **10 yards** for a foul that wins an unfair advantage, like grabbing.
+- **15 yards** for a foul that can hurt someone.
+The big exception is **defensive pass interference**. The ball goes to the spot of the foul, no matter how far that is. The average is 15 yards, but it can be 50.
+Q: A cornerback grabs a receiver 40 yards downfield while the ball is on its way. What does the offense get? | 15 yards | 5 yards and a first down | *The ball 40 yards farther, first down :: Interference by the defense is marked at the spot. One of the most expensive fouls in football.
+H: Offside or false start?
+Both happen before the snap, and beginners mix them up. If the **offense** moves first, it is a false start. If the **defense** jumps over the line, it is offside, or **encroachment** if it touches somebody.
+Sometimes the defense jumps and the ball is snapped anyway. Then the offense has a **free play**: nothing bad can happen, because it can always choose the penalty instead. Good quarterbacks throw deep at once.
+T(warn) Not every flag counts :: Two flags can cancel each other, and the other team may say no to a penalty. The next lesson shows when that is smart.
+C: The left tackle moves a moment before the snap. What is the call? | Offside | *False start | Holding :: The offense moved early. 5 yards back.
+C: Which penalty can cost 50 yards? | Holding | Delay of game | *Defensive pass interference :: The ball goes to the place where the foul happened.
+C: How many yards is a personal foul like a face mask? | 5 | 10 | *15 :: Fouls that can injure somebody cost 15.
+C: What is a free play? | A kick nobody may block | *The defense jumped offside, so the offense can risk anything | A play without a clock :: If the play fails, they take the 5 yards instead.
+
+## watch-enforcement | Where the ball goes after a flag | 6
+sum: Accept, decline, repeat the down: the small math behind every penalty.
+goals: Know what the next down will be | Decide when to decline a penalty | Know what an automatic first down is
+L: After a flag the referee walks off the yards, and most people on the couch are lost. Three questions sort it out.
+1. Before or after the snap? :: Fouls before the snap stop the play. Nothing counts, the yards are marked off, and the down stays the same.
+2. Who did it? :: The other team may choose: take the penalty, or keep the result of the play. That is **accept or decline**.
+3. Does the down count? :: If the penalty is accepted, the down is usually **repeated**. If it is declined, the play stands and the down counts.
+T(ex) A holding call :: 1st & 10. The runner gains 6, but a lineman was holding. If the defense accepts, the 6 yards are gone and the offense goes back 10: **1st & 20**. If it declines, it would be 2nd & 4. Easy choice.
+W: penalty
+H: Automatic first downs
+Many fouls by the defense bring an **automatic first down**, no matter how many yards were missing. Defensive holding costs only 5 yards. On 3rd & 15 it is still a disaster, because the offense gets four new tries.
+TABLE: Foul by the defense | Yards | Automatic first down?
+| Offside, encroachment | 5 | No
+| Defensive holding, illegal contact | 5 | **Yes**
+| Pass interference | To the spot | **Yes**
+| Roughing the passer, face mask, unnecessary roughness | 15 | **Yes**
+| Running into the kicker | 5 | No
+| Roughing the kicker | 15 | **Yes**
+Q: 3rd & 12. The pass falls incomplete, but a defender held a receiver at the line. What is next? | 3rd & 7 | 4th & 12 | *1st & 10, 5 yards closer :: Defensive holding is 5 yards and an automatic first down.
+H: When to say no
+Declining sounds strange. Why refuse free yards? Because the result of the play is sometimes better.
+- 3rd & 8, the pass is incomplete, and the offense was holding. **Decline.** Now it is 4th & 8 and they have to kick. If you accept, they get 3rd & 18, another try.
+- 3rd & 8, the pass gains 7, and the offense was holding. **Decline** again, usually: 4th & 1 may be tempting for them, so think about where they are.
+- 2nd & 5, you gain 20, and the defense was offside. **Decline.** 20 is more than 5.
+H: Close to the goal line
+There is not always room for 15 yards. If the marked yards would be more than half the way to the goal line, the ball only moves **half the distance**. On the 6-yard line a 5-yard penalty moves it to the 3.
+T(rule) A sack of time :: In the last two minutes some fouls by the offense also cost **10 seconds** on the clock, so that nobody can commit a foul on purpose to stop it. A team may use a timeout to save the seconds.
+SPOT: Take it or leave it | def
+sit: 2 3:20 10-7 3&9 @61 to 3-3
+story: You are on defense. Their pass on 3rd & 9 falls incomplete. A flag: holding by the offense, 10 yards. What do you say to the referee?
++ Decline. Bring on the punt :: It is 4th & 9 now, and they will give you the ball.
+- Accept. Push them back to 3rd & 19 :: You hand them one more try. 3rd & 19 works rarely, but 4th down works even less often, because they punt.
+C: 2nd & 6, a false start by the offense. What is next? | 3rd & 11 | *2nd & 11 | 2nd & 1 :: Before the snap nothing counts. The down stays, 5 yards back.
+C: Which defensive foul gives an automatic first down? | Offside | *Illegal contact | Running into the kicker :: Holding, contact, interference and all personal fouls do. Offside does not.
+C: You complete a pass for 25 yards on 3rd & 4, and the defense was offside. What do you do? | Accept, 5 yards | *Decline and keep the 25 yards | Repeat the down :: Take whichever is better. That is what the choice is for.
+C: The ball is on their 8. A defender commits a 5-yard foul before the snap. Where is the ball now? | On the 3 | *On the 4 | In the end zone :: 5 is more than half of 8, so it moves half the distance.
+
+## watch-catch | Catch, fumble or nothing | 5
+sum: The replays that make bars go quiet.
+goals: Know what makes a catch | Know when a runner is down | Know what replay can and cannot fix
+L: Was it a catch? Was he down? Did the ball come out first? Half of all arguments in football are about these three questions.
+H: What a catch needs
+Three things, in this order:
+1. Control :: He holds the ball firmly in his hands or arms before it touches the ground.
+2. Two feet in bounds :: Both feet touch the field, or another part of the body such as a knee or an elbow. In college football one foot is enough.
+3. A football move :: He takes another step, reaches forward, or simply holds it long enough to have done so.
+If one of them is missing, the pass is **incomplete**. That is why receivers drag their toes at the sideline: two toes are enough.
+Q: A receiver catches the ball in the air, one foot lands in bounds, the other on the white sideline. NFL rules. Catch? | Yes, one foot is enough | *No, he needs both feet inside | Yes, because he caught it in the air :: The sideline itself is out of bounds. One foot is only enough in college.
+H: When a runner is down
+A runner is **down** when a defender has touched him and any part of him except hands or feet is on the ground: a knee, an elbow, his back. In the NFL he may get up and run on if nobody touched him.
+What counts is the ball, and the farthest point it reached. If a runner is pushed backward, he still gets the spot where he was stopped. That is called **forward progress**.
+H: Fumble or not
+If the ball comes loose **before** he is down, it is a **fumble** and everybody may grab it. If his knee was down first, the play was already over. The difference is often a tenth of a second.
+A passer is special. If the quarterback's arm was moving forward when the ball came out, it is an incomplete pass and no fumble.
+T(rule) Loose balls are a coin flip :: Who recovers a fumble is mostly luck. Offense and defense each get about half. Forcing fumbles is a skill, falling on them is not. You will use that in course 7.
+H: Replay and the red flag
+Every score and every turnover is checked by video on its own. For other plays the head coach can throw a **red flag** and **challenge** the call.
+- He has **2 challenges** per game. If he wins at least one of them, he gets a third.
+- He needs a timeout to challenge. If he is wrong, the timeout is gone.
+- In the last two minutes of each half and in overtime he may not challenge. There the video room decides alone when to look.
+- The call only changes if the video is clear.
+F: {play:"outs", call:"c3", los:50, togo:5, to:"Z", out:{kind:"complete",to:"Z",gain:6}, hide:["zones","man"], norush:1} :: The throw to the sideline. Two feet inside and the clock stops too, late in the half.
+C: What does a receiver need for a catch in the NFL? | One foot in bounds | *Control, two feet in bounds, and a football move | Only control :: All three, in that order.
+C: A runner slips and falls. Nobody touched him. What now? | The play is over | *He may get up and run | It is a fumble :: In the NFL he has to be touched. In college football he would be down.
+C: The ball comes loose after the runner's knee touched the ground, while a defender held him. | Fumble | *No fumble, the play was over | Incomplete pass :: The knee ends the play.
+C: What does a coach lose if a challenge fails? | 10 yards | *A timeout | The next down :: That is why coaches do not challenge small things late in a half.
+
+## watch-where-to-look | Where to look on every play | 6
+sum: Stop following the ball. Start seeing the game.
+goals: Have a plan for your eyes | Guess run or pass before the snap | Notice who won the play
+L: The camera follows the ball, and so does everybody on the couch. Coaches look somewhere else first. Here is their order, made for TV.
+1. Before the snap: how many deep? :: Look at the top of the screen. One safety in the middle, or two? One means a man is probably near the line to stop the run.
+2. How many near the ball? :: Count the defenders close to the line, the **box**. Seven or eight means they expect a run. Six or fewer means they fear the pass.
+3. At the snap: the linemen :: If they step forward, it is a run. If they step back, it is a pass. This is the fastest clue in football.
+4. Then the ball :: By now you already know what kind of play it is.
+F: {play:"iz", call:"c3", los:40, togo:10, view:"near", hide:["zones","man"], norush:1} :: A run. Watch the five linemen: all of them move forward at the snap.
+F: {play:"curlflat", call:"c3", los:40, togo:10, hide:["zones","man"], norush:1} :: A pass. The same linemen drop back and build a wall around the quarterback.
+H: Guess before the snap
+You can be right about 7 times out of 10 with almost no knowledge. That is as good as our computer model with the simple facts of down, distance, score and time, which gets 71% right.
+TABLE: You see | Guess | Because
+| 1st & 10 | Either one | Teams pass on 46 of 100, when the score is close
+| 2nd & 9 | Pass | They fell behind the chains
+| 3rd & 6 | Pass | More than 90% are passes from 5 yards on
+| 3rd & 1 | Run | Only 1 in 4 is a pass
+| The quarterback right behind the center | Run | Only 1 play in 3 is a pass from there
+| The quarterback 5 yards back | Pass | 7 out of 10 on 1st and 2nd down
+cap: Computed from NFL games, 2023 to 2025. The third row counts 3rd and 5 or longer.
+W: guess-run
+Q: 1st & 10. The quarterback stands right behind the center, and there are eight defenders near the line. What does the defense expect? | *A run | A long pass | A punt :: Eight in the box is a vote against the run. If you were the offense, you might fake one and throw.
+H: After the play
+Ask one question: **who won it?** A gain of 4 on 1st & 10 is a small win for the offense. The same 4 yards on 3rd & 9 is a win for the defense. When you start to judge plays by the situation and stop judging them by the yards, you watch like a coach.
+T(tip) A game for the couch :: Say "run" or "pass" out loud before every snap and keep score. The **game log** in this school does it for you and tells you how good your guesses were.
+C: Which players tell you first if it is a run or a pass? | The wide receivers | The quarterback | *The offensive linemen :: Forward is run, backward is pass.
+C: 3rd & 9. What do you guess? | *Pass | Run | Punt :: More than 90% of such plays are passes.
+C: Two safeties stand very deep and only six men are near the ball. What does the defense fear? | A run up the middle | *A long pass | A kick :: They keep bodies back. That makes room for the run.
+C: 3rd & 9, a gain of 5. Who won the play? | The offense | *The defense | Nobody :: No first down, so the punter comes. Yards only count in their situation.
+
+## watch-season | Season, playoffs and how teams are built | 6
+sum: 32 teams, 18 weeks, one trophy.
+goals: Know how a team reaches the Super Bowl | Know what a wild card is | Know how teams get new players
+L: The NFL has **32 teams**. They play in two **conferences**, the AFC and the NFC, each with four **divisions** of four teams: East, North, South and West.
+H: The regular season
+Every team plays **17 games in 18 weeks**. The one free week is called the **bye**. A team plays the three others in its division twice, and the rest of the schedule rotates.
+At the end the standings count wins first. If two teams are level, a long list of tie-breakers decides, starting with the games against each other.
+H: The playoffs
+Seven teams from each conference go on: the four division winners, and the three best of the rest. Those three are the **wild cards**. From here it is simple. Lose once and you are out.
+TABLE: Round | Teams left | This season
+| Wild card | 14, the best team of each conference has a free week | January 16 to 18, 2027
+| Divisional round | 8 | January 23 and 24
+| Conference championships | 4 | January 31
+| **Super Bowl LXI** | 2 | February 14, near Los Angeles
+cap: NFL dates for the 2026 season.
+The best team in each conference is called the **first seed**. It gets the free week and plays at home until the Super Bowl. Playing at home is worth something: home teams win about 55% of games.
+Q: A team finishes second in its division with 11 wins. Can it still make the playoffs? | No, only division winners do | *Yes, as a wild card | Only if it wins a coin toss :: Three teams per conference get in without winning their division.
+H: How a team is built
+Each team has **53 players** under contract during the season. They are paid under a **salary cap**, one limit for everybody, so nobody can simply buy all the stars. New players arrive in three ways:
+- **The draft:** each spring the teams pick the best college players in turn, over seven rounds. The worst team picks first.
+- **Free agency:** players whose contract has ended may sign with anybody.
+- **Trades:** teams swap players and draft picks, until a deadline in November.
+T(rule) The league wants close games :: Draft order, salary cap and schedule all help weak teams. It works: more than half of all games end within 8 points.
+H: Who works on the sideline
+D: Head coach = Runs the whole team and decides on 4th downs, timeouts and challenges.
+D: Offensive coordinator = Calls the plays for the offense. Some head coaches do it themselves.
+D: Defensive coordinator = Calls the defense, to answer the offense on the field.
+D: Position coaches = Teach one group each: quarterbacks, linemen, cornerbacks and so on.
+The two coordinators are the ones this school trains you to become. Jokingly, of course. Mostly.
+C: How many teams of each conference reach the playoffs? | 4 | 6 | *7 :: Four division winners and three wild cards.
+C: What does the first seed get? | Two extra timeouts | *A free week and home games until the Super Bowl | A bye in the regular season :: Only one team per conference has it.
+C: Who calls the plays for the offense on most teams? | The quarterback | *The offensive coordinator or the head coach | The referee :: The quarterback may change the call at the line.
+C: What does the draft do for weak teams? | Nothing special | *They pick first | They get more timeouts :: The worst record gets the first choice among the new players.
+
+S: watch-s1 | The free play | off | 1
+sit: 2 7:30 7-7 2&8 @62 to 3-3
+story: A defender jumps across the line early, the ball is snapped anyway, and the referee throws a flag but lets the play go on. You are the quarterback. What now?
++ Throw it deep :: If it fails, you take the 5 yards and repeat the down. If it works, you keep the long gain. You cannot lose.
+~ Throw the short pass you planned :: Fine, but you waste a chance to risk something for free.
+- Stop and wait for the referee :: The play is live. If you are tackled, you only get the 5 yards.
+S: watch-s2 | Fair catch or run? | head | 1
+sit: 3 9:10 14-10 to 3-3
+story: You are the coach of the punt returner. The punt is very high and comes down on your own 35, with three men of the other team close by. What do you tell him?
++ Wave for a fair catch :: You start on the 35 with the ball safe in your hands. A return here gains almost nothing and risks a fumble.
+- Catch it and run :: Three men are waiting. At best a few yards, at worst they get the ball back.
+~ Let it bounce :: It may roll 15 yards farther back. Better to take the 35.
+S: watch-s3 | Accept or decline? | head | 1
+sit: 1 6:44 0-3 2&10 @48 to 3-3
+story: Your offense gained 13 yards on this play and has a first down. The defense was offside, 5 yards. What do you tell the referee?
++ Decline and keep the 13 yards :: First and 10 on their 35. The penalty would bring you to 2nd & 5.
+- Accept :: You trade 13 yards and a first down for 5 yards.
+S: watch-s4 | Should he throw the red flag? | head | 2
+sit: 1 11:15 0-0 2&4 @66 to 3-3
+story: First quarter. Your receiver's 6-yard catch was ruled incomplete, and you think he had it. It would be a first down on your 40. The video looks close, no clear picture. Do you challenge?
++ No. Save the timeout and the challenge :: Without a clear picture the call stands, and you lose a timeout that may decide the end of the half. 3rd & 4 is not hopeless.
+~ Yes, a first down is worth it :: It is worth something. With a clear picture you should. With a close one you mostly lose the timeout.
+- Yes, you have two of them anyway :: Each one you lose costs a timeout. They run out faster than you think.
+S: watch-s5 | Guess with the coaches | def | 1
+sit: 3 8:05 13-13 3&8 @57 to 3-3
+story: You are on defense. Four receivers come on the field and the quarterback stands 5 yards behind the center. What do you prepare for?
++ A pass, and bring in extra defensive backs :: On 3rd & 5 or longer more than 9 out of 10 plays are passes.
+- A run up the middle :: Possible, but on 3rd & 7 to 12 runs make the first down only 17% of the time.
+~ Everything equally :: Safe thinking, and a bit expensive. The situation already told you the answer.
+S: watch-s6 | Kick it deep or keep it? | head | 2
+sit: 4 1:10 20-24 to 0-3
+story: You just scored and trail by 4 with 1:10 left and no timeouts. You have to kick off. What do you do?
++ Try the onside kick :: It works less than 1 time in 10. But if you kick deep, they kneel down and the game is over. A small chance beats none.
+- Kick deep and trust the defense :: Without timeouts they need three snaps to run out 1:10. You would hardly see the ball again.

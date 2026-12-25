@@ -1,0 +1,393 @@
+# offcoach | Calling the offense | Advanced
+tagline: Sixty snaps on Sunday, a hundred hours before it.
+about: The week of an offensive coordinator, the call sheet, the opening script, plays that set up other plays, protection plans, habits, the language of a play call, and adjusting during the game.
+
+## co-week | The week of a coordinator | 6
+sum: Most of Sunday is decided between Monday and Friday.
+goals: Know what happens on each day | Learn how a game plan is built | Keep the plan small
+L: On television a coordinator looks calm, holding a big sheet in front of the mouth. That sheet is the end of a very long week.
+H: From Monday to Sunday
+TABLE: Day | What the coaches do
+| Monday | Watch the last game and fix mistakes. In the evening the first look at the next opponent.
+| Tuesday | The players are off. The coaches build the plan: runs, passes and formations for first and second down.
+| Wednesday | First full practice. First and second down go in.
+| Thursday | Third down and the two-minute drill.
+| Friday | Red zone, short yardage, goal line, trick plays. The call sheet gets its final form.
+| Saturday | Walk-through at half speed. The quarterback and the coordinator go through the sheet.
+| Sunday | The game.
+cap: A typical NFL week with a Sunday game. Every staff has its own version.
+H: Four questions for the film
+Watching film means asking questions. A coordinator starts with these:
+1. What do they play when they do not know what is coming? :: First down in a close game shows the real identity of a defense.
+2. What do they do on third down? :: Many defenses have two or three favorite blitzes. Find them.
+3. Who is their best player, and where does he line up? :: Plan around him on every pass.
+4. Who is their weakest player in coverage? :: Find him on every important down.
+H: Less is more
+A normal NFL offense runs about 62 plays a game. The sheet often holds more than a hundred, because nobody knows which situations will come. Yet good staffs keep the number of **ideas** small: five or six runs, ten or twelve pass concepts. They dress them up with different formations and motions.
+The same idea from four formations is one thing to learn for your players and four things to worry about for the defense.
+F: {play:"curlflat", form:"gun22", call:"c3", los:40, togo:10} :: Curl flat from doubles.
+F: {play:"curlflat", form:"empty", call:"c3", los:40, togo:10} :: The same idea with the back split out wide. For the receivers almost nothing changes. For the linebackers a lot does.
+T(tip) The test for a new play :: Before a play goes on the sheet, ask: which defense does it beat, how likely is that defense, and what happens if we get the other one? No good answer, no play.
+Q: It is Friday night. You find a beautiful new play. What should you do? | Put it in, surprise is everything | *Keep it for another week: your players have not practiced it | Call it as the first play :: Eleven men doing an average play right beat eleven men guessing at a great one.
+C: Which part of the plan is usually practiced on Thursday? | Goal line | *Third down | Kickoffs :: And often the two-minute drill.
+C: How many plays does an NFL offense run in a game? | About 30 | *About 62 | About 120 :: The sheet holds more, because you cannot know which downs you will face.
+C: Good offenses use few ideas in many formations. Why? | Coaches are lazy | *Easy for your own players, hard for the defense | The league limits the plays :: One idea, many costumes.
+C: Where does a defense show its real identity? | On 3rd & 15 | *On first down in a close game | On the last play :: No special situation tells it what to do.
+
+## co-call-sheet | The call sheet | 7
+sum: A laminated sheet with an answer for every situation. You will build your own.
+goals: Read a call sheet | Fill a box with the right mix | Know why decisions are made on Friday
+L: You have 40 seconds between plays. The call has to reach the quarterback with 15 seconds left on the clock, because then his radio goes silent. So you have about 10 seconds to choose. Nobody can search a hundred plays in 10 seconds.
+That is what the **call sheet** is for: you decide on Friday, in peace, and pick on Sunday from a short list.
+H: The boxes
+TABLE: Box on the sheet | What belongs in it
+| Openers | The first 15 plays, in order
+| 1st & 10 | Your best runs, play action, quick throws
+| 2nd & long | Safe throws for 6 to 8, screens, a draw
+| 3rd & 1 to 2 | Sneak, power, a quick throw
+| 3rd & 3 to 6 | Slants, stick, mesh, snag
+| 3rd & 7 or more | Digs, deep outs, floods with good protection
+| Red zone | Quarterback runs, picks, corner throws
+| Goal line | Runs behind extra blockers, one pass that looks like a run
+| Backed up | Runs and quick throws, nothing slow
+| Shots | Three deep throws you want to try today
+| Two-minute | Sideline throws, plus a call for the clock
+| Four-minute | Runs that stay in bounds
+| Two points | Two plays nobody has seen
+Four to eight plays in each box are enough. More makes you slower.
+H: The mix inside a box
+A box needs three kinds of plays:
+- **One you trust.** It works against almost everything.
+- **One for man coverage and one for zone.** You will know which one after you see the first few snaps.
+- **One surprise.** It looks like the one you trust.
+Q: Your box for 3rd & 3 to 6 holds stick, curl flat, all hitches and levels. What is missing? | A punt | *Something against man coverage, like mesh or slants | A run for no gain :: On 3rd & 3 to 6 defenses play Cover 1 45% of the time. A box full of zone answers is half empty.
+H: Write down who, too
+Good sheets have marks next to the plays: from which hash mark, with which personnel, against which look. "Only against two high safeties" is a useful note. "Good play!" is not.
+T(rule) Friday you is smarter than Sunday you :: On Friday you have film, coffee and time. On Sunday you have noise, a headache and a referee. Trust the sheet. If you feel like doing something wild, look at the shots box first.
+H: Build your own
+Under **Play** you find the call sheet builder. Fill the boxes with plays from this school, save the sheet, and use it in the games. The button "My sheet" shows your own choices for the down you are on. You can print it as well. A pencil behind the ear is optional.
+SPOT: Third and five | off
+sit: 2 6:15 7-7 3&5 @56 to 3-3
+story: You open the box "3rd & 3 to 6". This team has played man coverage on all five third downs so far. Which play do you take?
++ Mesh :: The crossers run the man defenders into each other. It is in the box for exactly this moment.
+~ Stick :: It can work, because the flat route pulls a man away. It is better against zone.
+- All hitches :: The defender sits right on the receiver when he stops.
+C: Why is a call sheet sorted by situation? | It looks nicer | *You have only about 10 seconds to choose | The league demands it :: On Sunday you want to pick from five plays, and never from a hundred.
+C: When does the radio to the quarterback switch off? | It never does | *When the play clock shows 15 seconds, or at the snap | At halftime :: So the call has to be in early.
+C: What should every third-down box have? | Only your favorite play | *Answers for man and for zone | At least two trick plays :: You learn during the game which one you need.
+C: Who makes the better decisions, you on Friday or you on Sunday? | Sunday, because of the adrenaline | *Friday, with film and time | No difference :: That is the whole point of the sheet.
+
+## co-script | The first fifteen | 5
+sum: Many coaches write the opening plays down before the game. It is less about points than about questions.
+goals: Know what a script is for | Write a useful opening | Understand what the numbers say
+L: Before the game the first 15 plays are already chosen, in order. This is **the script**. It became famous in the 1980s, and most offenses use a version of it today.
+H: Why write it down?
+- **Your players sleep better.** They know the first plays and practice them all week.
+- **You ask questions.** Each play is an experiment: how do they line up against trips? Who follows the motion? Do the linebackers bite on the fake?
+- **You break your habits.** A list made on Friday does not get nervous after a sack.
+H: Do scripts score more?
+You would think so. We checked.
+B: Expected points per play | points per 100 plays | Plays 1 to 15=1.2 | Plays 16 to 30=1.6 | Plays 31 to 45=2.1
+cap: Computed from NFL games, 2023 to 2025.
+The opening plays are **not better** than later ones. The first drive brings a few more points (2.3 instead of about 2.0), and that is all. So the script is worth it for what it teaches you.
+H: A good script asks something with every play
+TABLE: Play | The question behind it
+| 1. Outside zone from singleback | Who fills the edge, a linebacker or a safety?
+| 2. Bootleg from the same look | Do the linebackers run with the fake?
+| 3. Trips, a quick screen | How many men do they send to three receivers?
+| 4. Motion across, then stick | Does a man follow? Man or zone?
+| 5. Empty | Who covers the running back?
+| 6. Play-action shot | Does the safety come down when we show a run?
+FF: {play:"oz", form:"single", call:"c3", los:35, togo:10, view:"near", hide:["zones","man"], norush:1} First: outside zone :: Everybody runs to one side.
+FF: {play:"boot", form:"single", call:"c3", los:35, togo:10} Second: the bootleg :: The same start, and the ball goes the other way.
+Somebody in the booth writes down every answer. After two drives the coordinator knows how this defense wants to play today.
+T(warn) The script is a plan, not a prison :: On 3rd & 9 you do not call play 7 because it is number 7. You jump to the third-down box and come back to the script on the next first down.
+Q: Play 4 of your script is a deep shot. It is 3rd & 1. What do you do? | Call it, the script is the script | *Go to the short yardage box and use the shot later | Punt :: The script is for normal downs.
+C: What is the main value of an opening script? | It scores far more points | *It asks the defense questions and calms the players | It saves paper :: The numbers show no better plays, but you learn a lot.
+C: How good are the first 15 plays compared to later ones? | Twice as good | *About the same | Much worse :: 1.2 against 1.6 and 2.1 per 100 plays. That is a tie.
+C: You run motion on play 4 and a defender follows the man across. What did you learn? | Nothing | *It is probably man coverage in this look | They will blitz :: A cheap answer that you can use all day.
+C: On which downs do you leave the script? | On first down | *On third down and in special situations | Never :: Then the situation box is better.
+
+## co-sequencing | Plays that set up plays | 8
+sum: A good play works once. A good pair of plays works all day.
+goals: Build pairs that look alike | Know when to pull the trigger | See your calls as a conversation
+L: A single play is a word. Coordinators speak in sentences. The first play tells the defense something, and the second one uses what it believes now.
+H: Same picture, different end
+The most important word in play calling is **alike**. Two plays that start the same way make each other better, because the defenders have to wait before they are sure. A linebacker who waits half a second is already late.
+FF: {play:"oz", form:"single", call:"c3", los:40, togo:10, hide:["zones","man"], norush:1} Setup: outside zone :: Line and back run left or right, the linebackers learn to run with them.
+FF: {play:"boot", form:"single", call:"c3", los:40, togo:10, hide:["man"]} Payoff: bootleg :: The same first steps. The quarterback turns up on the other side, alone.
+H: Pairs that belong together
+TABLE: First you show | They start to | Then you hit
+| Outside zone | Run sideways early | Bootleg, or a cutback run
+| Inside zone | Step up at once | Play-action dig behind them
+| Power | Fill their gap hard | Counter, the other way
+| Quick slants | Jump the inside | Slant, then turn up the field
+| Hitches | Sit at 6 yards | Hitch and go
+| Bubble screen | Chase it from the inside | Fake the screen, throw deep
+| Dropback passes | Rush as fast as they can | Draw, or a screen
+| Jet motion with the handoff | Run with the motion | Fake it, run inside
+| Zone read, handing off | Leave the quarterback alone | He keeps it
+FF: {play:"power", form:"offset", call:"c3", base:"base", los:40, togo:10, view:"near", hide:["zones","man"], norush:1} Setup: power :: A guard pulls and leads. The linebackers follow him.
+FF: {play:"counter", form:"gun22", call:"c3", los:40, togo:10, view:"near", hide:["zones","man"], norush:1} Payoff: counter :: One step this way, and then everything goes the other way.
+H: When do you pull the trigger?
+You do not need ten runs before a fake. You need **one sign that they believe you**. The assistants in the booth watch for it:
+- The safety takes his first steps forward on a run look.
+- The end chases the runner and forgets the quarterback.
+- The corner stops moving his feet when the receiver slows down.
+When you see it, write it on the sheet, and call the payoff in a spot where it can really hurt: 2nd & 2, or around midfield.
+T(rule) Spend it well :: A payoff works once, maybe twice. Do not waste the hitch and go on 1st & 10 from your own 12 in the first quarter if you could have it on 2nd & 1 at midfield.
+SPOT: They are cheating | off
+sit: 3 9:30 14-14 2&3 @55 to 3-3
+story: You ran outside zone six times. In the booth they say: "Both linebackers run at the snap. The end chases from behind." 2nd & 3. What do you call?
++ Bootleg :: They have told you exactly what they do. The quarterback will stand alone on the other side.
+~ Outside zone again, looking for the cutback :: Also a real answer, since they overrun it. It gains 6, and the bootleg gains 20.
+- Quarterback sneak :: You need 3 yards, and you waste the best information of the day.
+H: The long game
+Some setups last for weeks. You run a certain motion ten times and always hand the ball off. The next opponent sees it on film. In the big game the motion comes again, and this time it is a pass for a touchdown. Coaches call the film **your résumé**: the next team reads it carefully, so write something useful for yourself.
+Q: What makes play action work best? | A long speech in the huddle | *A run and a pass that look the same for the first second | Doing it only on 3rd & 15 :: On 3rd & 15 nobody believes the run.
+C: Which play is the natural partner of power? | Hail Mary | *Counter | Quarterback kneel :: The same start, the other direction.
+C: What is the best moment for a payoff play? | Right after the kickoff | *When you have seen that the defense reacts to the setup | In the last minute only :: One clear sign is enough.
+C: Your slants have worked three times, and the corner now jumps inside. What fits? | Another slant | *Slant and go | A run to his side :: He guesses inside, so the space is behind him.
+C: Why does looking alike matter so much? | It is easier to draw | *Defenders must wait before they are sure, and waiting makes them late | The rules demand it :: Half a second is about four yards for a fast receiver.
+
+## co-attack-coverage | A plan against each coverage | 8
+sum: You know what beats what. Now make a plan for a whole afternoon.
+goals: Have an answer ready for every coverage | Find out what they play today | Use formations to get the matchup you want
+L: In course 5 you learned which plays beat which coverage. A coordinator turns this around: "They play a lot of Quarters. What is my day going to look like?"
+H: The answer sheet
+TABLE: They play | Your best friends | Leave at home
+| Cover 3 | Curl flat, flood, four verticals | Mesh, smash
+| Cover 1 | Mesh, Y cross, Texas, leak | All hitches, curl flat
+| Cover 2 | Smash, runs inside, the middle of the field | Quick outs, outside runs
+| Tampa 2 | Texas, runs inside, smash | Deep middle throws
+| Quarters | Mills, dagger, hitches underneath | Four verticals, smash
+| Cover 6 | Look for the Cover 2 side: smash, glance | Four verticals
+| 2-Man | Quarterback runs, draw, Texas, back screen | Hitches, curl flat
+| Man blitz or Cover 0 | Slants, back screen, quick fades | Anything slow
+| Drop eight | Runs and draws, patience | Deep throws, screens
+cap: Coaching judgment, the same fits that the coach in the games uses.
+W: concept {mode:"beat"}
+H: Which coverage, how often?
+Before the game you count from the film. The league as a whole looks like this:
+TABLE: Coverage | 1st down | 3rd & 3 to 6 | 3rd & 7 to 10
+| Cover 1 | 27% | 45% | 35%
+| Cover 3 | 25% | 13% | 16%
+| Cover 2 | 21% | 17% | 17%
+| Quarters | 10% | 5% | 9%
+| 2-Man | 5% | 7% | 9%
+| Cover 0 | 2% | 6% | 4%
+cap: Computed from NFL participation data, 2023 to 2025.
+So on early downs you prepare for zone and on 3rd & medium for man. A team that differs strongly from this table has a style. Your plan starts there.
+H: Force the matchup
+The best plan is to choose **who** has to cover. Three tools:
+- **Bunch and stacks** against man: the defenders get in each other's way.
+- **Empty** with the running back outside: a linebacker has to go with him, or they show you zone.
+- **Your star in the slot:** there he has space on both sides, and the best cornerback often stays outside.
+F: {play:"mesh", form:"bunch", call:"c1", los:40, togo:6} :: Mesh out of a bunch against man coverage. Look at the traffic for the defenders.
+H: Plays that answer twice
+You will be wrong often. So good coordinators love calls with a man side and a zone side. Example: slants on the left, curl flat on the right. The quarterback looks at the safeties before the snap and picks a side. One call, two plays.
+SPOT: A new face | off
+sit: 1 8:40 0-0 1&10 @62 to 3-3
+story: You expected Cover 3. On the first drive you see Quarters four times out of five. What do you do?
++ Hitches and curls underneath now, and Mills later when the safeties step up :: Quarters gives you the short stuff. Take it until they get annoyed. Then go over the top.
+- Four verticals: attack deep where the four are :: Four deep defenders for four deep routes. That is their best day.
+~ Only runs, to make them come up :: Light boxes make runs okay. You leave the easy throws on the table.
+C: They play 2-Man: every receiver has a man underneath and there is help deep. What is open? | Hitches | *Runs by the quarterback and the back against a linebacker | Four verticals :: All eyes are on the receivers, nobody watches the quarterback.
+C: On 3rd & 3 to 6, what is the most common coverage in the NFL? | Cover 3 | *Cover 1 | Quarters :: 45% of the time.
+C: What is the idea of a call with a man side and a zone side? | Confuse your own receivers | *The quarterback picks the side that fits what he sees | Use all receivers :: One call for two answers.
+C: Which play should stay at home against Quarters? | Hitches | Mills | *Four verticals :: Four deep men wait for exactly that.
+
+## co-protection-plan | Keep him clean | 7
+sum: No protection, no plan. First comes the question of how the ball gets out.
+goals: Plan for a great pass rusher | Match protection to the routes | Use the launch point
+L: On Tuesday the first name on the board is often a pass rusher's. If he wins, your beautiful routes never happen. NFL quarterbacks are under pressure on 30% of their dropbacks, and then the average play turns from +0.20 points into −0.36.
+H: Time is a budget
+Each concept needs time. Each protection buys time. They have to match.
+TABLE: Kind of throw | Pressure against 4 rushers | Against 5
+| Quick throw (slants, stick) | 15% | 22%
+| Screen | 15% | 25%
+| Play action | 31% | 42%
+| Normal dropback | 34% | 42%
+cap: Computed from NFL games, 2023 to 2025.
+A quick throw halves the pressure without a single extra blocker. The ball is simply gone.
+W: protection
+H: Six tools against one monster
+1. Slide the line to him :: The center and a guard help on his side. Know where he lines up before the snap.
+2. Chip him :: The back or the tight end bumps him on the way out. He loses half a second, and your route starts late.
+3. Put a tight end next to him :: The way around gets longer.
+4. Run at him :: Tired legs rush slower. And he has to respect the run on every down.
+5. Move the quarterback :: Bootlegs and rollouts change the **launch point**. The rusher runs to a place where nobody stands.
+6. Screens and draws :: Let him come and throw over his head.
+F: {play:"boot", form:"single", call:"c1", los:40, togo:10} :: The launch point moves to the right. The end on the left is out of the play.
+H: Seven protectors, two or three routes
+You can also keep a tight end and a back in. Seven men block, only three run routes. That sounds bad, and it is great for one thing: a deep shot off play action. Two routes that work together against two safeties are enough.
+F: {play:"yankee", form:"ace", call:"c4", los:42, togo:6} :: Eight men stay in. The post and the deep crosser have the field for themselves.
+T(warn) Do not leave your left tackle alone all day :: A good rusher beats almost everybody one on one now and then. If you call 35 long dropbacks without help, you have planned three sacks yourself.
+Q: Their best rusher had two sacks in the first quarter against your long dropbacks. What do you change first? | The left tackle | *Quick throws and help on his side, and then a screen | Throw even deeper :: Use time and help before you blame a player.
+H: The count
+Before each snap the offense counts: how many **can** come, how many do we have? Six rushers against five blockers and a back means that every man has one. A seventh rusher is free. For this case every pass play has a **hot** answer: a route so short that the ball is gone before the free man arrives.
+W: protection {mode:"blitz"}
+C: Which throw is under pressure least often? | A deep dropback | Play action | *A quick throw :: 15% against four rushers. The normal dropback has 34%.
+C: What does "changing the launch point" mean? | Kicking from another spot | *The quarterback throws from another place, for example after a rollout | Using a new ball :: The rushers aim for the wrong place.
+C: What is a chip? | A snack for the coaches | *A quick bump on a rusher by a back or tight end before he runs his route | A short kick :: It costs the rusher half a second.
+C: Your team keeps eight men in to block. How many routes are left? | Five | Three | *Two :: Eleven minus eight blockers minus the quarterback.
+
+## co-tendencies | Your habits are showing | 6
+sum: The other team has watched your last four games. What do they know?
+goals: Find your own patterns | Break them on purpose | Use habits as bait
+L: A **tendency** is a habit that someone can count. You have some. Everybody has. The question is who finds them first: you, or the people who want to beat you.
+H: The formation tells on you
+B: How often it is a pass | % of plays | Shotgun, 1st down=58 | Under center, 1st down=33 | Shotgun, 2nd down=71 | Under center, 2nd down=34 | Shotgun, 3rd down=88 | Under center, 3rd down=23
+cap: Computed from close NFL games, 2021 to 2026. Pass means that the quarterback dropped back.
+If you are a linebacker and the quarterback stands five yards back on third down, you do not need a playbook.
+H: The nervous habit
+One pattern is so human that it never goes away. It is 2nd & 10. How did you get there?
+B: Run calls on 2nd & about 10 | % | After an incomplete pass=42 | After a run for no gain=20
+cap: Computed from close NFL games, 2021 to 2026.
+The situation is exactly the same. The coach's feeling is different. After a pass that fell to the ground he wants something safe. After a stuffed run he is angry at the run. Every season since 2021 shows the same picture.
+T(rule) The down does not remember :: The defense does. Before you call 2nd & 10, forget how you got there.
+H: Scout yourself
+Good staffs do a **self-scout** every four weeks. They count their own plays as if they were the opponent:
+- Run and pass by formation, down and hash mark.
+- What do we call after a sack, a penalty, a big play?
+- Where is our star when he gets the ball?
+- What does the tight end do when he stands off the line?
+A rule of thumb: when a formation tells more than 75 or 80% of the time, change something.
+W: tendency
+That is your own list, from the games you have played here. If it is still empty, play a drive first.
+H: Use it
+A habit that you know is a weapon. Your opponent believes in it. So keep it, on purpose, and break it once in the most important moment.
+F: {play:"yankee", form:"ace", call:"load", los:55, togo:2} :: Two tight ends, 2nd & 2, always a run so far. Eight men in the box. And two receivers who look very innocent.
+Q: You have run from the I formation 19 times out of 20. What is the best use of that? | Stop using it | *Throw a play-action pass from it at a big moment | Tell nobody and run again :: Nineteen runs have paid for that one pass.
+H: The same on the other side
+All of this works for defenses as well. On which downs do they blitz? Do they always play Cover 2 when the ball is on the left hash mark? Next chapter you sit in the other chair.
+C: What is a self-scout? | Watching the next opponent | *Counting your own habits the way an opponent would | A player who spies :: Better you find them than they do.
+C: After an incomplete pass on first down, NFL coaches run on 2nd & 10 | 20% of the time | *42% of the time | 90% of the time :: After a run for no gain it is only 20%, in exactly the same situation.
+C: A quarterback under center on first down in a close game. How often is it a pass? | *33% | 58% | 88% :: From the shotgun it is 58%.
+C: When is a habit good for you? | Never | *When you know it and break it at the right moment | When nobody has film :: Then it is bait.
+
+## co-language | Speaking coordinator | 7
+sum: "Gun trips right, zip, 62 Y stick, X slant, on one." Now you will understand it.
+goals: Take a play call apart | Know the three families of language | Send a full call yourself
+L: A play call is a sentence that gives jobs to eleven men. It sounds like code because it has to be short.
+H: The parts
+TABLE: Word | What it says | For whom
+| Gun | Quarterback 5 yards behind the center | Quarterback, center
+| Trips right | Three receivers on the right side | Receivers, tight end
+| Zip | A receiver goes in motion before the snap | That receiver
+| 62 | Protection: six men, slide a certain way | Line, back
+| Y stick | The concept: tight end stops at 6 yards | Everybody who runs a route
+| X slant | A special job for the receiver on the other side | X
+| On one | The ball is snapped on the first "hut" | Everybody
+cap: An invented example. Every team has its own words, and they change them.
+Each player listens for his part. The left guard does not care about the slant.
+W: play-call
+H: Three families
+- **Numbers.** Every route has a digit from 0 to 9, like the route tree in course 3. "Go 989" tells three receivers: go, post, go. Easy to teach, hard once the plays get complicated.
+- **Long sentences.** The so-called West Coast style names formation, protection and every route. Calls can have fifteen words. Very exact, and murder for a tired quarterback.
+- **One word per idea.** The Erhardt-Perkins style: "ghost" is a whole combination of routes. It does not matter who runs which one. That makes it fast, and it works from any formation.
+Most teams today mix all three.
+H: What gets added at the line
+- **Alert:** "We have a second play. Listen for it."
+- **Kill** or **Can:** "Forget the first play, run the second one."
+- **Mike 54:** the quarterback names the middle linebacker, so the protection knows where to start.
+- **Easy, easy:** slow down, I am changing something.
+- **Hard count:** he shouts "hut" sharply without wanting the ball. Maybe somebody jumps offside.
+X: A full call = formation + motion + protection + concept + alert + count :: "Gun doubles left, jet right" ;; "62 dagger, alert draw" ;; "On two, on two, ready ... break!"
+H: Now under time pressure
+1. 40 seconds :: The last play is over. The assistant tells you down, distance and spot.
+2. 35 :: You choose from the box on the sheet.
+3. 30 :: You say it into the radio. Speak slowly. You add one reminder: "Watch the blitz from the slot."
+4. 22 :: The quarterback repeats it in the huddle.
+5. 15 :: The radio is off. Now he is alone.
+6. 10 to 1 :: He looks at the safeties, sets the protection, maybe he says "kill, kill".
+Q: You call "Gun trips right, 62 dagger, alert draw". What does "alert draw" mean? | The draw is forbidden | *There is a second play ready: if the box is light, he changes to the draw | Draw a picture of it :: One huddle, two plays.
+T(tip) Try it out loud :: Say the calls in the builder above out loud, in one breath. After five of them you will respect quarterbacks more.
+C: In "Gun trips right, 62 Y stick", which part is the protection? | Gun | *62 | Y stick :: The number tells the line and the back what to do.
+C: What does "Mike 54" at the line mean? | Number 54 should run a route | *54 is the middle linebacker for this play, and the protection starts from him | The score :: Then everybody counts the same way.
+C: What is good about the one-word style? | It sounds cool | *It is fast and works from many formations | Only the quarterback knows it :: The word names the idea, and each spot has its route.
+C: What is a hard count? | Counting the players | *Shouting a sharp "hut" so that the defense jumps too early | A long huddle :: A free 5 yards, now and then.
+
+## co-adjust | Changing the plan | 7
+sum: Everybody has a plan until the other side has one too.
+goals: Collect information between drives | Tell a bad plan from bad luck | Adjust one thing at a time
+L: You planned for Cover 3. They play man all day. The star receiver limps. It rains. Welcome to Sunday.
+H: Where adjusting really happens
+People talk about halftime. It lasts about 13 minutes, and half of that is walking and drinking. The real work happens **between drives**: the players sit on the bench, the coaches kneel in front of them with a tablet full of pictures from the last drive.
+1. What did they do? :: Coverage, front, blitzes. The booth has counted.
+2. What did we expect? :: Compare it with the plan. Same, or something new?
+3. What hurt us? :: One or two things at most.
+4. What is our answer? :: It should already be on the sheet.
+H: Bad plan, bad play or bad luck?
+A play failed. Before you change anything, find out why.
+TABLE: What you saw | What it means | What to do
+| The right man was open, the throw was high | Bad luck or a bad throw | Call it again later
+| Nobody was open, they had the perfect coverage | They guessed right | Call it from another formation
+| Nobody was open three times in a row | They have an answer | Put it away, use the partner play
+| A rusher came free | A mistake in the count | Fix it on the bench at once
+| It worked, by accident | Still a bad call | Do not fall in love with it
+Remember the last course: judge the decision first, the result last.
+T(warn) The panic button :: Down 10 in the second quarter is normal. If you throw away the whole plan now, you play the rest of the game with things nobody practiced. Change one thing, and look again.
+H: A classic chain
+You run inside zone. They bring a safety into the box, now eight men are there. You answer with play action behind him. They play two safeties deep again. You go back to running. Each side reacts to the last move, and the better staff is **one step earlier**.
+FF: {play:"iz", form:"gun22", call:"load", los:40, togo:10, view:"near", hide:["zones","man"], norush:1} They answered :: The extra man in the box. The run is dead.
+FF: {play:"glance", form:"pistol", call:"load", los:40, togo:10, hide:["man"]} So do we :: The ball goes behind the man who came down.
+SPOT: Third drive | off
+sit: 2 11:00 0-10 1&10 @75 to 3-3
+story: Two drives, two punts. Your runs went for 1, 2 and 0 yards against eight men in the box. Your quarterback is 2 of 3. What do you tell the booth?
++ "Eight in the box: early-down passes and play action until they back off." :: The defense has shown you what it fears. The space is behind it.
+~ "Same plan, better blocking." :: Sometimes true. Against eight men the numbers are simply bad.
+- "Forget the plan, from now on we go deep." :: You are down by 10 with 41 minutes left. Nobody has to panic.
+H: The end of the game counts for the next one
+On Monday you write down what you learned, about them and about yourself. Your best notes are about the calls you wanted to make and did not. Why not? In this school you can do the same: every snap you save lands in your **notebook**.
+C: When does most of the adjusting happen? | At halftime | *Between drives | On Tuesday after the game :: Halftime is short.
+C: A receiver was wide open and the throw sailed over his head. What now? | Never call that play again | *Keep it: the idea was right | Bench the coordinator :: The decision worked, the throw did not.
+C: They put eight men in the box. What is the natural answer? | More inside runs | *Passes on early downs and play action | Punt earlier :: The extra man left a hole somewhere behind him.
+C: You are down 10 in the second quarter. What is wise? | Throw away the plan | *Change one thing at a time and keep the rest | Try only long shots :: There is a lot of game left.
+
+S: co-s1 | Tuesday, 9 p.m. | off | 1
+story: You build the plan for a defense that plays man coverage on 70% of third downs. Which idea gets the most room on the third-down page?
++ Crossing routes from bunch and stacks, plus the back against a linebacker :: All of them attack man coverage, and you know it is coming.
+~ Your normal plays, because the players know them best :: Good instinct. Add answers for man, because you will need them ten times.
+- Deep curls and hitches :: Against tight man coverage a receiver who stops is covered.
+S: co-s2 | Scripted | off | 2
+sit: 1 11:20 0-0 3&8 @73 to 3-3
+story: Third play of the game. Play 3 of your script says "outside zone". It is 3rd & 8 on your own 27. What do you call?
++ Leave the script and take a dig or a deep out from the long box :: The script is for normal downs. This one has its own page.
+- Outside zone, as planned :: Runs on 3rd & 7 to 12 make it about 17% of the time.
+~ A draw as a surprise :: Sometimes okay against a wild rush. You have not seen one yet.
+S: co-s3 | After the incompletion | off | 2
+sit: 2 9:10 7-3 2&10 @68 to 3-3
+story: Your pass on first down fell to the ground. You feel like running. Seven men stand in the box. What is right?
++ Stick, curl flat or another quick throw for 6 :: 2nd & 10 has forgotten the last play. Passes work here 45% of the time, runs 32%.
+~ A draw :: The best run for this down, if they rush hard.
+- Inside zone "to settle down" :: The most common habit in football, and the defense knows it.
+S: co-s4 | The setup is ready | off | 2
+sit: 3 6:20 17-20 2&1 @48 to 3-3
+story: You ran power three times to the right. The backside linebacker now crosses over before the ball is handed off. 2nd & 1 on their 48. What is your call?
++ Counter, or a play-action shot off the power look :: He has shown you that he believes it. 2nd & 1 is a free down for exactly this.
+~ Power once more for the first down :: You will probably get the yard, and you waste the moment.
+- Four verticals from an empty formation :: Nothing here uses what you have built.
+S: co-s5 | Number 97 | off | 2
+sit: 2 4:45 10-10 1&10 @60 to 3-3
+story: Their best rusher has beaten your right tackle three times. What do you do on the next passing plays?
++ Quick throws, a tight end on his side, and a screen over his head :: Time, help and a surprise. You use three tools before he gets another clean shot.
+~ Keep seven men in to block every time :: He is under control, and you have only three routes left. Good for a shot, bad for a plan.
+- Tell the tackle to try harder :: He was trying.
+S: co-s6 | Something new | off | 3
+sit: 1 3:30 3-7 1&10 @70 to 3-3
+story: All week you prepared for one deep safety. Today they show two on every down, with six men in the box. How do you change your early downs?
++ Run more, inside, and throw underneath :: Two men deep means one less in the box. They invite you to run, so accept.
+- Stick to the play-action shots you prepared :: Two safeties are already deep. That is the worst look for a shot.
+~ Attack deep between the safeties :: Possible with a post. As a main plan it is hard work.
+S: co-s7 | Fifteen seconds | off | 2
+story: Your call was late. The play clock shows 16 and the quarterback has heard only half of it. You have one second of radio left. What do you say?
++ "Kill it, run the quick one!" :: Every team has a simple standard play for this moment. Better a plain play that everybody knows than chaos.
+~ "Timeout!" :: That works. It is a pity to lose a timeout because of a late call.
+- The second half of the long call :: The radio is off before you finish, and nobody knows the protection.
+S: co-s8 | Twenty minutes left | off | 3
+sit: 3 4:50 13-24 1&10 @66 to 3-3
+story: You are down 11 with almost 20 minutes left. The run works: 5 yards on average. The assistant shouts: "We have to throw now!" What do you think?
++ Keep mixing, play a bit faster, and pass more than before without giving up the run :: There is time for four or five more drives. An offense that works should not turn into a one-sided one yet.
+- Only passes from now on :: The rushers stop thinking about the run and simply come.
+~ Exactly as before, slow and steady :: The plays are fine. The clock is not on your side, so hurry a little.

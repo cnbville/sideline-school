@@ -1,0 +1,361 @@
+# defcoach | Calling the defense | Advanced
+tagline: You move second. Make sure you move smarter.
+about: A defensive game plan, matching personnel, winning first down, third-down calls, pressure plans, the modern two-high defense, the red zone, and protecting a lead.
+
+## cd-plan | What do you take away? | 6
+sum: You cannot stop everything. Choose what hurts them most.
+goals: Set one main goal for a game | Read an offense in five questions | Know what a good day looks like
+L: The offense knows the play, the count and the direction. You know none of it. So a defense never wins by stopping everything. It wins by making the other side do what it does badly.
+H: Make them play left-handed
+Imagine a tennis player with a huge forehand. You play to the backhand all day. That is the first page of every defensive plan: **what do they do best, and how do we take it away?**
+1. Find the thing they cannot live without :: One receiver? The outside zone? The quarterback's legs?
+2. Take it away with numbers :: Two men on the star, or an extra man in the box.
+3. Accept what is left :: Somebody else will catch balls. Fine.
+4. Decide what may never happen :: Usually the deep touchdown.
+F: {play:"dagger", form:"gun22", call:"m2", los:40, togo:8, mark:["X","CB:L","FS"]} :: Help over the top on both sides and a man underneath on everybody. The star has to beat two.
+H: Five questions about their film
+TABLE: Question | Why it matters
+| What do they call on 1st & 10? | It is their favorite food
+| Where does the star line up on third down? | That is where the ball goes
+| What does the back do before the snap on passes? | He often tells you run or pass
+| What do they do after a big play? | Many coaches go for the next one at once
+| Who protects badly? | That is your blitz
+H: What is a good day?
+B: How NFL drives end | % | Punt=35 | Touchdown=22 | Field goal=16 | Turnover=10 | End of the half=7 | Stopped on 4th down=6 | Missed field goal=3
+cap: Computed from NFL drives, 2023 to 2025.
+An average defense lets the offense score on 38% of the drives. If you get that down to 30%, you are one of the best. So even great defenses give up points three times in ten. Do not fall apart after a touchdown.
+H: Who talks to whom
+One defender has a radio in his helmet, just like the quarterback. You can recognize him by the **green dot** on the back of the helmet. Usually it is the middle linebacker. He hears your call, tells the front, points at receivers and changes the call if the offense moves.
+T(tip) Two calls in one breath :: Good calls carry a condition: "Quarters. If they go empty, Cover 1." The offense moves right before the snap, and you have no time for a second message.
+Q: Their star receiver gets 35% of all targets. What is the first idea of your plan? | Hope he has a bad day | *Double him on the important downs and let the others beat you | Tackle him before the snap :: You want the ball to go to player number three.
+C: What is the first question of a defensive plan? | How do we get a touchdown? | *What do they do best, and how do we take it away? | Which jerseys do we wear? :: Make them play left-handed.
+C: What does the green dot on a helmet mean? | The player is new | *He has the radio and hears the coordinator | He may not be tackled :: Usually the middle linebacker.
+C: On how many of 10 drives does an average NFL offense score? | About 2 | *About 4 | About 7 :: 22% touchdowns and 16% field goals.
+C: Why add a condition to a call, like "if they go empty"? | It sounds professional | *The offense can change its look too late for a new call | The referee wants it :: You prepare the answer in advance.
+
+## cd-matching | The substitution game | 6
+sum: They send in players. You have a few seconds to send in yours.
+goals: Match groups | Know what each match costs | Use the rule that gives you time
+L: Two assistants stand next to you with one job: watch who runs onto the field. One of them shouts "eleven!" or "twelve!", and you answer "nickel!" or "base!".
+H: You get time to answer
+If the offense substitutes, the referee holds the ball until the defense had its chance to do the same. If the offense keeps its men on the field, you get nothing. That is why some offenses hurry after a good play: your tired, wrong group has to stay.
+H: Who matches whom
+TABLE: They send | Usual answer | What you are afraid of
+| 11: three receivers | Nickel, five backs | Runs against your light box
+| 12: two tight ends | Base or nickel | Both, and that is why they do it
+| 21: fullback | Base | Play action against slow linebackers
+| 10: four receivers | Dime, six backs | A quarterback run or a draw
+| 13, 22: heavy | Base or goal line | One tight end alone behind you
+W: match
+H: What the numbers say
+TABLE: Early downs | Yards per run | Yards per pass play
+| 11 against nickel | 4.8 | 6.5
+| 11 against dime | 5.2 | 6.4
+| 12 against base | 4.3 | 7.3
+| 12 against nickel | 4.6 | 7.1
+| 21 against base | 4.7 | 8.4
+| 21 against nickel | 5.0 | 7.4
+cap: Computed from NFL games, 2023 to 2025. First and second down between the 20s, close scores.
+Look at the pattern. A smaller group costs you 0.3 yards on a run and saves you more than that against passes. That is why nickel has become the normal defense of the NFL: five backs are on the field for 64% of all plays.
+And look at 21 personnel. Against big slow groups the pass gains more than 8 yards. When the fullback comes in, everybody thinks "run". Be careful with that thought.
+Q: They come out with two tight ends on 1st & 10. Last year both together caught 130 passes. Base or nickel? | Base, it is 12 personnel | *Nickel: these two are receivers with bigger shoulders | Goal line :: The number tells you the group. The names tell you the truth.
+H: Players who solve the puzzle
+The most valuable defenders today are the ones you never have to take off:
+- A safety who can cover a slot receiver and tackle like a linebacker.
+- A linebacker who can run with a tight end.
+- An end who can rush, and drop into a zone now and then.
+With such men you can stay in one group and still look different on every play.
+T(warn) Late is worse than wrong :: Twelve men on the field is a gift of 5 yards. Ten men on the field is a gift of six points. If the group is not ready, keep the old one.
+C: The offense changes players. What does the referee do? | Nothing | *He gives the defense time to answer | He stops the clock for a minute :: If they do not change, you get no time.
+C: What does nickel cost you against 12 personnel? | 3 yards on each run | *About 0.3 yards on each run, and it helps against the pass | Nothing at all :: A small price.
+C: Why is a fast huddle after a good play annoying for a defense? | The music is loud | *The defense cannot change its players | The ball is wet :: No substitution, no time to answer.
+C: They bring in a fullback and a tight end. What should you not forget? | The punt | *Play action: passes from this group gain more than 8 yards on average | The coin toss :: Everybody thinks run.
+
+## cd-early-downs | Win first down | 7
+sum: Third and eight is a gift you have to earn on first down.
+goals: Set a target for 1st down | Balance box and coverage | Choose between few successes and few big plays
+L: Third down gets the applause. First down does the work. If they gain 3 yards or less on 1st & 10, you have won the down: their chance of a new first down is now below average.
+TABLE: Their gain on 1st & 10 | They make a new first down
+| Loss | 45%
+| 0 | 53%
+| 1 to 2 | 59%
+| 3 | 66%
+| 4 to 5 | 71%
+| 6 to 9 | 83%
+cap: Computed from NFL games, 2023 to 2025.
+H: The eternal question: how many in the box?
+Every defender near the line helps against the run and is missing behind. On 1st & 10 offenses run on more than half of the plays, but a pass gains more. What do you fear?
+- **Seven in the box:** the normal answer.
+- **Eight:** when they run well, or when their passing game is harmless.
+- **Six:** when you trust your four linemen. You get two safeties deep, and that takes away the big play.
+W: box-count
+H: Tight or safe?
+Here is the choice behind every early-down coverage. Watch both columns.
+TABLE: Coverage on early downs | Offense is successful | Gains of 20 yards or more
+| Cover 0 | 44% | 14%
+| Cover 1 | 45% | 11%
+| 2-Man | 47% | 7%
+| Cover 6 | 49% | 10%
+| Cover 2 | 50% | 8%
+| Quarters | 51% | 7%
+| Cover 3 | 52% | 10%
+cap: Computed from NFL pass plays, 2023 to 2025, first and second down between the 20s.
+Man coverage wins more plays and loses bigger. Two deep safeties lose more small plays and give up fewer big ones. Neither is "right". It depends on what you can afford:
+- You lead, or their offense makes mistakes: be safe and let them drive.
+- They move the ball at will: take risks before they get close.
+X: Why "safe" can win = they need many good plays in a row :: At a success rate of 50% a drive of 12 plays has many chances to fail ;; One sack, one penalty or one drop, and it is 3rd & 12 ;; Drives without a big play score only 16% of the time
+H: Change the picture
+The worst thing on first down is to be predictable. Show one safety and play two. Show two and roll down into Cover 3 at the snap. Even if the coverage is the same as before, the quarterback needs half a second longer.
+F: {play:"glance", form:"gun22", call:"c3", show:"c4", los:40, togo:10} :: Two deep before the snap. At the snap one of them comes down and it is Cover 3.
+SPOT: They run on first | def
+sit: 1 6:30 0-3 1&10 @66 to 3-3
+story: They have the ball on their own 34. So far they ran on five of six first downs, for 5 yards each. You played with two deep safeties every time. What do you change?
++ Bring one safety down late, after the quarterback has looked :: Seven against the run, and he counted six. That is a cheap correction.
+~ An all-out blitz to stop the run in the backfield :: It can work. If it is a pass, nobody is home.
+- Nothing, 5 yards are fine :: 5 yards on first down give them a new first down 71% of the time.
+C: Which gain on 1st & 10 makes you the winner of the down? | Anything under 10 yards | *3 yards or less | Only a loss :: After 3 yards they make a new first down 66% of the time, a bit less than average.
+C: What is the price of man coverage on early downs? | More short completions | *More gains of 20 yards and more | More penalties for you only :: Fewer successes, but bigger ones.
+C: What do two deep safeties give you? | More sacks | *Fewer big plays | A better run defense :: And one man less in the box.
+C: You lead by 14. Which style fits? | All-out blitzes | *Safe coverage: let them take small steps while the clock runs | Eight men in the box :: Time is your friend.
+
+## cd-third-down | Third down is money down | 8
+sum: One play, and you are off the field. Choose by distance.
+goals: Call by distance | Know what blitzing really does | Defend the marker
+L: You did it: third down. In the NFL the offense makes 40% of them. Your job in the next ten seconds is to push that number down.
+H: The distance decides
+B: Third down made by the offense | % | 1 yard=69 | 2=56 | 3=51 | 5=44 | 7=36 | 10=28 | 11 to 15=20
+cap: Computed from NFL games, 2023 to 2025.
+TABLE: Distance | What they want | Your idea
+| 1 or 2 | Sneak, power, quick slant | Goal-line thinking: win the inside gaps, tight man behind
+| 3 to 6 | Quick throws past the marker | Man coverage or pressure, take away the inside
+| 7 to 10 | Digs, outs, floods | Rush with four, or five from strange places
+| 11 or more | Screens, draws, a prayer | Rush three or four, keep everybody in front
+H: What pressure does
+Here is something many fans do not believe. Look at 3rd & 7 to 10.
+TABLE: Rushers | They make it | Sack | Gain of 20 or more
+| 3 | 31% | 6% | 8%
+| 4 | 32% | 11% | 9%
+| 5 | 35% | 11% | 10%
+| 6 | 31% | 14% | 9%
+cap: Computed from NFL pass plays, 2023 to 2025.
+A blitz on 3rd & long does not help on average. The sacks go up a little, and the holes go up as well. On 3rd & 3 to 6 it is different: six rushers push the number from 46% down to 42%, because the ball has to come out before anybody gets past the marker.
+And on 3rd & 11 or more blitzing is simply a bad deal: three rushers allow 10%, five allow 20%.
+W: third-down
+T(rule) When to blitz :: Blitz when a quick throw helps you: on 3rd & 3 to 6 the ball then lands short of the marker. On very long downs you need patience, and nothing else.
+H: Defend the sticks
+On 3rd & 7 a catch at 5 yards is a win for you. So your defenders line up at the marker, look at the quarterback, and drive forward when the ball is short. Coaches shout "Sticks! Sticks!". The most common mistake is to run deep out of fear and leave the 8-yard curl open.
+F: {play:"curlflat", form:"gun22", call:"c2", los:40, togo:7} :: Five men underneath, and all of them know where the yellow line is.
+H: Two calls, one look
+The best third-down package has two or three calls that look identical before the snap:
+1. Six men stand on the line :: The offense has to prepare for all of them.
+2. Call one :: All six come.
+3. Call two :: Four come, two drop into the hot throws.
+4. The quarterback guesses :: If he guesses wrong once, he will hear footsteps for the rest of the day.
+FF: {form:"gun31", play:"stick", call:"c0", los:40, togo:6, hide:["routes"]} Everybody comes :: Six men rush, five cover, nobody helps.
+FF: {form:"gun31", play:"stick", call:"sim", show:"c0", los:40, togo:6, hide:["routes"]} The same look :: Four rush, but not the four he expected.
+SPOT: Third and thirteen | def
+sit: 2 4:20 10-7 3&13 @58 to 3-3
+story: 3rd & 13. Your line has rested. The crowd wants a blitz. What do you call?
++ Rush four or three, everybody else behind the 13 yards :: They make this about 1 time in 6. Only a mistake of yours can help them.
+~ A simulated pressure: strange four, safe seven :: Good too, if everybody knows his drop.
+- Six men, no deep safety :: You swap an 84% chance for a coin with a hole in it.
+C: On 3rd & 7 to 10, what does a five-man blitz do on average? | It cuts the conversions in half | *Little: the conversions do not go down | It is illegal :: 35% against 32% with four rushers.
+C: What should defenders do on 3rd & 8? | Stand on the goal line | *Know the marker and drive on short throws | Tackle the tight end :: Short catches are wins.
+C: On which third downs does pressure help most? | 11 or more | *3 to 6 | It never helps :: The quick throw lands before the marker.
+C: What is the point of showing six rushers and sending four? | It is a joke | *The offense must prepare for all of them, and you still have seven in coverage | It makes the line taller :: A blitz without its price.
+
+## cd-pressure-plans | Pressure with a plan | 7
+sum: A blitz is a question. Ask it where the answer is weak.
+goals: Attack a protection | Know the family of pressures | Pay the price on purpose
+L: "Blitz!" is what fans shout. A coordinator asks: who is free, how fast is he there, and who is missing behind him?
+H: What each rusher buys
+TABLE: Rushers | Pressure | Sack | Completed | Seconds until the throw
+| 3 | 22% | 5% | 63% | 2.9
+| 4 | 27% | 6% | 66% | 2.7
+| 5 | 37% | 7% | 62% | 2.6
+| 6 | 44% | 10% | 59% | 2.4
+cap: Computed from NFL pass plays, 2023 to 2025.
+More rushers mean more pressure, and a faster throw. The quarterback does not stand there and wait. He throws to the place your blitzer came from.
+H: Aim at the protection
+The offense decides before the snap which five or six defenders it blocks. Your job is to make it wrong.
+- **Overload:** three rushers against two blockers on one side, and nobody from the other.
+- **Attack the back:** a linebacker straight at the smallest blocker. Few running backs like that.
+- **Come from the side the center turned away from.**
+- **Loop:** two rushers cross, so the blockers bump into each other. This is a **stunt** or **game**.
+F: {play:"dagger", form:"gun22", call:"fire", los:40, togo:8} :: A fire zone. Five men come, one end drops out, and behind them three deep and three underneath.
+W: pressure
+H: The family
+TABLE: Name | Who comes | Behind it | When
+| Four-man rush | The line | Seven | Most of the time
+| Simulated pressure | Four, one of them a surprise | Seven | Whenever you want to look dangerous for free
+| Fire zone | Five | Three deep, three under | Early downs and 3rd & medium
+| Man blitz | Five | Man with one deep | Against slow receivers
+| Zero blitz | Six or more | Man, nobody deep | Goal line, or when you must have a stop
+H: What it costs
+Every extra rusher leaves a hole. Where? Say it before you call it: "If they throw the quick slant left, we are in trouble." If you know the hole, you can hide it, or put your best tackler next to it.
+B: Expected points per pass play against | points per 100 plays | Cover 0=8.6 | Cover 3=5.1 | Quarters=4.1 | Cover 1=3.2 | Cover 2=1.9 | 2-Man=1.5
+cap: Computed from NFL games, 2023 to 2025. Lower is better for the defense.
+Zero blitzes give up the most. Part of this is where they are used, close to the goal line. Still: do not live there.
+T(tip) Blitz the coach, too :: Send a blitz early in the game, even if it does not work. From then on they keep a back in to protect. You have taken one receiver out of the game for the price of one play.
+Q: Their running back is small and has missed two blocks. What is your next pressure? | Three rushers | *A linebacker right at him | A corner from the far side :: Attack the weakest blocker, until they change something.
+C: What usually happens when you send more rushers? | The quarterback waits longer | *More pressure, and the ball comes out faster | Nothing :: Down from 2.7 to 2.4 seconds.
+C: What is special about a simulated pressure? | It is only shown on television | *It looks like a blitz, but only four come and seven cover | All eleven rush :: Danger for free.
+C: What should you know before you call a blitz? | The name of the quarterback's dog | *Where the hole is, and what happens if they find it | The score of the other games :: Then you can hide it.
+C: Which coverage behind the rush costs the most points per play? | Cover 2 | Cover 1 | *Cover 0 :: Nobody is home if it goes wrong.
+
+## cd-modern | The modern defense | 6
+sum: Two deep, light boxes, and a lot of lying. Why everybody plays like this now.
+goals: Explain the two-high idea | Understand pattern matching | See its weak spots
+L: Offenses learned that the pass is worth more. Defenses learned something too: take away the big play, and most drives die by themselves.
+H: The idea in one sentence
+Start every play with **two deep safeties**, look the same every time, and decide after the snap what it really is.
+1. No free deep shots :: The post and the seam, the two most expensive throws, have a man on top.
+2. The quarterback has to read after the snap :: Before the snap everything looks alike.
+3. The offense must drive :: Ten or twelve plays without a mistake. Few can do it.
+4. Runs are allowed, a bit :: Four yards are annoying. Forty are a disaster.
+F: {play:"dagger", form:"gun31", call:"c6", los:40, togo:10} :: Cover 6: Quarters on one side, Cover 2 on the other. Before the snap it looks like either of them.
+H: Zone that behaves like man
+Old zone defenders guarded a spot of grass. Modern ones guard **whoever comes into it**. This is called **pattern matching**. The rule sounds like this: "If number two goes deep, I take him. If he goes flat, I help on number one."
+FF: {play:"mills", form:"gun22", call:"c4", los:40, togo:10} Number two goes in :: The safety is tempted to jump the dig. That is what this play wants.
+FF: {play:"verts", form:"gun22", call:"c4", los:40, togo:10} Number two goes deep :: Now Quarters plays like man coverage, with four men deep.
+Drawn on paper it is a zone. On the field it feels like man, with help.
+W: coverage {call:"c4"}
+H: Stopping runs with six men
+How can a light box work? The front changes its job. Instead of shooting into one gap, a lineman stands in the middle of his blocker and watches two gaps. That is called a **gap and a half**. The safeties read the tight end and come down fast if he blocks. For half a second you have six in the box, and then eight.
+H: Where it hurts
+Nothing is free. If you meet such a defense, or play one yourself, know the weak spots:
+- **Patience.** A good running game with 5 yards every time.
+- **Hitches and curls** in front of the corners.
+- **Two routes against one safety**, like Mills: one tempts him, one goes over his head.
+- **Tempo.** A fast offense gives you no time to disguise.
+Q: An offense gains 5 yards per run against your light box and keeps the ball for 9 minutes. What do you do? | Nothing, runs are harmless | *Now and then bring a safety down late, and mix in a run blitz | Eight men in the box on every play :: If they are patient, you have to pay a little more. Not everything.
+T(tip) The key number :: Count explosive plays. If you allow three or fewer in a game, you will win most of them. Drives without one score only 16% of the time.
+C: What is the main goal of a defense with two deep safeties? | More sacks | *No big plays, so the offense has to drive slowly | Stopping every run :: Most long drives stop themselves.
+C: What is pattern matching? | Matching the jerseys | *Zone defenders who take over whoever runs into their area, almost like man | Copying the offense's formation :: The rules depend on what the receivers do.
+C: Which play is made to hurt Quarters? | Quarterback sneak | *Mills: a dig to tempt the safety and a post behind him | Four verticals :: One safety, two routes.
+C: What does "gap and a half" mean? | A broken line | *A lineman controls his gap and helps in the next one | Half a yard to go :: That allows a lighter box.
+
+## cd-red-zone | Bend, then stand | 6
+sum: Every field goal instead of a touchdown is worth four points. That is your job here.
+goals: Use the small field | Choose coverage near the goal | Know the picks and fakes
+L: They are on your 15. The bad news: they will probably score something. The good news: the end line is your best friend now, a twelfth defender who never gets tired.
+H: What is at stake
+A team reaches the red zone 3.3 times a game. 56% of these trips end in a touchdown, 31% in a field goal. If you turn just one touchdown per game into a field goal, that is 4 points. More than half of all games end within 8.
+H: The field gets short
+TABLE: Pass coverage | Between the 20 and the 11 | From the 5 and closer
+| Cover 1 | 32% | 31%
+| Cover 2 and 2-Man | 25% | 11%
+| Quarters | 14% | 7%
+| Cover 3 | 14% | 6%
+| Cover 0 | 6% | 40%
+cap: Computed from NFL pass plays, 2023 to 2025.
+- **From the 20 to the 11:** nobody can run deep any more. Quarters and Cover 2 are strong, because the deep zones are small.
+- **From the 10 to the 6:** throws must be quick or high. Take away the slant and the pick first.
+- **From the 5:** no deep help needed, because there is no deep. Everybody covers a man or rushes.
+F: {play:"snag", form:"bunch", call:"c2", los:86, togo:10} :: Cover 2 on the 14. Behind the safeties there are only a few yards of grass.
+H: Things you will see here
+1. Picks and rubs :: Two receivers cross and hope that your men collide. Answer: call "switch" and trade men.
+2. The quarterback's legs :: Somebody has to be free for him. Many offenses save this for the goal line.
+3. The run look with a tight end who sneaks out :: On the 1 everybody jumps at the runner.
+4. The fade :: High, to the outside corner. Low chances, but only one of them can go wrong for you.
+FF: {play:"papop", form:"goal", call:"goal", los:98, togo:2, view:"near"} The trap :: It looks like the run up the middle. The tight end is alone behind you.
+FF: {play:"read", form:"gun22", call:"c1", los:95, togo:5, view:"near", hide:["man"]} The extra man :: If the end chases the runner, the quarterback walks in.
+SPOT: First and goal on the 4 | def
+sit: 2 0:48 14-10 1&4 @4 to 1-2
+story: 48 seconds before halftime they have 1st & goal on your 4 with two timeouts. What is your first call?
++ Tight man coverage, five men on the line, one linebacker who watches the quarterback :: You take away the quick throw and the quarterback run. There is no deep pass to fear.
+~ Zero blitz :: It can work once. If they slip one block, it is a walk-in touchdown.
+- Cover 3 with three men in the end zone :: Three men guard a place where nobody can go, and the short throws are open.
+T(rule) Never forget the arithmetic :: A field goal is a win for you here. You do not need a turnover or a sack. You need three normal downs.
+C: Why does Cover 2 work well on the 15? | Because of the lights | *The deep areas are small, so the weak spots nearly disappear | There are more linebackers :: The end line helps the safeties.
+C: What do two receivers who cross close together want? | To shake hands | *Your defenders to run into each other | A penalty :: Answer with a switch.
+C: Inside the 5, which coverage is the most common in the NFL? | Quarters | *Cover 0 | Cover 3 :: 40% of the pass plays.
+C: The offense reaches your 8. What is a good result? | Only a turnover | *A field goal | A safety :: Four points saved.
+
+## cd-endgame | Protecting a lead | 7
+sum: Now the clock plays on your side. Do not help the other one.
+goals: Give up the right yards | Use timeouts on defense | Know when to let them score
+L: You lead, they have the ball, two minutes left. Fans hate what comes now, because it looks passive. Done right, it wins.
+H: Trade yards for seconds
+Ask one question about every completion: **was the clock still running afterwards?** A catch over the middle for 8 yards costs them 20 seconds or a timeout. A catch at the sideline for 8 yards costs them 6 seconds.
+1. Take away the sideline :: Corners stay outside, and force everything to the middle.
+2. Tackle in bounds, at once :: A missed tackle is worse than a completion.
+3. Keep the ball in front of you :: The only quick way to lose is over your head.
+4. No penalties :: A flag stops the clock and gives them yards for free.
+F: {play:"outs", form:"gun22", call:"c2", los:35, togo:10} :: The corners sit on the sideline throws. That is where the free seconds are.
+H: How big is the lead?
+TABLE: They need | What you call
+| A touchdown (you lead by 4 to 8) | Give them the middle until your 25, then play tight. The end zone is the only thing that counts.
+| A field goal (you lead by 1 to 3) | Defend their 35. From there most NFL kickers are good. Normal defense, no prevent.
+| Two scores | Everything in front, nothing over your head, every tackle in bounds.
+B: Teams that got the ball in the last two minutes | % | Down 1 to 3, got the points they needed=48 | Down 4 to 8, scored a touchdown=20
+cap: Computed from NFL games, 2021 to 2026. Drives that started between the own 15 and 45 with 30 to 120 seconds left.
+A lead of 3 is thin ice. A lead of 4 is solid ground. Same team, same time, one point.
+H: The prevent trap
+**Prevent** means three rushers and everybody else very deep. It gives up 10 to 15 yards on each play. With 8 seconds left that is perfect. With 90 seconds left it is a taxi for the offense. Use it for the last play or two only.
+H: Your timeouts
+The other way around: you are **behind**, they have the ball and want to run out the clock. Then each of your timeouts saves about 40 seconds. Use them **right after the play on defense**, on first and second down, and keep the two-minute warning in mind as a free one.
+SIT: 4 2:35 20-23 2&6 @55 to 3-0 def :: You trail by 3 and have three timeouts. Stop the clock now and after the next play. You get the ball back with about two minutes.
+H: Letting them score
+The strangest correct decision in football. You lead by 1. They have 1st & goal on your 4 with 1:30 left, and you have one timeout. They can run three times, let the clock die, and kick from the 4: good 98 times out of 100. You would lose with the ball in their hands.
+The other option: **let them walk in**. Now you are down 5, 6 or 7, and you have the ball with 1:25 left. Teams win from there about 15% of the time. That is not much, and it is far more than 2%.
+Good offenses know this. That is why you sometimes see a runner fall down on the 1 on purpose.
+Q: You lead by 2. They have 1st & goal on your 2, one minute left. You have no timeouts. What gives you the best chance? | Fight for every inch | *Let them score at once and use the remaining time | Hope for a missed 19-yard kick :: 15% is better than 2%.
+SPOT: Up four | def
+sit: 4 0:52 24-20 2&10 @47 to 1-0
+story: You lead by 4. They are on your 47 with 52 seconds and no timeouts left. What do you call?
++ Two deep safeties, corners outside, four rushers :: Everything inside is allowed, nothing outside and nothing deep.
+~ Man coverage with a five-man blitz :: It can end the game right now, or lose it right now.
+- Prevent with three rushers :: Too early. Two easy throws of 15 yards and they stand on your 17.
+C: Which completion helps you most when you protect a lead? | One at the sideline | *One in the middle, tackled in bounds | One that is dropped by you :: The clock keeps running.
+C: You lead by 3. Where do you have to stop them? | At the goal line | *Around your 35, before field goal range | At midfield :: A field goal ties the game.
+C: When is prevent the right call? | The whole last quarter | *On the last play or two | Never on defense :: Before that it gives up yards too fast.
+C: Why would a defense let the offense score on purpose? | Out of respect | *To get the ball back while there is still time | To rest :: A nearly sure field goal at the end is worse.
+
+S: cd-s1 | The star | def | 1
+story: Their best receiver has 9 catches in every game. Number two and three are average. Your plan for third downs?
++ A second man over the top of him, and single coverage on the others :: Somebody will be open, and it will not be him.
+- Your best cornerback alone on him, everybody else normal :: Even great corners lose some of these. You had a better way.
+~ Hit him at the line and hope :: Disturbing him is good. It is only half of a plan.
+S: cd-s2 | Two tight ends | def | 2
+sit: 1 9:50 0-0 1&10 @64 to 3-3
+story: They send in two tight ends. One of them is a sixth lineman who never catches a pass, and they have run on 8 of 9 plays from this group. What do you send?
++ Base defense, with one safety close to the line :: This group really wants to run. Believe the names and the numbers.
+~ Nickel, as always :: You are fine against the pass and light against a run that will probably come.
+- Dime :: Six small backs against seven blockers.
+S: cd-s3 | Second and three | def | 2
+sit: 2 13:15 7-7 2&3 @55 to 3-3
+story: 2nd & 3 at their own 45. Smart offenses take a deep shot here. What do you play?
++ One or two deep safeties and a normal box, and no gamble :: They have two tries for 3 yards. Give up the 3 yards before you give up the 45.
+~ Eight men on the line to stop the first down :: You might win this down. You also invite the deep ball.
+- A zero blitz :: The price is too high for a down that you will probably lose anyway.
+S: cd-s4 | Third and four | def | 2
+sit: 3 7:40 17-14 3&4 @52 to 3-3
+story: 3rd & 4. They like slants and mesh here. Your rush has been a step late all day. What is your call?
++ Man coverage with inside leverage and five rushers :: The quick inside throws are closed, and the extra rusher makes him hurry.
+- Drop eight men deep :: On 3rd & 4 the short throw is enough for them.
+~ Cover 3 with four rushers :: Safe against the big play. It leaves the 5-yard throws open, and that is all they need.
+S: cd-s5 | The quarterback runs | def | 2
+sit: 4 9:10 20-20 3&6 @60 to 3-2
+story: Their quarterback has escaped three times on third down for first downs. What do you do on 3rd & 6?
++ Four rushers who stay in their lanes, and one linebacker only for him :: A spy costs you one zone defender. He takes away their best play of the day.
+- More rushers, he will not get out then :: If one of them loses his lane, there is nobody behind him.
+~ Two-Man, so that everybody is covered :: All backs are turned to the quarterback. That is an invitation to run.
+S: cd-s6 | On your eleven | def | 2
+sit: 2 5:00 10-13 2&9 @11 to 3-3
+story: 2nd & 9 on your 11. They have just thrown two passes to the back of the end zone, both incomplete. What now?
++ Cover 2 or Quarters, four rushers :: The field is short, so the deep zones are easy. They need a perfect throw.
+~ Man coverage on everybody :: Possible. Watch out for picks.
+- Goal-line front :: There are 11 yards behind you. They would throw over it.
+S: cd-s7 | Three minutes, three timeouts | def | 3
+sit: 4 3:05 17-20 1&10 @58 to 3-1
+story: You are down 3. They have a first down with 3:05 left. You have all three timeouts. When do you use them?
++ After each of the next plays that stays in bounds, starting now or after second down :: Every one saves about 40 seconds, and the two-minute warning is your fourth.
+- Save them for your own drive :: On offense you can stop the clock with throws to the sideline. On defense you cannot.
+~ Only one now, two for later :: Better than nothing. The seconds you lose now do not come back.
+S: cd-s8 | The walk-in | def | 3
+sit: 4 1:20 27-26 1&3 @3 to 0-2
+story: You lead by one. They have 1st & goal on your 3 with 1:20 left, and you have no timeouts. What do you tell the defense?
++ Let them score now :: They can burn the whole clock and kick from the 3. Your only real chance is the ball with a minute left.
+~ Tackle and try to rip the ball out :: A fumble would save you. It happens in less than 1 of 100 runs.
+- Goal-line stand, three times :: Even a perfect stand ends with a 20-yard field goal and no time left.

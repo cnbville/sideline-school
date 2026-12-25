@@ -1,0 +1,25 @@
+// Clicks and types at random on the pages around the games and lessons, and reports errors, broken words and pages that are too wide.
+// node clicks.js <seconds> [seed] [phone] [only=regex]     Needs a server that serves site/ on port 8099 (see README.md).
+const { chromium } = require("playwright"), fs = require("fs"), path = require("path"), args = process.argv.slice(2), secs = +args.find(a => /^\d+$/.test(a)) || 30, seed = +args.filter(a => /^\d+$/.test(a))[1] || 1, phone = args.includes("phone"), only = new RegExp((args.find(a => a.startsWith("only=")) || "only=.").slice(5));
+const PAGES = ["season", "gamelog", "designer", "sheet", "interview", "contract", "plan", "tools", "setup", "train", "you", "glossary", "numbers", "signals", "library", "watch", "class", "notebook", "daily", "play", "coverages", "live", "formations", "routes", "home", "courses"].filter(p => only.test(p));
+(async () => {
+  const b = await chromium.launch(), c = await b.newContext(phone ? { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 860 } }), S = JSON.parse(fs.readFileSync(path.join(__dirname, "../state.json"), "utf8"));
+  await c.addInitScript(S => { for (const k in S) if (!localStorage.getItem(k)) localStorage.setItem(k, typeof S[k] === "string" ? S[k] : JSON.stringify(S[k])); window.print = () => {}; }, S);
+  const p = await c.newPage(), errs = new Map(); let at = ""; p.on("pageerror", e => { const k = e.stack.split("\n").slice(0, 3).join(" | "); if (!errs.has(k)) errs.set(k, at); }); p.on("console", m => { if (m.type() === "error" && !/Failed to load|ERR_/.test(m.text())) errs.set(m.text().slice(0, 200), at); }); p.on("dialog", d => d.accept()); p.on("download", d => d.cancel().catch(() => {}));
+  await p.goto("http://localhost:8099/index.html#home"); await p.waitForTimeout(400); const t0 = Date.now(), T = { clicks: 0, bad: [], seen: {} }; let i = seed;
+  while (Date.now() - t0 < secs * 1000) {
+    at = PAGES[i++ % PAGES.length]; const r = await p.evaluate(async ([at, seed, ms]) => {
+      let s = seed * 7919 + 13; const R = () => { s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x6d2b79f5 | 0; return ((s ^ s >>> 13) >>> 0) / 4294967296; }, wait = ms => new Promise(r => setTimeout(r, ms)), out = { clicks: 0, bad: [], hash: [] };
+      document.querySelectorAll("dialog[open]").forEach(d => d.close()); location.hash = at; await wait(120); const t0 = performance.now(); let last = "";
+      while (performance.now() - t0 < ms) {
+        const top = [...document.querySelectorAll("dialog[open]")].pop(), root = top || document.body, L = [...root.querySelectorAll("button, a[href^='#'], input, select, textarea, [tabindex='0'], summary")].filter(e => !e.disabled && e.getClientRects().length && !/Reset|Start over|Delete everything/i.test(e.textContent)); if (!L.length) { location.hash = at; await wait(60); continue; }
+        const e = L[Math.floor(R() * L.length)]; last = (e.id || e.textContent || e.tagName).trim().slice(0, 40); try { if (/INPUT|TEXTAREA/.test(e.tagName) && e.type !== "checkbox" && e.type !== "radio" && e.type !== "range" && e.type !== "file") { e.value = ["", "7", "-3", "999999", "Ünïcode <b>x</b>", "4:15", "own 30", "0"][Math.floor(R() * 8)]; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); } else if (e.type === "range") { e.value = +e.min + R() * (e.max - e.min); e.dispatchEvent(new Event("input", { bubbles: true })); } else if (e.tagName === "SELECT") { e.selectedIndex = Math.floor(R() * e.options.length); e.dispatchEvent(new Event("change", { bubbles: true })); } else if (e.type !== "file") e.click(); } catch (x) { out.bad.push("threw after " + last + ": " + x.message); }
+        out.clicks++; await wait(R() < .2 ? 60 : 4); const v = document.body.innerText, m = v.match(/.{0,50}(\bundefined\b|\bNaN\b|\[object|Infinity).{0,40}/); if (m) out.bad.push(location.hash + " after \"" + last + "\": " + m[0]); if (document.documentElement.scrollWidth > innerWidth + 1) out.bad.push(location.hash + " too wide after " + last + ": " + document.documentElement.scrollWidth); if (!document.querySelector("#view").innerText.trim() && !document.querySelector("#game")) out.bad.push(location.hash + " empty after " + last);
+        out.hash.push(location.hash.slice(1).split("-")[0]);
+      }
+      return out;
+    }, [at, i * 31 + seed, 2600]).catch(async e => { const m = e.message.split("\n")[0]; if (!/context was destroyed|navigation/.test(m)) T.bad.push(at + " crash: " + m); await p.waitForTimeout(400); return null; });
+    if (r) { T.clicks += r.clicks; T.bad.push(...r.bad); r.hash.forEach(h => { T.seen[h] = (T.seen[h] || 0) + 1; }); }
+  }
+  console.log(`${T.clicks} clicks on ${Object.keys(T.seen).length} kinds of pages${phone ? " on a phone" : ""}`); [...new Set(T.bad)].slice(0, 12).forEach(x => console.log("FAIL", x)); errs.forEach((where, e) => console.log("ERR ", where, e)); if (!T.bad.length && !errs.size) console.log("all good"); await b.close(); process.exit(T.bad.length || errs.size ? 1 : 0);
+})();
