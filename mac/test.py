@@ -57,18 +57,22 @@ class Server:
 
 class App:
     """One run of the app, started the way a double click starts it."""
-    count = 0; stopped = 0
+    count = 0; starts = 0; stopped = 0
     def __init__(self, path): self.path = path; App.count += 1; self.log = f'{HOME}/run{App.count}.txt'; open(self.log, 'w').close()
     def __enter__(self): print(f'run {App.count}: {self.path}'); subprocess.run(['open', '-n', '-F', '--stderr', self.log, self.path, '--args', '-feed', f'http://localhost:{Server.port}/latest/update.json'], check=True); return self
     def __exit__(self, kind, *_):
         if kind: picture('failed'); print(self.said())
-        m = re.findall(r'last wrote (\d+)', self.said())
-        if m and App.stopped: print('       lost at the end of the run before: %d ms' % (App.stopped - int(m[0])))
-        App.stopped = time.time() * 1000
+        stopped = time.time() * 1000
         for pid in self.pids(): os.kill(pid, signal.SIGTERM)
         end = time.time() + 10
         while self.pids() and time.time() < end: time.sleep(.1)
         if self.pids(): [os.kill(p, signal.SIGKILL) for p in self.pids()]; raise SystemExit('The app did not stop when it was asked to.')
+        if kind: return
+        # nothing that the page has saved may get lost: not with a new version, and not when the app is quit and opened again right away
+        starts = [int(n) for n in re.findall(r' start (\d+) at ', self.said())]; wrote = re.findall(r'last wrote (\d+)', self.said())
+        if starts != list(range(App.starts + 1, App.starts + 1 + len(starts))): raise SystemExit(f'After {App.starts} starts came {starts}. Progress was lost.\n' + self.said())
+        if wrote and App.stopped - int(wrote[0]) > 400: raise SystemExit(f'The last {App.stopped - int(wrote[0]):.0f} ms of the run before were lost.')
+        print(f'  ok   nothing lost, {App.starts + len(starts)} starts so far'); App.starts += len(starts); App.stopped = stopped
     def pids(self): return [int(p) for p in subprocess.run(['pgrep', '-f', self.path + '/Contents/MacOS/'], capture_output=True, text=True).stdout.split()]
     def said(self):
         with open(self.log, encoding='utf-8', errors='replace') as f: return f.read()
@@ -110,7 +114,7 @@ def main():
         a.hears('started 1.0.2'); a.hears(r'1\.0\.2 start 4'); a.hears('looking failed: GitHub did not answer')
     with Server():
         offer('1.0.4', version('1.0.4', broken=True))   # it came out while the app was closed, and it does not start
-        with App(app) as a: a.hears('kept 1.0.4'); a.hears('page: .*this version is broken'); a.hears('1.0.4 did not start', 40); a.hears(r'1\.0\.2 start 7'); time.sleep(3); assert a.said().count('kept 1.0.4') == 1
+        with App(app) as a: a.hears('kept 1.0.4'); a.hears('page: .*this version is broken'); a.never('started 1.0.4'); a.hears('1.0.4 did not start', 40); a.hears(r'started 1\.0\.2[\s\S]*started 1\.0\.2|did not start[\s\S]*started 1\.0\.2'); time.sleep(3); assert a.said().count('kept 1.0.4') == 1
         with App(app) as a:
             a.hears('started 1.0.2'); time.sleep(3); a.never('1.0.4 did not start'); offer('1.0.5', version('1.0.5', page='you')); a.hears('started 1.0.5'); a.hears(r'1\.0\.5 sees no button, The Mac app.*Up to date'); picture('3 the card')
         # a newer app: it takes the place of the old one and runs from the next start on

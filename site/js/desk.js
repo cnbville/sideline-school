@@ -6,7 +6,7 @@ const { $, toast } = window.UI, ICON = "icon.png", SIZE = { width: 1320, height:
 const line = { type: "separator" }, go = (label, hash, key) => ({ label, ...(key ? { accelerator: "CmdOrCtrl+" + key } : {}), click: () => { location.hash = hash; } });
 const GO = { label: "Go", submenu: [go("Home", "home", "1"), go("Courses", "courses", "2"), go("Play", "play", "3"), go("Class", "class", "4"), go("Library", "library", "5"), go("You", "you", "6"), line, go("Practice Drive", "call-drive", "D"), go("Two-Minute Drill", "call-two", "T"), go("Full Game", "call-full"), go("Game Against a Friend", "live"), line, go("Today's Five", "daily", "Y"), go("All Drills", "train", "L"), go("Film Room", "watch"), go("Play Designer", "designer"), go("Call Sheet", "sheet"), line, go("This Week", "plan"), go("Notebook", "notebook"), go("Game-Day Log", "gamelog", "G")] };
 const VIEW = { label: "View", submenu: [{ role: "resetZoom" }, { role: "zoomIn" }, { role: "zoomOut" }, line, { role: "togglefullscreen" }] };
-async function picture() { const im = new Image(), c = document.createElement("canvas"); im.src = ICON; await im.decode(); c.width = c.height = 256; c.getContext("2d").drawImage(im, 0, 0, 256, 256); return c.toDataURL("image/png"); }
+async function picture() { const im = new Image(), c = document.createElement("canvas"); im.src = ICON; await im.decode(); c.width = c.height = 256; c.getContext("2d", { willReadFrequently: true }).drawImage(im, 0, 0, 256, 256); return c.toDataURL("image/png"); }
 // the options are the same every time: other ones would build the window anew and load the page again
 async function dress() {
   const quiet = () => {}; picture().then(p => api.app.dock.setIcon(p)).catch(quiet); api.window.setOptions({ ...SIZE }).catch(quiet);

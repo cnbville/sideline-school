@@ -1,7 +1,7 @@
 name: Release
 
-# Every push to main becomes a new version of the school: tested, built and tried on a Mac, then released. The installed apps find it by themselves.
-# Branches called try/... and pull requests go through the same steps without a release.
+# Every push to main becomes a new version of the school: tested, built, tried on a Mac, and released. The installed apps find it by themselves.
+# Pull requests and branches called try/... go through the same steps without a release.
 on:
   push:
     branches: [main, 'try/**']
@@ -16,22 +16,54 @@ concurrency:
   group: release-${{ github.ref }}
 
 jobs:
+  site:
+    name: Test the site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run build
+      - run: npm test
+
   mac:
     name: Build and try the Mac app
-    runs-on: ${{ matrix.on }}
-    strategy:
-      fail-fast: false
-      matrix:
-        on: [macos-latest, macos-15, macos-14, macos-15-intel]
+    runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: npm run build
       - run: python3 mac/build.py
       - run: python3 mac/test.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: out-${{ matrix.on }}
+          name: school
           path: |
-            out/pictures
             out/*.dmg
+            out/*.zip
+            out/school.pack
+            out/update.json
+            out/pictures
+          retention-days: 7
+
+  release:
+    name: Release
+    needs: [site, mac]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v7
+        with:
+          name: school
+          path: out
+      - run: |
+          version="v$(jq -r .version out/update.json)"; before="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+          { echo "To install the school on a Mac for the first time, download the .dmg below. Apps that are already installed update themselves."; echo; echo "What changed:"; echo; git log --no-merges --format='- %s' ${before:+"$before.."}HEAD | head -40; } > notes.md
+          gh release create "$version" out/*.dmg out/*.zip out/school.pack out/update.json --target "$GITHUB_SHA" --title "$version" --notes-file notes.md --latest

@@ -1,0 +1,30 @@
+name: Other Macs
+
+# Tries the app on more kinds of Mac than a release does: when the app itself changes, and by hand.
+on:
+  push:
+    branches: [main, 'try/**']
+    paths: ['mac/**', '.github/workflows/macs.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    name: ${{ matrix.on }}
+    runs-on: ${{ matrix.on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        on: [macos-15, macos-15-intel, macos-26, macos-26-intel]
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm run build
+      - run: python3 mac/build.py
+      - run: python3 mac/test.py
+      - if: always()
+        run: |
+          cd out/pictures; for f in *.png; do sips -Z 1500 -s format jpeg "$f" --out "${f%.png}.jpg" > /dev/null; done
+          git init -q -b "pictures/${{ matrix.on }}"; git add *.jpg; git -c user.name=test -c user.email=test@localhost commit -q -m "Pictures of the last test"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "pictures/${{ matrix.on }}"

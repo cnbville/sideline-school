@@ -1,5 +1,5 @@
 /* The Mac app keeps the school up to date. It looks on GitHub by itself, fetches a new version and tells this page about it. The page shows what is going on
-   (a card on the You page, a button at the top) and picks the moment to switch, so that nobody is pulled out of a hand: at once when nobody has touched the
+   (a card on the You page, a button in the top bar) and picks the moment to switch, so that nobody is pulled out of a hand: at once when nobody has touched the
    page yet, otherwise together with the next page. In a browser there is no such app, and nothing here runs. The same file is in all three schools. */
 (function () {
 "use strict";
@@ -23,9 +23,11 @@ function card(el) {
   el.hidden = false; el.innerHTML = `<h2>The Mac app</h2><div class="app-row"><img src="icon.png" alt="" width="76" height="76"><p class="note">You have version ${esc(now.version)}${day}. ${esc(news)}</p></div><div class="st-actions"><button type="button" class="st-btn glass small" id="app-look"${now.busy && !now.ready ? " disabled" : ""}>${now.ready ? "Update now" : "Look for a new version"}</button></div>${now.app === "hand" ? `<p class="note">There is a newer app as well, and this one cannot replace itself from where it is. Download it, then drag it into Applications.</p><div class="st-actions"><button type="button" class="st-btn glass small" id="app-get">Download the app</button></div>` : ""}`;
   $("#app-look", el).onclick = () => tell(now.ready ? "use" : "look"); const get = $("#app-get", el); if (get) get.onclick = () => tell("download");
 }
+// next to the name of the school, and in its place where the top bar has no room for both
+const css = document.createElement("style"); css.textContent = "@media (max-width:1140px){.bar:has(#update-now) .st-brand{display:none}}"; document.head.append(css);
 function button() {
-  const old = document.getElementById("update-now"), bar = document.querySelector(".bar-tools"); if (!now.ready || !bar) { if (old) old.remove(); return; } if (old) return;
-  const b = document.createElement("button"); b.type = "button"; b.id = "update-now"; b.className = "st-btn primary small"; b.textContent = "Update"; b.title = `Version ${now.ready} is ready`; b.onclick = () => tell("use"); bar.prepend(b);
+  const old = document.getElementById("update-now"), brand = document.querySelector(".bar .st-brand"); if (!now.ready || !brand) { if (old) old.remove(); return; } if (old) return;
+  const b = document.createElement("button"); b.type = "button"; b.id = "update-now"; b.className = "st-btn primary small"; b.textContent = "Update"; b.title = `Version ${now.ready} is ready`; b.onclick = () => tell("use"); brand.after(b);
 }
 // the app calls this whenever something changes
 function show(state) {

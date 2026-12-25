@@ -20,7 +20,7 @@ function para(x, text, left, top, width, lead) { wrap(x, text, width).forEach(l 
 async function page(draw, zoom) {
   const z = zoom || SCALE;
   try { await Promise.all([400, 600, 700, 800, 900].map(w => document.fonts.load(`${w} 20px Archivo`))); } catch (e) {}
-  const c = document.createElement("canvas"); c.width = W * z; c.height = H * z; const x = c.getContext("2d"); x.scale(z, z); x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.fillStyle = "#111"; x.textBaseline = "alphabetic"; await draw(x, W, H); return c;
+  const c = document.createElement("canvas"); c.width = W * z; c.height = H * z; const x = c.getContext("2d", { willReadFrequently: true }); x.scale(z, z); x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.fillStyle = "#111"; x.textBaseline = "alphabetic"; await draw(x, W, H); return c;
 }
 const picture = c => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("no picture")), "image/png"));
 // one picture on every page: the smallest PDF that every program opens. list: canvases, or functions that draw one, so that only one large canvas exists at a time
