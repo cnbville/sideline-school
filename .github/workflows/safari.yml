@@ -1,11 +1,10 @@
 name: Safari
 
 # Opens every page in the real Safari of a Mac, takes a lesson check, plays a drill and a game, draws, signs, saves files and listens to a lesson.
-# A fault here does not hold up a release. The pictures land on the branch pictures/safari.
+# A fault here does not hold up a release. The pictures land on the branch pictures/safari-look.
 on:
   push:
-    branches: [main, 'try/**']
-    paths: ['site/**', 'tools/t/webkit.js', '.github/workflows/safari.yml']
+    branches: ['look/**']
   workflow_dispatch:
 
 permissions:
@@ -22,9 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: npm run build
-      - run: node tools/t/webkit.js site out/safari 1280x900
+      - run: node tools/t/safari-look.js site out/safari
       - if: always()
         run: |
           cd out/safari; for f in *.png; do sips -Z 1500 -s format jpeg "$f" --out "${f%.png}.jpg" > /dev/null; done
-          git init -q -b pictures/safari; git add *.jpg; git -c user.name=test -c user.email=test@localhost commit -q -m "Pictures of the last test"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pictures/safari
+          git init -q -b pictures/safari-look; git add *.jpg; git -c user.name=test -c user.email=test@localhost commit -q -m "Pictures of the last test"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pictures/safari-look
