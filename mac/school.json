@@ -4,6 +4,7 @@
   "address": "sideline://localhost/",
   "repository": "cnbville/sideline-school",
   "about": "An American football school for friends.",
+  "level": 1,
   "menu": [
     [["Home", "home", "1"], ["Courses", "courses", "2"], ["Play", "play", "3"], ["Class", "class", "4"], ["Library", "library", "5"], ["You", "you", "6"]],
     [["Full Game", "call-full", "g"], ["Two-Minute Drill", "call-two", "t"], ["Against a Friend", "live", "f"], ["Today's Five", "daily", "d"], ["All Drills", "train", "l"], ["Film Room", "watch"]],

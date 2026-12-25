@@ -15,7 +15,7 @@
 
 static const NSTimeInterval Between = 15 * 60;   // how often the app looks for a new version while it is open
 static const NSTimeInterval Again = 2 * 60;      // coming back to the window looks again, but not more often than this
-static const int64_t Patience = 20;              // seconds a downloaded version has to show its first page
+static const int64_t Patience = 20;              // seconds a downloaded version has to show its first page, once it is in the window
 
 // what happens is written to the error output, for the test and for looking into a problem
 static void note(NSString *format, ...) NS_FORMAT_FUNCTION(1, 2);
@@ -162,6 +162,9 @@ static NSString *sha256(NSData *data) {
   NSInteger level = [app isKindOfClass:NSDictionary.class] ? number(app[@"level"]) : 0;
   if (level <= _done) return then();
   _done = level;
+  // what could not be put in its place once is not tried again at every start: a Mac that forbids it says so every time
+  NSUserDefaults *kept = NSUserDefaults.standardUserDefaults;
+  if (level <= [kept integerForKey:@"stuck"]) { note(@"app %ld did not work before", level); _app = @"hand"; return then(); }
   // started from the disk image or from a folder that only an administrator may change, the app can not replace itself
   NSString *mine = NSBundle.mainBundle.bundlePath; NSFileManager *files = NSFileManager.defaultManager;
   if ([mine containsString:@"/AppTranslocation/"] || ![files isWritableFileAtPath:mine] || ![files isWritableFileAtPath:mine.stringByDeletingLastPathComponent]) { note(@"app %ld has to be downloaded by hand", level); _app = @"hand"; return then(); }
@@ -170,7 +173,7 @@ static NSString *sha256(NSData *data) {
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
       NSString *why = [self place:zip level:level];
       dispatch_async(dispatch_get_main_queue(), ^{
-        self->_app = why ? @"hand" : @"next"; note(@"app %ld %@", level, why ?: @"is in its place"); then();
+        self->_app = why ? @"hand" : @"next"; note(@"app %ld %@", level, why ?: @"is in its place"); if (why) [kept setInteger:level forKey:@"stuck"]; then();
       });
     });
   }];
@@ -233,9 +236,9 @@ static NSString *sha256(NSData *data) {
   Updater *_updater;
   Pack *_pack;                       // the version in the window
   WKNavigation *_load;
-  BOOL _own;                         // the page in the window belongs to this version. Until then the one before is still there, and may still be talking
+  BOOL _any, _own;                   // there is a page in the window; it belongs to this version. Until then the one before is still there, and may still be talking
   BOOL _started, _updated, _asked;   // it shows its first page; it is the first time here; somebody waits for an answer from the menu
-  NSInteger _turn;
+  NSInteger _turn, _tries;           // counts the versions that were shown, and how often this one was asked for
   dispatch_source_t _quit;
   NSURL *_copy;                      // the app's own copy of what the page has saved
 }
@@ -270,10 +273,24 @@ static NSString *sha256(NSData *data) {
   _pack = pack; _own = _started = NO; [self buildMenu];
   NSString *last = [NSUserDefaults.standardUserDefaults stringForKey:@"shown"]; _updated = last && ![last isEqual:pack.version];
   note(@"shows %@", pack.version);
+  _tries = 0; ++_turn; [self load];
+}
+// brings the version into the window
+- (void)load {
   // a reload stays on the page and takes nothing from the version before
-  _load = _web.URL ? [_web reloadFromOrigin] : nil;
-  if (!_load) _load = [_web loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@"index.html" relativeToURL:_address].absoluteURL]];
-  NSInteger turn = ++_turn;
+  _load = _any ? [_web reloadFromOrigin] : nil;
+  if (!_load) { _load = [_web loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@"index.html" relativeToURL:_address].absoluteURL]]; return; }
+  // When the page that is still there changes its address in the same moment, the web engine forgets the reload without a word (seen on macOS 26).
+  // So the app asks again until the new page is there, and waits a little longer every time
+  NSInteger turn = _turn; int64_t wait = 2 << MIN(_tries++, 4);
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, wait * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+    if (turn != self->_turn || self->_own) return;
+    note(@"%@ did not come and is loaded again", self->_pack.version); [self load];
+  });
+}
+// The version is in the window. One that does not show its first page in time is put away, and the last good one comes back
+- (void)watch {
+  NSInteger turn = _turn; Pack *pack = _pack;
   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, Patience * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
     if (turn != self->_turn || self->_started || pack == self->_updater.builtIn) return;
     note(@"%@ did not start", pack.version);
@@ -362,8 +379,8 @@ static NSString *sha256(NSData *data) {
   if (!own && [url.scheme isEqual:@"https"] && action.navigationType == WKNavigationTypeLinkActivated) [NSWorkspace.sharedWorkspace openURL:url];
   answer(own ? WKNavigationActionPolicyAllow : WKNavigationActionPolicyCancel);
 }
-- (void)webView:(WKWebView *)view didCommitNavigation:(WKNavigation *)navigation { if (navigation == _load) _own = YES; }
-- (void)webViewWebContentProcessDidTerminate:(WKWebView *)view { note(@"the page crashed"); _own = NO; _load = [view reload]; }
+- (void)webView:(WKWebView *)view didCommitNavigation:(WKNavigation *)navigation { _any = YES; if (navigation == _load && !_own) { _own = YES; [self watch]; } }
+- (void)webViewWebContentProcessDidTerminate:(WKWebView *)view { note(@"the page crashed"); _own = NO; [self load]; }
 
 /* ---------- the menu ---------- */
 static NSMenu *submenu(NSMenu *bar, NSString *title) {

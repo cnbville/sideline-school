@@ -5,8 +5,7 @@
   python3 mac/build.py pack    only out/school.pack, the site as the app carries it (on any computer)
 
 All that belongs to this school is in school.json. VERSION holds the first two numbers of the version. The third one counts up from the newest release on
-GitHub, and so does the level of the app, which only goes up when the app itself has changed. Installed apps fetch a new school.pack every time, and the
-whole app only for a new level."""
+GitHub. Installed apps fetch a new school.pack every time, and the whole app only when "level" in school.json has gone up."""
 import datetime, hashlib, json, os, plistlib, re, shutil, subprocess, sys, time, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = os.path.join(ROOT, 'out')
@@ -49,13 +48,14 @@ def newest():
 
 def numbers(last):
     """The version and the level for this build, and a fingerprint of everything the app itself is made of."""
-    first = read(ROOT, 'VERSION').strip(); ours = {k: v for k, v in SCHOOL.items() if k != 'menu'}
+    first = read(ROOT, 'VERSION').strip(); level = SCHOOL.get('level', 1); ours = {k: v for k, v in SCHOOL.items() if k not in ('menu', 'level')}
     if not re.fullmatch(r'\d+\.\d+', first): sys.exit('VERSION has to hold two numbers, such as 3.7')
     made_of = hashlib.sha256(json.dumps(ours, sort_keys=True).encode() + b''.join(read(HERE, f, mode='rb') for f in ('main.m', 'build.py', 'icon.png'))).hexdigest()
-    if not last: return first + '.0', 1, made_of
+    if not last: return first + '.0', level, made_of
     before, _, third = last['version'].rpartition('.')
     if [int(x) for x in first.split('.')] < [int(x) for x in before.split('.')]: sys.exit(f"VERSION says {first}, but {last['version']} is already out. Installed apps only take newer versions.")
-    return f"{first}.{int(third) + 1 if first == before else 0}", last['app']['level'] + (last['app']['made_of'] != made_of), made_of
+    if level <= last['app']['level'] and last['app']['made_of'] != made_of: print('The app itself has changed. Apps that are installed keep the old one, because "level" in school.json is the same.', file=sys.stderr)
+    return f"{first}.{int(third) + 1 if first == before else 0}", max(level, last['app']['level']), made_of
 
 
 # ---------- the app ----------

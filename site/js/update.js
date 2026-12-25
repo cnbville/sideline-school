@@ -14,7 +14,9 @@ window.addEventListener("error", e => tell(`note ${e.message} (${(e.filename || 
 window.addEventListener("unhandledrejection", e => tell(`note ${e.reason && e.reason.message || e.reason}`));
 
 for (const t of ["pointerdown", "keydown"]) window.addEventListener(t, () => { touched = true; }, { capture: true, passive: true });
-window.addEventListener("hashchange", () => { if (now && now.ready) tell("use"); });
+// the new version comes in with the next page, once the address has been still for a moment: a page that moves on right then can make the Mac lose the new one
+let still = 0; const settle = at => { clearTimeout(still); still = setTimeout(() => { if (location.hash !== at) settle(location.hash); else if (now && now.ready) tell("use"); }, 120); };
+window.addEventListener("hashchange", () => settle(location.hash));
 
 const when = s => { const d = new Date(s * 1000), today = d.toDateString() === new Date().toDateString(); return `${today ? "today" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long" })} at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`; };
 function card(el) {

@@ -29,6 +29,11 @@ def start(name, *lines, seconds=60):
 
 if __name__ == '__main__':
     if not os.environ.get('CI'): sys.exit("This is for GitHub's Macs. It would use the school that is installed here.")
-    new = build.newest()['version']; tags = json.loads(build.run('gh', 'release', 'list', '--repo', build.SCHOOL['repository'], '--limit', '2', '--json', 'tagName', capture_output=True, text=True).stdout)
-    old = tags[-1]['tagName'][1:]; print(f'{old} is installed, {new} is the newest', flush=True); install(old)
+    tags = [t['tagName'][1:] for t in json.loads(build.run('gh', 'release', 'list', '--repo', build.SCHOOL['repository'], '--limit', '2', '--json', 'tagName', capture_output=True, text=True).stdout)]; new, old = tags[0], tags[-1]
+    # the address that the apps ask can still lead to the release before for a moment
+    end = time.time() + 300
+    while build.newest()['version'] != new:
+        if time.time() > end: sys.exit(f'After 5 minutes the apps are still offered {build.newest()["version"]} and not {new}')
+        time.sleep(5)
+    print(f'{old} is installed, {new} is the newest', flush=True); install(old)
     start('first start', f'started {old}', f'newest {new}', *([f'kept {new}', f'started {new}'] if old != new else [])); start('second start', f'started {new}', f'newest {new}'); print('all good')
