@@ -1,0 +1,26 @@
+name: Arrives
+
+# After every release: an app that was installed before it has to show the new version by itself, straight from GitHub.
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: ['try/**']
+    paths: [mac/arrive.py, .github/workflows/arrives.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: An installed app gets the new version
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: macos-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 mac/arrive.py

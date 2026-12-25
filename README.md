@@ -32,7 +32,7 @@ Every push to `main` becomes a new version. GitHub tests it, builds it, tries it
 | `content/` | The lessons as text, one file per course, plus words, number tables, films and the interview |
 | `tools/` | Format description, build step, tests, and in `data/` the scripts that computed the numbers from NFL play data |
 | `mac/` | The Mac app, which updates itself |
-| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`) |
+| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`), and after a release an installed app that has to pick it up by itself (`arrives.yml`) |
 
 ## What is where in `site/js/`
 
