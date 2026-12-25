@@ -1,0 +1,30 @@
+name: Safari
+
+# Opens every page in the real Safari of a Mac, takes a lesson check, plays a drill and a game, draws, signs, saves files and listens to a lesson.
+# A fault here does not hold up a release. The pictures land on the branch pictures/safari.
+on:
+  push:
+    branches: [main, 'try/**']
+    paths: ['site/**', 'tools/t/webkit.js', '.github/workflows/safari.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: safari-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  safari:
+    name: Every page in Safari
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm run build
+      - run: node tools/t/webkit.js site out/safari 1280x900
+      - if: always()
+        run: |
+          cd out/safari; for f in *.png; do sips -Z 1500 -s format jpeg "$f" --out "${f%.png}.jpg" > /dev/null; done
+          git init -q -b pictures/safari; git add *.jpg; git -c user.name=test -c user.email=test@localhost commit -q -m "Pictures of the last test"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pictures/safari
