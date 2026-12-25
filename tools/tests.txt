@@ -9,6 +9,7 @@
 1 parts-2 | node tools/t/parts.js http://localhost:8099 2/2
 1 links | node tools/t/links.js
 1 class | node tools/t/class.js
+1 saves | node tools/t/saves.js
 1 live-end | node tools/t/live.js end
 1 clicks | node tools/t/clicks.js 20 1
 1 game-full | node tools/monkey.js full 10

@@ -107,7 +107,8 @@ node tools/t/scouting.js 20 1         # the scouting questions of 20 seasons: th
 node tools/t/league.js 40 1            # computer coaches against each other, compared with the NFL
 node tools/t/playbook.js               # draw a play, put it on a call sheet, call it in a game
 node tools/t/ask.js                    # the coach, with a stand-in for Claude
-node tools/t/class.js                  # three people: shared snaps, votes, weekly challenge
+node tools/t/class.js                  # three people: shared snaps, votes, weekly challenge, a slow connection and none
+node tools/t/saves.js                  # hundreds of quick changes on bad connections: none is lost, none is there twice
 node tools/t/live.js play              # game against a friend (also: look end away time one bad)
 node tools/t/plan.js                   # weekly plan, also over New Year
 node tools/t/paper.js                  # contract and call sheet as files (run with LC_ALL=C.UTF-8)

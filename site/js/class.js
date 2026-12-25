@@ -11,7 +11,7 @@ const uid = () => (St.link() || {}).uid || "", canWrite = () => !!(St.link() || 
 /* ---------- reading ---------- */
 function start() {
   const l = St.link(); if (on || !l) return; on = true;
-  Object.keys(ROWS).forEach(c => l.db.collection(c).onSnapshot(snap => { ROWS[c] = new Map(snap.docs.map(d => [d.id, d.data() || {}])); if (!snap.metadata.fromCache) got[c] = true; changed(c); }, () => {}));
+  Object.keys(ROWS).forEach(c => l.db.collection(c).onSnapshot(snap => { ROWS[c] = new Map(snap.docs.map(d => [d.id, d.data() || {}])); if (!snap.metadata.hasPendingWrites && !(snap.metadata.fromCache && got[c])) base[c] = ROWS[c].get(l.uid); redo(c); if (!snap.metadata.fromCache) got[c] = true; changed(c); }, () => {}));
 }
 function changed(c) { cache = null; if (c === "weekly") sendWeeks(); badge(); if (shown && shown.isConnected) shown.redraw(c); else shown = null; }
 const YES = ["y", "n"], callOk = (r, id) => r.me === "def" ? !!PL.DEF[id] : !!PL.play(id) || Sn.KICKS.includes(id), madeIn = r => r.me === "def" ? r.d : r.o;
@@ -37,17 +37,31 @@ function badge() { const n = posts().some(p => p.by !== uid() && p.at > seen); $
 const saw = () => { seen = Date.now(); try { localStorage.setItem(SEEN, String(seen)); } catch (e) {} badge(); };
 
 /* ---------- writing: my own document, as a whole, one write at a time ---------- */
-function edit(c, f) {
-  const l = St.link(); if (!l || !l.write || !got[c]) return Promise.resolve(false); const v = JSON.parse(JSON.stringify(ROWS[c].get(l.uid) || {})); f(v); v.name = St.s.name; ROWS[c].set(l.uid, v); cache = null;
-  return lanes[c] = (lanes[c] || Promise.resolve()).then(() => l.db.doc(`${c}/${l.uid}`).set(ROWS[c].get(l.uid))).then(() => true, () => { toast("That did not save. Check your connection and try again."); return false; });
+// An edit is a function that changes the document. What arrives while it waits for its turn or is on its way does not know about it yet, and right after it was
+// saved something older can still arrive. So it is done again on everything that comes from the server (base), until 20 seconds after it was saved. Done twice,
+// it has to give the same as once: ids and times are made before it
+const due = { posts: [], votes: [], weekly: [] }, base = {};
+function redo(c) {
+  const id = uid(), v = JSON.parse(JSON.stringify(base[c] || {})); due[c] = due[c].filter(x => !x.saved || Date.now() - x.saved < 2e4); due[c].forEach(x => x.f(v));
+  if (due[c].length) { v.name = St.s.name; ROWS[c].set(id, v); } else if (base[c]) ROWS[c].set(id, base[c]); else ROWS[c].delete(id); cache = null;
+}
+function edit(c, f, quiet) {
+  const l = St.link(); if (!l || !l.write || !got[c]) return Promise.resolve(false); const x = { f, saved: 0 }; due[c].push(x); redo(c);
+  return lanes[c] = (lanes[c] || Promise.resolve()).then(async () => {
+    if (x.saved) return true; const all = due[c].filter(y => !y.saved); // the ones that wait go along
+    try { await l.db.doc(`${c}/${l.uid}`).set(ROWS[c].get(l.uid)); all.forEach(y => { y.saved = Date.now(); }); return true; }
+    catch (e) { due[c] = due[c].filter(y => y !== x); redo(c); if (!quiet) toast("That did not save. Check your connection and try again."); return false; }
+  });
 }
 const newest = (o, k, at) => Object.fromEntries(Object.entries(o).sort((a, b) => at(b[1]) - at(a[1])).slice(0, k)), newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-function addPost(p) { const id = newId(); return edit("posts", v => { v.p = newest({ ...(isObj(v.p) ? v.p : {}), [id]: { ...p, at: Date.now() } }, KEEP.posts, x => num(x.at)); }).then(ok => ok && id); }
+function addPost(p) { const id = newId(), at = Date.now(); return edit("posts", v => { if (!isObj(v.p) || !v.p[id]) v.p = newest({ ...(isObj(v.p) ? v.p : {}), [id]: { ...p, at } }, KEEP.posts, x => num(x.at)); }).then(ok => ok && id); }
 const dropPost = id => edit("posts", v => { if (isObj(v.p)) delete v.p[id]; });
 function vote(p, a) { const first = !myVote(p); return edit("votes", v => { v.v = { ...(isObj(v.v) ? v.v : {}), [p.id]: a }; const k = Object.keys(v.v); if (k.length > KEEP.votes) k.sort().slice(0, k.length - KEEP.votes).forEach(x => { delete v.v[x]; }); }).then(ok => { if (ok && first) St.addXp(3); return ok; }); }
-const comment = (id, t) => edit("votes", v => { v.c = isObj(v.c) ? v.c : {}; v.c[id] = [...(Array.isArray(v.c[id]) ? v.c[id] : []), { t, at: Date.now() }].slice(-KEEP.talk); });
-// weeks that are not in the shared list yet, such as one played before signing in. h: [the play worked, points for the decision]
-function sendWeeks() { if (!canWrite() || !got.weekly) return; const own = ROWS.weekly.get(uid()), w = own && isObj(own.w) ? own.w : {}, miss = Object.keys(St.s.week).sort().slice(-KEEP.weeks).filter(k => !w[k]); if (miss.length) edit("weekly", v => { v.w = isObj(v.w) ? v.w : {}; miss.forEach(k => { const x = St.s.week[k]; v.w[k] = { score: x.score, net: x.net, at: x.at, h: (x.h || []).map(y => ({ n: y[0], p: y[1] })) }; }); Object.keys(v.w).sort().slice(0, -KEEP.weeks).forEach(k => { delete v.w[k]; }); }); }
+const comment = (id, t) => { const at = Date.now(); return edit("votes", v => { v.c = isObj(v.c) ? v.c : {}; const L = Array.isArray(v.c[id]) ? v.c[id] : []; if (!L.some(m => isObj(m) && m.at === at && m.t === t)) v.c[id] = [...L, { t, at }].slice(-KEEP.talk); }); };
+// weeks that are not in the shared list yet, such as one played before signing in. h: [the play worked, points for the decision]. When that does not work, it
+// is tried again after a minute: the answer to a write that failed calls this again
+let later = 0;
+function sendWeeks() { if (!canWrite() || !got.weekly || later) return; const own = ROWS.weekly.get(uid()), w = own && isObj(own.w) ? own.w : {}, miss = Object.keys(St.s.week).sort().slice(-KEEP.weeks).filter(k => !w[k]); if (miss.length) edit("weekly", v => { v.w = isObj(v.w) ? v.w : {}; miss.forEach(k => { const x = St.s.week[k]; if (!v.w[k]) v.w[k] = { score: x.score, net: x.net, at: x.at, h: (x.h || []).map(y => ({ n: y[0], p: y[1] })) }; }); Object.keys(v.w).sort().slice(0, -KEEP.weeks).forEach(k => { delete v.w[k]; }); }, true).then(ok => { if (!ok) later = setTimeout(() => { later = 0; sendWeeks(); }, 6e4); }); }
 const weekRows = key => { const o = []; ROWS.weekly.forEach((x, by) => { const w = isObj(x.w) && x.w[key]; if (isObj(w)) o.push({ by, score: Math.max(0, Math.min(100, Math.round(num(w.score)))), net: Math.max(0, Math.min(10, Math.round(num(w.net)))), at: num(w.at), h: Array.isArray(w.h) ? w.h.slice(0, 10).filter(isObj).map(y => [num(y.n), num(y.p)]) : [] }); }); const m = St.s.week[key]; if (m && !o.some(r => r.by === uid())) o.push({ by: uid() || "me", ...m, h: m.h || [] }); return o.sort((a, b) => b.score - a.score || b.net - a.net); };
 
 /* ---------- the page of the class ---------- */
@@ -131,7 +145,7 @@ function postPage(id) {
     if (d) d.onclick = async () => { if (!d.dataset.sure) { d.dataset.sure = 1; d.textContent = "Tap again to remove"; setTimeout(() => { if (d.isConnected) { delete d.dataset.sure; d.textContent = "Take it down"; } }, 4000); return; } if (await dropPost(id)) { toast("It is no longer shared"); go("class"); } };
   }
   function talk() { const el = $("#post-talk"); if (!el) return; const c = talkOf(id), open = mine || myVote(p) || !canWrite(); el.innerHTML = !c.length ? '<p class="note">No comments yet.</p>' : open ? c.map(m => `<div class="said"><span class="sd-who">${name(m.by)}<small>${ago(m.at)}</small></span><p>${esc(m.t)}</p></div>`).join("") : `<p class="note">${plural(c.length, "comment")}. You can read ${c.length > 1 ? "them" : "it"} after your vote.</p>`; faces(el); }
-  const f = $("#post-form"); if (f) { const t = $("#post-say"); t.oninput = () => { t.style.height = "auto"; t.style.height = Math.min(120, t.scrollHeight) + "px"; }; t.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); f.requestSubmit(); } }; f.onsubmit = async e => { e.preventDefault(); const x = t.value.trim(); if (!x) return; t.value = ""; if (!await comment(id, x)) t.value = x; talk(); }; }
+  const f = $("#post-form"); if (f) { const t = $("#post-say"); t.oninput = () => { t.style.height = "auto"; t.style.height = Math.min(120, t.scrollHeight) + "px"; }; t.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); f.requestSubmit(); } }; f.onsubmit = async e => { e.preventDefault(); const x = t.value.trim(); if (!x) return; t.value = ""; const sent = comment(id, x); talk(); if (!await sent && !t.value) t.value = x; talk(); }; }
   shown = $("#post-dock"); shown.redraw = () => { if (!posts().some(x => x.id === id)) return go("class"); dock(); talk(); }; dock(); talk(); faces(view); if (p.at > seen) saw();
 }
 
