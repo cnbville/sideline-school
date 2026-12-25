@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# a newer push makes the older try pointless
+concurrency:
+  group: macs-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   mac:
     name: ${{ matrix.on }}

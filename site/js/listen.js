@@ -48,10 +48,10 @@ function passages(article, blocks) {
       if (small) rows.forEach(r => { const [a, ...more] = $$("td", r).map(txt); add(r, `${a}: ${more.map((x, k) => n > 2 ? `${txt($$("thead th, thead td", el)[k + 1])}, ${x}` : x).join("; ")}`); });
     } else if (b.t === "hand") add(el, holds(b.hero, b.board), $(".made", el), note);
     else if (b.t === "showdown") add(el, `The shared cards: ${names(b.board)}`, ...$$(".player", el).map((x, k) => `${b.players[k].name}, with ${names(b.players[k].cards)}: ${txt($(".made", x))}. ${txt($(".st-pill", x))}`), note);
-    else if (b.t === "cards") add(el, b.label || "", names(b.cards), b.name || "", note);
+    else if (b.t === "cards") add(el, b.label || "", b.cards.length > 7 ? "" : names(b.cards), b.name || "", note);
     else if (b.t === "quiz") L.push({ el, ask: true, text: join("A question for you", holds(b.cards, b.board), $(".q", el), ...opts(el)) });
     else if (b.t === "spot") L.push({ el, ask: true, text: join("Your decision", holds(b.hero, b.street === "preflop" ? null : b.board), $(".q", el), `Your options: ${opts(el).join(", or ")}`) });
-    else if (b.t === "widget") { const h = $("h2, h3", el), small = txt($("small", h)); add(el, `Something to try: ${dot(txt(h).slice(0, small ? -small.length : undefined))} ${small}`, (note.match(/^.*?[.!?](?= |$)/) || [""])[0]); }
+    else if (b.t === "widget") { const h = $("h2, h3", el), small = txt($("small", h)), list = $$("[data-say]", el); add(el, `${list.length ? "" : "Something to try: "}${dot(txt(h).slice(0, small ? -small.length : undefined))} ${small}`, (note.match(/^.*?[.!?](?= |$)/) || [""])[0]); list.forEach(x => add(x, x.dataset.say)); }
     else if (el.matches("figure")) add(el, note); else add(el, el);
   });
   const end = $("#check", article); if (end) L.push({ el: end, text: "That was the lesson. Now see what stayed with you, in the lesson check." }); return L;

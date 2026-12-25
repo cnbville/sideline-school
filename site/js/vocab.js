@@ -12,7 +12,7 @@ const clash = (a, b) => start(a.term) === start(b.term) || cut(a.term).some(w =>
 // a meaning that names its own word is no question
 const fair = g => !names(g.term, g.def);
 // what somebody new meets first: the first words of the game, more after 8 lessons, and the whole list after 30
-const EASY = POKER ? ["basics", "cards", "table talk", "betting"] : ["basics", "positions", "talk", "penalties", "clock", "offense", "defense"], FIRST = POKER ? ["basics", "cards"] : ["basics", "positions"], done = () => { const S = window.Store; return S && S.passed ? window.School.courses.flatMap(c => c.lessons).filter(l => S.passed(l.id)).length : 99; };
+const EASY = POKER ? ["basics", "hands", "cards", "table talk", "betting"] : ["basics", "positions", "talk", "penalties", "clock", "offense", "defense"], FIRST = POKER ? ["basics", "hands", "cards"] : ["basics", "positions"], done = () => { const S = window.Store; return S && S.passed ? window.School.courses.flatMap(c => c.lessons).filter(l => S.passed(l.id)).length : 99; };
 const asked = [];
 function question(r) {
   const all = window.School.glossary, n = done(), G = n < 30 ? all.filter(x => (n < 8 ? FIRST : EASY).includes(x.tag)) : all, any = a => a[Math.floor(r() * a.length)], mix = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
