@@ -44,7 +44,7 @@ function shelf(title, note, inner, id) { return `<section class="st-shelf"><div 
 function bindRails() { $$("[data-rail]", view).forEach(b => b.onclick = () => { const r = $("#" + b.dataset.rail); r.scrollBy({ left: +b.dataset.dir * r.clientWidth * .8, behavior: glide() }); }); }
 
 function home() {
-  const s = nextStep(), l = s && s.l, c = s ? s.c : C[C.length - 1], total = LESSONS.length, d = LESSONS.filter(x => St.passed(x.id)).length, fresh = !d && !St.s.last && !Object.keys(St.s.certs).length, lv = St.level(), key = St.dayKey(), today = St.s.daily[key], started = knows("zero-downs") || today != null;
+  const s = nextStep(), l = s && s.l, c = s ? s.c : C[C.length - 1], total = LESSONS.length, d = LESSONS.filter(x => St.passed(x.id)).length, fresh = !d && !St.s.last && !Object.keys(St.s.certs).length, lv = St.level(), key = St.dayKey(), today = St.s.daily[key], started = LESSONS.some(x => knows(x.id)) || today != null;
   const door = s && s.c.extra && ready() && !St.s.job, H = door ? { pill: "Ten exams passed", meta: "One thing is left", h: "The interview is waiting", line: "Ida Brick has a glass of water for you, and seven questions. The courses after that are for fun.", go: ["#interview", "Go to the interview"] } : !s ? { pill: "School finished", meta: "Every exam passed", h: "You finished the school", line: St.s.job ? "You have the job. Keep sharp with today's five and a few drives." : "One thing is left: the interview for the job.", go: St.s.job ? ["#play", "Call a game"] : ["#interview", "Go to the interview"] }
     : fresh ? { pill: "Start here", meta: `Course 1: ${c.title}`, h: "From the couch to the headset", line: `${C.length} courses and ${total} short lessons. Start without knowing what a down is, and finish by calling plays like a coordinator.`, go: ["#lesson-" + l.id, "Start lesson 1"] }
     : s.exam ? { pill: "Up next", meta: `Course ${c.n}: ${c.title}`, h: "Final exam", line: "Twelve questions from the whole course. Pass to earn your certificate.", go: ["#exam-" + c.id, "Take the exam"] }
@@ -61,7 +61,7 @@ function home() {
     <section class="strip">
       <div class="s-level"><span class="st-label">Level ${lv.n}</span><b>${lv.name}</b><span class="pbar"><i style="width:${lv.frac * 100}%"></i></span><small>${lv.next ? `${lv.next - lv.xp} XP to ${lv.nextName}` : `${lv.xp} XP`}</small></div>
       <div class="s-week"><span class="st-label">${St.streak() ? `${plural(St.streak(), "day")} in a row` : "This week"}</span>${weekDots()}<small>${St.weekXp()} XP this week</small></div>
-      <a class="s-daily" href="#daily"><span class="st-label">Today's five</span><b>${today == null ? "Ready to play" : `${num(today)} out of 5`}</b><small>${today != null ? "New questions tomorrow" : started ? "Five quick questions, the same for all your friends" : "Best after the first lessons. All your friends get the same five"}</small></a>
+      <a class="s-daily" href="#daily"><span class="st-label">Today's five</span><b>${today != null ? `${num(today)} out of 5` : started ? "Ready to play" : "After lesson 1"}</b><small>${today != null ? "New questions tomorrow" : "Five quick questions about what you have learned"}</small></a>
     </section>
     ${window.Season.card()}<section id="home-plan" class="stack"></section>
     ${fresh ? "" : window.News.shelf()}
@@ -176,7 +176,7 @@ function placement() {
 function train() {
   light("#1f4fbf", "#17804a"); const t = St.s.daily[St.dayKey()], sp = window.Drills.spots(), seen = sp.filter(s => St.s.spots[s.id]).length;
   view.innerHTML = plain(`${window.Page.tableChips("train")}<header class="page-head"><h1>Drills</h1><p>Short rounds with instant feedback. Little and often beats one long session.</p></header>
-    <a class="daily" href="#daily"><span class="cr-text"><b>Today's five</b><small>${t == null ? "Five mixed questions. Everyone gets the same ones, so you can compare scores." : `You scored ${num(t)} out of 5. New questions tomorrow.`}</small></span>${art("slants")}<span class="st-btn primary">${t == null ? "Play" : "Play again"}</span></a>
+    <a class="daily" href="#daily"><span class="cr-text"><b>Today's five</b><small>${t == null ? "Five mixed questions about what you have learned so far. New ones every day." : `You scored ${num(t)} out of 5. New questions tomorrow.`}</small></span>${art("slants")}<span class="st-btn primary">${t == null ? "Play" : "Play again"}</span></a>
     <div class="drillgrid">${drills().map(drillCard).join("")}</div><p class="note">${window.Drills.LIST.some(d => d.from && !knows(d.from)) ? "A course number on a card shows which course teaches its ideas. " : ""}${seen} of ${sp.length} decisions seen so far.</p>`);
 }
 function drill(id, courseId) {

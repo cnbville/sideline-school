@@ -1,7 +1,7 @@
 /* Training drills. A drill makes questions; run() plays a round of them and shows the score. */
 (function () {
 "use strict";
-const PL = window.Plays, FT = window.Fits, M = window.Model, G = window.Game, { $, $$, esc, md, pct, num, plural, score, say, nameAnswers, downText, clockText } = window.UI;
+const PL = window.Plays, FT = window.Fits, M = window.Model, G = window.Game, { $, $$, esc, md, pct, num, plural, score, icon, say, nameAnswers, downText, clockText } = window.UI;
 const pickFrom = (a, r) => a[Math.floor(r() * a.length)], int = (a, b, r) => a + Math.floor(r() * (b - a + 1));
 const shuffled = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // the right answer among others, in a random order
@@ -98,7 +98,7 @@ function ask(el, id, q, o) {
   $$("[data-i]", el).forEach(b => b.onclick = () => {
     const i = +b.dataset.i, ok = i === q.answer; $$("[data-i]", el).forEach(x => { x.disabled = true; x.classList.add(+x.dataset.i === q.answer ? "right" : x === b ? "wrong" : "rest"); });
     if (q.run) window.Field.mount($(".art", el), q.run, { auto: true }); else if (q.artAfter) $(".art", el).innerHTML = q.artAfter; if (!o.replay) window.Store.answer(id, ok); o.done(ok);
-    $(".after", el).innerHTML = `<div class="feedback"><p><b>${ok ? "Right." : "Not this time."}</b> ${md(q.why)}</p>${q.after || ""}</div><div class="st-actions"><button type="button" class="st-btn primary" data-next>${o.nextLabel}</button></div>`; window.Lesson.words($(".after", el));
+    $(".after", el).innerHTML = `<div class="feedback"><p><b>${ok ? "Right." : "Not this time."}</b> ${md(q.why)}</p>${q.after || ""}</div><div class="st-actions"><button type="button" class="st-btn primary" data-next>${o.nextLabel}</button></div>`;
     const n = $("[data-next]", el); n.onclick = o.next; n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" });
   });
 }
@@ -171,11 +171,16 @@ function placement(root, courses, finish) {
   };
   course(); root.scrollIntoView({ block: "start" });
 }
-// the same five questions for everyone on a given date
+// Today's five asks only about what somebody has learned: a drill counts from its lesson on and a decision from the end of its course. Until there are enough of
+// them, questions from the lessons fill the gaps. On a given date everybody at the same point gets the same five
+const FIVE = ["coverage", "beat", "fourth", "box", "spotit", "flag", "tendency", "route"];
 function daily(root) {
-  const key = window.Store.dayKey(), r = G.rng(Number(key.replace(/-/g, "")) * 7 + 3), early = window.School.courses.slice(0, 7).map(c => c.id), two = shuffled(spots().filter(s => s.difficulty < 3 && early.includes(s.course)), r).slice(0, 2), kinds = shuffled(["coverage", "beat", "fourth", "box", "spotit", "flag", "tendency", "route"], r).slice(0, 3), replay = window.Store.s.daily[key] != null;
+  const { C, LESSONS, knows } = window.Page, key = window.Store.dayKey(), r = G.rng(Number(key.replace(/-/g, "")) * 7 + 3), replay = window.Store.s.daily[key] != null, behind = C.slice(0, 7).filter(c => c.lessons.every(l => knows(l.id))).map(c => c.id);
+  const two = shuffled(spots().filter(s => s.difficulty < 3 && behind.includes(s.course)), r).slice(0, 2), kinds = shuffled(FIVE.filter(k => knows(LIST.find(x => x.id === k).from)), r).slice(0, 3);
   // build every question up front so the order of answers cannot change them
-  const gen = kinds.map(k => [k, make[k](r)]), q = k => (el, o) => ask(el, gen[k][0], gen[k][1], { ...o, replay }), d = k => two[k] ? [(el, o) => spotItem(two[k])(el, { ...o, replay })] : [], items = [q(0), ...d(0), q(1), ...d(1), q(2)];
+  const gen = kinds.map(k => [k, make[k](r)]), rest = shuffled(LESSONS.filter(l => knows(l.id)).flatMap(l => [...keyed(l), ...l.blocks.filter(b => b.t === "quiz").map(q => ({ q }))]), r);
+  if (kinds.length + two.length + rest.length < 5) { const n = window.Page.nextStep(), l = n && n.l || LESSONS[0]; root.innerHTML = `<section class="st-glass st-panel round"><h2>First a lesson, then five questions</h2><p class="note">Today's five asks only about what you have learned. Take the next lesson, and five questions are waiting for you here. New ones come every day.</p><div class="st-actions"><a class="st-btn primary" href="#lesson-${l.id}">${icon("play")}${esc(l.title)}</a><a class="st-btn glass" href="#placement">I already watch football</a></div></section>`; return; }
+  const q = k => gen[k] && ((el, o) => ask(el, gen[k][0], gen[k][1], { ...o, replay })), d = k => two[k] && ((el, o) => spotItem(two[k])(el, { ...o, replay })), own = () => { const x = rest.shift(); return quizItem(x.q, ok => { if (!ok && x.key && !replay) window.Store.missed(x.key); }); }, items = [q(0), d(0), q(1), d(1), q(2)].map(x => x || own());
   round(root, "Today's five", items, m => { const t = total(m), counts = window.Store.daily(key, t); result(root, { kicker: "Today's five", score: num(t), sub: `out of ${m.length}`, line: counts ? `${praise(t / m.length)} Your first score of the day counts. New questions tomorrow.` : `Your score for today stays at **${num(window.Store.s.daily[key])}**. New questions tomorrow.`, actions: [["More drills", () => { location.hash = "train"; }], ["Home", () => { location.hash = "home"; }]] }); }, replay ? null : { marks: window.Store.begun(key), mark: p => window.Store.mark(key, p) });
 }
 window.Drills = { LIST, make, run, daily, exam, placement, result, spots, spotById };
