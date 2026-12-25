@@ -31,7 +31,7 @@ const topOf = m => Object.entries(m).sort((a, b) => b[1] - a[1]);
 function habitFor(side, base, r, used) {
   const own = side === "d" ? k => gapD(measure(defAt(k, base)), k).v : k => { const m = offAt(k, base); return gapO(passOf(m), topOf(m)[0], k).v; };
   const L = shuffled(Object.keys(G.TELLS).filter(t => !!G.TELLS[t].d === (side === "d")), r); let best = L[0], bv = -9;
-  for (const t of L) { const k = rowOf(t), m = side === "d" ? defAt(k, `${base}+${t}`) : offAt(k, `${base}+${t}`), v = side === "d" ? gapD(measure(m), k).v : gapO(passOf(m), topOf(m)[0], k).v, rest = Math.max(...SITS.map(x => x[0]).filter(x => x !== k).map(own)), d = v - rest - (used[t] || 0) * .25; if (d > .2) { used[t] = (used[t] || 0) + 1; return t; } if (d > bv) { bv = d; best = t; } } used[best] = (used[best] || 0) + 1; return best;
+  for (const t of L) { const k = rowOf(t), m = side === "d" ? defAt(k, `${base}+${t}`) : offAt(k, `${base}+${t}`), v = side === "d" ? gapD(measure(m), k).v : gapO(passOf(m), topOf(m)[0], k).v, rest = Math.max(...SITS.map(x => x[0]).filter(x => x !== k).map(own)), d = v - rest - (used[t] || 0) * .4; if (d > .12) { used[t] = (used[t] || 0) + 1; return t; } if (d > bv) { bv = d; best = t; } } used[best] = (used[best] || 0) + 1; return best;
 }
 const rowOf = t => { const b = G.TELLS[t].b[0]; return b === "hz" ? "rz" : b === "3x" ? "3l" : b; }, tellOf = style => (style || "").split("+")[1] || "";
 function create(o) {

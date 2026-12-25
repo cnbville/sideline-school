@@ -29,27 +29,31 @@ const OFFS = {
   shots: { name: "Deep shots", say: "Many short gains, and then one over your head.", pass: .04, w: { yankee: 3, verts: 2.2, dagger: 1.8, mills: 2.2, iz: 1.2 } }
 };
 /* A habit in one situation, on top of a style: "box+man3" is a team that stops the run first and plays man to man on third and medium.
-   b: the situations (see bucket), w: calls they make more or less often there, pass: how much more they throw. short finishes "On 3rd & 3 to 6 they ..." */
+   b: the situations (see bucket), w: calls they make more or less often there, pass: how much more they throw. short finishes "On 3rd & 3 to 6 they ..."
+   to: where it ends, as a share of the calls: about as far as real teams went over four games in a row (tools/data/facts25.py) */
 const TELLS = {
-  man3: { d: 1, b: ["3m"], short: "play man to man", w: { c1: 3.6, m2: 1.8, blitz1: 1.7, c0: 1.3, c3: .3, c2: .3, c4: .3, c6: .3, t2: .25, fire: .3, sim: .3, drop8: .3 } },
-  zone3: { d: 1, b: ["3m"], short: "sit in zone", w: { c1: .22, m2: .3, blitz1: .25, c0: .3, c3: 3, c2: 2.6, c4: 2.4, c6: 2.4, t2: 2.4, fire: 1.6, sim: 2 } },
-  heat3: { d: 1, b: ["3l", "3x"], short: "send five or more", w: { blitz1: 4, c0: 3.4, fire: 4, c1: .5, c2: .35, c3: .4, c4: .3, c6: .3, t2: .3, m2: .4, sim: .5, drop8: .2 } },
-  rush3: { d: 1, b: ["3l", "3x"], short: "rush only three", w: { drop8: 26, blitz1: .4, c0: .3, fire: .4 } },
-  crowd1: { d: 1, b: ["1"], short: "put an eighth man near the line", w: { load: 7, c1: 1.2, c3: .8, c2: .35, c4: .3, c6: .3, t2: .35, m2: .4, fire: .6, blitz1: .7 } },
-  shell1: { d: 1, b: ["1"], short: "keep two safeties deep", w: { c4: 3.4, c6: 3.2, c2: 3, t2: 2.4, m2: 1.4, c3: .35, c1: .35, load: .08, blitz1: .4, fire: .4 } },
-  deep2: { d: 1, b: ["2l"], short: "keep two safeties deep", w: { c2: 3.6, t2: 3.8, c6: 2.6, c4: 2.4, m2: 1.2, c1: .35, c3: .4, load: .1, blitz1: .3, fire: .4 } },
-  red1: { d: 1, b: ["rz", "hz"], short: "play man to man", w: { c1: 3, c0: 2.2, blitz1: 2.2, m2: 1.4, c3: .25, c2: .3, c4: .25, c6: .3, t2: .3, fire: .3, sim: .3, drop8: .2, load: .5 } },
-  heat2: { d: 1, b: ["2m"], short: "send five or more", w: { fire: 4, blitz1: 3.4, c0: 3, c1: .5, c3: .45, c2: .35, c4: .3, c6: .3, t2: .3, m2: .5, load: .5 } },
-  pass1: { d: 0, b: ["1"], short: "throw", pass: .27, w: { stick: 2.4, slants: 2.4, hitches: 2, curlflat: 1.6 } },
-  run1: { d: 0, b: ["1"], short: "run", pass: -.3, w: {} },
-  run2: { d: 0, b: ["2l"], short: "run", pass: -.42, w: { draw: 7, iz: 1.4 } },
-  shot2: { d: 0, b: ["2s"], short: "throw, and they throw deep", pass: .46, w: { yankee: 9, verts: 6, mills: 6, boot: 2, slants: .3, stick: .3, mesh: .3 } },
+  man3: { d: 1, b: ["3m"], short: "play man to man", to: ["man", .9], w: { c1: 3.6, m2: 1.8, blitz1: 1.7, c0: 1.3, c3: .3, c2: .3, c4: .3, c6: .3, t2: .25, fire: .3, sim: .3, drop8: .3 } },
+  zone3: { d: 1, b: ["3m"], short: "sit in zone", to: ["man", .27], w: { c1: .22, m2: .3, blitz1: .25, c0: .3, c3: 3, c2: 2.6, c4: 2.4, c6: 2.4, t2: 2.4, fire: 1.6, sim: 2 } },
+  heat3: { d: 1, b: ["3l", "3x"], short: "send five or more", to: ["five", .8], w: { blitz1: 4, c0: 3.4, fire: 4, c1: .5, c2: .35, c3: .4, c4: .3, c6: .3, t2: .3, m2: .4, sim: .5, drop8: .2 } },
+  rush3: { d: 1, b: ["3l", "3x"], short: "rush only three", to: ["three", .6], w: { drop8: 26, blitz1: .4, c0: .3, fire: .4 } },
+  crowd1: { d: 1, b: ["1"], short: "put an eighth man near the line", to: ["box", .52], w: { load: 7, c1: 1.2, c3: .8, c2: .35, c4: .3, c6: .3, t2: .35, m2: .4, fire: .6, blitz1: .7 } },
+  shell1: { d: 1, b: ["1"], short: "keep two safeties deep", to: ["two", .75], w: { c4: 3.4, c6: 3.2, c2: 3, t2: 2.4, m2: 1.4, c3: .35, c1: .35, load: .08, blitz1: .4, fire: .4 } },
+  deep2: { d: 1, b: ["2l"], short: "keep two safeties deep", to: ["two", .83], w: { c2: 3.6, t2: 3.8, c6: 2.6, c4: 2.4, m2: 1.2, c1: .35, c3: .4, load: .1, blitz1: .3, fire: .4 } },
+  red1: { d: 1, b: ["rz", "hz"], short: "play man to man", to: ["man", .9], w: { c1: 3, c0: 2.2, blitz1: 2.2, m2: 1.4, c3: .25, c2: .3, c4: .25, c6: .3, t2: .3, fire: .3, sim: .3, drop8: .2, load: .5 } },
+  heat2: { d: 1, b: ["2m"], short: "send five or more", to: ["five", .8], w: { fire: 4, blitz1: 3.4, c0: 3, c1: .5, c3: .45, c2: .35, c4: .3, c6: .3, t2: .3, m2: .5, load: .5 } },
+  pass1: { d: 0, b: ["1"], short: "throw", pass: .27, to: ["pass", .7], w: { stick: 2.4, slants: 2.4, hitches: 2, curlflat: 1.6 } },
+  run1: { d: 0, b: ["1"], short: "run", pass: -.3, to: ["pass", .27], w: {} },
+  run2: { d: 0, b: ["2l"], short: "run", pass: -.42, to: ["pass", .38], w: { draw: 7, iz: 1.4 } },
+  shot2: { d: 0, b: ["2s"], short: "throw, and they throw deep", pass: .46, to: ["pass", .72], w: { yankee: 9, verts: 6, mills: 6, boot: 2, slants: .3, stick: .3, mesh: .3 } },
   cross3: { d: 0, b: ["3m"], short: "cross their receivers", w: { mesh: 7, levels: 3, texas: 1.6, slants: .6, stick: .4, snag: .3, smash: .3, curlflat: .3 } },
   corner3: { d: 0, b: ["3m"], short: "attack the corners", w: { smash: 6, flood: 5, outs: 2.4, mesh: .3, slants: .4, stick: .4, levels: .3 } },
   screen3: { d: 0, b: ["3l", "3x"], short: "throw screens", w: { slip: 11, bubble: 3, draw: 5, verts: .4, dagger: .4, ycross: .5, mills: .4 } },
-  run3: { d: 0, b: ["3m"], short: "run", pass: -.45, w: { draw: 7, read: 2.4 } },
-  redpass: { d: 0, b: ["rz", "hz"], short: "throw", pass: .32, w: { smash: 2.4, stick: 2, slants: 2, fade: 3 } }
+  run3: { d: 0, b: ["3m"], short: "run", pass: -.45, to: ["pass", .52], w: { draw: 7, read: 2.4 } },
+  redpass: { d: 0, b: ["rz", "hz"], short: "throw", pass: .32, to: ["pass", .78], w: { smash: 2.4, stick: 2, slants: 2, fade: 3 } }
 };
+const IN = { man: D => D.kind === "man", five: D => D.rush >= 5, three: D => D.rush <= 3, two: D => D.high === 2, box: D => D.box >= 8 };
+// a share that went past its end is brought back to it, and the calls on both sides keep their order
+function hold(w, [col, end], up) { let a = 0, all = 0; for (const d in w) { all += w[d]; if (IN[col](PL.DEF[d])) a += w[d]; } const x = a / all; if (x > 0 && x < 1 && (up ? x > end : x < end)) for (const d in w) w[d] *= IN[col](PL.DEF[d]) ? end / x : (1 - end) / (1 - x); }
 // a style by name; one with habits is put together the first time it is asked for
 const blends = new Map(), styleIn = (T, k) => { if (T[k]) return T[k]; if (typeof k !== "string" || !k.includes("+")) return T.balanced; const id = (T === DEFS ? "d " : "o ") + k; if (!blends.has(id)) { const [b, ...m] = k.split("+"), base = T[b] || T.balanced; blends.set(id, { ...base, tells: m.map(x => TELLS[x]).filter(t => t && !!t.d === (T === DEFS)) }); } return blends.get(id); };
 const defOf = k => styleIn(DEFS, k), offOf = k => styleIn(OFFS, k), isStyle = k => typeof k === "string" && k.length < 40 && k.split("+").every((x, i) => i ? !!TELLS[x] : !!(DEFS[x] || OFFS[x]));
@@ -67,7 +71,7 @@ function defenseMix(s, style, form) {
   if (s.yl <= 12) { w.c4 = (w.c4 || 0) * .8; w.load *= 1.2; }
   const far = s.hs < 25 && s.yl > 40 && (s.gs > 1800 || s.diff < 0) || s.gs < 90 && s.diff <= -9 || s.down >= 3 && s.dist >= 18; if (far) { for (const d in w) w[d] *= .35; w.prevent = .5; w.drop8 = (w.drop8 || 0) + .1; } else if (s.gs < 120 && s.diff < 0 && s.diff >= -8) { w.prevent = .07; w.c0 = (w.c0 || 0) * .7; }
   if (s.gs < 150 && s.diff > 0 && s.gs > 0) { w.load = (w.load || 0) * 3 + .3; w.c0 = (w.c0 || 0) * 2 + .05; } // they must stop the run and get the ball back
-  for (const d in st.w) if (w[d]) w[d] *= st.w[d]; if (st.tells && !far && s.gs > 150) st.tells.forEach(t => { if (t.b.includes(bucket(s))) for (const d in t.w) if (w[d]) w[d] *= t.w[d]; }); return norm(w);
+  for (const d in st.w) if (w[d]) w[d] *= st.w[d]; if (st.tells && !far && s.gs > 150) st.tells.forEach(t => { if (t.b.includes(bucket(s))) { for (const d in t.w) if (w[d]) w[d] *= t.w[d]; hold(w, t.to, t.to[1] > .5); } }); return norm(w);
 }
 /* what the defense shows. Honest most of the time; otherwise the safeties stand somewhere else */
 const HONEST = { c3: "c3", c1: "c1", blitz1: "c1", fire: "c3", load: "load", c2: "c2", t2: "c2", c4: "c4", c6: "c4", m2: "c2", sim: "c4", drop8: "c4", c0: "c0", goal: "goal", prevent: "prevent" };
@@ -91,7 +95,7 @@ const CALLS = { // how often a play is called: early downs, second and long or t
 };
 const col = s => s.gs < 130 && s.diff < 0 && s.yl > 6 || s.hs < 100 && s.gs > 1800 && s.yl > 8 && s.yl < 80 ? 5 : s.yl <= 5 ? 4 : s.down >= 3 && s.dist > 6 || s.down === 2 && s.dist > 10 ? 1 : s.down >= 3 && s.dist > 2 ? 2 : s.dist <= 2 && s.down >= 2 ? 3 : 0;
 function offenseMix(s, style, go) {
-  const st = offOf(style), c = col(s), w = {}, tl = st.tells && s.gs > 150 && !(s.hs < 100 && s.gs > 1800) ? st.tells.filter(t => t.b.includes(bucket(s))) : [], more = tl.reduce((x, t) => x + (t.pass || 0), 0); let pr = clamp(M.passRate(s) + st.pass * (s.down < 3 || s.dist < 3 ? 1 : .3) + more, .03, .98), a = 0, b = 0; if (s.gs < 60 && s.diff < 0) pr = s.yl <= 3 && s.gs > 15 ? .7 : .97;
+  const st = offOf(style), c = col(s), w = {}, tl = st.tells && s.gs > 150 && !(s.hs < 100 && s.gs > 1800) ? st.tells.filter(t => t.b.includes(bucket(s))) : [], more = tl.reduce((x, t) => x + (t.pass || 0), 0); let pr = clamp(M.passRate(s) + st.pass * (s.down < 3 || s.dist < 3 ? 1 : .3) + more, .03, .98), a = 0, b = 0; tl.forEach(t => { if (t.to) pr = t.pass > 0 ? Math.min(pr, t.to[1]) : Math.max(pr, t.to[1]); }); if (s.gs < 60 && s.diff < 0) pr = s.yl <= 3 && s.gs > 15 ? .7 : .97;
   for (const id in CALLS) { let v = CALLS[id][c] * (st.w[id] || 1); tl.forEach(t => { v *= t.w[id] || 1; }); const P = PL.play(id); if (P.routes && s.yl < 12 && ["verts", "dagger", "yankee", "mills", "ycross"].includes(id)) v *= .1; if (v) { w[id] = v; if (PL.isPass(id)) a += v; else b += v; } } for (const id in w) w[id] *= PL.isPass(id) ? pr / a : (1 - pr) / b;
   if (s.gs < 12 && s.diff < 0 && s.diff >= -8 && s.yl > 35 && s.yl < 75 || s.hs < 7 && s.gs > 1800 && s.yl > 40 && s.yl < 70) return { hail: 1 }; return norm(w);
 }

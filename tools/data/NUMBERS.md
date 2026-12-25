@@ -76,6 +76,12 @@
 ### Where the other facts of that course come from
 Rules: nfl.com (2026 rule changes, 2025 rulebook part 2, the ban on overloading and on leaping), operations.nfl.com (new kickoff, special teams gunners), si.com (the five new rules of 2026). Time from snap to kick: specialteams.beehiiv.com/p/optime. 55 charted blocks and the edge: medium.com/@matan_k (The impossible race). Balls of 2025 and long field goals: nbcnewyork.com, si.com/nfl/special-teams-revolution-digital-cover. Flight of the ball: inquirer.com (physics of a 61-yard field goal) and core.ac.uk/download/478907413.pdf (drag of a ball flying end over end). Stories: baltimoreravens.com (intentional safety), nfl.com (fair-catch kick of 2024), espn.com (Lett), abc7ny.com (art of blocking a kick), en.wikipedia.org (Onside kick, Long snapper).
 
+## How different teams are (facts25.py; offenses 2021-26 up to week 15, defenses 2023-25)
+Regular season, no two-minute drill, at most 16 points apart, not the last seven minutes. First the league, then where 8 of 10 teams are over a season, then the lowest and highest over four games in a row, which is what a scouting report shows.
+- Passes: 1st & 10 47%, 40 to 53, 25 to 73. 2nd & 1 to 3 29%, 14 to 47, 0 to 75. 2nd & 8 or more 72%, 61 to 84, 35 to 100. 3rd & 3 to 6 90%, 80 to 98, 50 to 100. Red zone on 1st and 2nd down 43%, 33 to 54, 10 to 82.
+- Defense: eight in the box on 1st & 10 7%, 2 to 14, 0 to 64. Two safeties deep on 1st & 10 39%, 27 to 52, 9 to 77; on 2nd & 8 or more 46%, 34 to 60, 8 to 90. Five or more rushers on 2nd & 4 to 7 32%, 16 to 47, 0 to 92; on 3rd & 7 or more 32%, 21 to 44, 0 to 87. Man on 3rd & 3 to 6 58%, 40 to 74, 25 to 94; in the red zone on 1st and 2nd down 51%, 33 to 71, 0 to 93.
+- So the invented teams of the season end about there (`to` in `TELLS`, site/js/game.js). Before that, one of them passed 3% of the time on 1st & 10.
+
 ## Every position (facts20.py to facts24.py; 2023-26 unless noted, 2026 up to week 16)
 - Bodies of drafted men 2021-26 (median: inches, lb, 40 yd): QB 6-2 216 4.70; RB 5-11 211 4.48; WR 6-0 196 4.44; TE 6-5 248 4.65; T 6-6 315 5.08; G 6-4 312 5.19; C 6-3 306 5.14; DT 6-4 305 5.00; edge 6-4 257 4.67; LB 6-2 233 4.58; CB 6-0 191 4.45; S 6-1 203 4.43.
 - First-round picks 2021-26 (191): offensive line 45, line and edge 44, receivers 31, secondary 26, QB 19, LB 12, RB 8, TE 6. Top ten: QB 13, OL 13, WR 12.
