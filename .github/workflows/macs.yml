@@ -4,7 +4,7 @@ name: Other Macs
 on:
   push:
     branches: [main, 'try/**']
-    paths: ['mac/**', '.github/workflows/macs.yml']
+    paths: ['mac/**', '!mac/painted.py', '.github/workflows/macs.yml']
   workflow_dispatch:
 
 permissions:

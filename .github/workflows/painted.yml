@@ -1,0 +1,35 @@
+name: Painted
+
+# A walk through every page of the school in the app on a real Mac: each text has to be on the screen. The web engine of a Mac can leave out parts of a page
+# without an error. It runs when the look changes, and by hand. The pictures are in the log: gh api repos/OWNER/REPOSITORY/actions/jobs/JOB/logs | python3 tools/pictures.py FOLDER
+on:
+  push:
+    branches: [main, 'try/**', 'look/**']
+    paths: ['site/*.css', mac/painted.py, tools/pages.js, .github/workflows/painted.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: painted-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    name: Part ${{ matrix.part }}
+    runs-on: macos-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1/3, 2/3, 3/3]
+    env:
+      LOOK: home-0,home-1,lesson-zero-goal-0,lesson-zero-goal-1,lesson-zero-goal-2,lesson-zero-goal-3,you-0,you-1,you-2,drill-box-0,drill-box-1,season-0,season-1,course-zero-0,course-zero-1,daily-0,daily-1,play-0,plan-0,plan-1,library-tools-0,library-tools-1,call-drive-0,contract-0,contract-1,exam-zero-0,tool-fourth-down-0,tool-fourth-down-1,sheet-0,sheet-1,class-0,class-1,watch-first-drive-0
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 mac/build.py && python3 -m pip install -q --break-system-packages pillow numpy
+      - run: python3 mac/painted.py ${{ matrix.part }}
+      - name: Pictures, for tools/pictures.py
+        if: always()
+        run: for f in out/pictures/*.jpg; do echo "PICTURE $(basename "$f")"; base64 -i "$f" | tr -d '\n' | fold -w 2000; echo; echo "END"; done
