@@ -19,6 +19,8 @@ a{color:inherit}
 .st .st-btn{transition:background .18s}.st .st-btn:is(:hover,:active){transform:none}
 .st .st-btn.primary{position:relative;isolation:isolate}.st .st-btn.primary:not(:disabled)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:inherit;transition:inset .18s}
 .st .st-btn.primary:hover:not(:active)::before{inset:-2px}.st .st-btn.primary:active:not(:disabled){background:color-mix(in oklab, var(--fg) 88%, var(--on-fg))}
+/* What gets chosen, or can be pressed again, turns white in one step. Its text is dark at once, and on a surface that still fades it can't be read for a moment. The same with the tabs below */
+.st .st-btn:is(.primary,[aria-pressed]){transition:none}
 .inner{max-width:1160px;margin-inline:auto;width:100%;min-width:0}
 .stack{display:grid;gap:var(--space-5);min-width:0;grid-template-columns:minmax(0,1fr)}
 .pair > .stack{align-content:start}.stack.tight{gap:16px}.stack.loose{gap:var(--space-7)}
@@ -41,8 +43,8 @@ a{color:inherit}
 .bar .inner{display:flex;align-items:center;gap:20px}
 .bar a{text-decoration:none}
 .bar .st-tabs{margin-left:auto}
-.st-tabs a{color:var(--fg2);font-weight:600;font-size:14px;padding:9px 18px;border-radius:var(--radius-full);transition:background .2s,color .2s}
-.st-tabs a:hover{color:var(--fg)}
+.st-tabs a{color:var(--fg2);font-weight:600;font-size:14px;padding:9px 18px;border-radius:var(--radius-full)}
+.st-tabs a:not([aria-current]):hover{color:var(--fg);transition:color .2s}
 .st-tabs a[aria-current]{background:var(--fg);color:var(--on-fg)}
 .phonebar{position:fixed;left:0;right:0;bottom:0;z-index:50}
 .phonebar a{display:grid;justify-items:center;gap:3px;padding:7px 0;font-size:11px;font-weight:600;color:var(--fg3);text-decoration:none}

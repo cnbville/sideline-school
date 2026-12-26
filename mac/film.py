@@ -5,13 +5,13 @@ text turns soft or jumps while the pointer is on it.
 python3 mac/build.py && python3 mac/film.py     needs Pillow and NumPy
 
 The films are out/pictures/film-*.mov: at rest, from 1.6 s with the pointer on the button, at 2.5 s pressed, and from 3.6 s without the pointer. tools/reel.py puts
-all their different frames into one picture. BEFORE=file.css films every button twice, first with these rules added, to compare. It is no test."""
+all their different frames into one picture. Other buttons: python3 mac/film.py 'courses|.bar .st-tabs a|1' 'home|.st-hero .st-btn|0'. BEFORE=file.css films every button twice, first with these rules added, to compare. It is no test."""
 import json, os, subprocess, sys, time
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+WANTED = [x.split('|') for x in sys.argv[1:]]; del sys.argv[1:]; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build, painted, test
 
 # the page, what to point at, and 1 when it gets pressed as well
-SPOTS = [['home', '.st-hero .st-btn.primary', 0], ['home', '.st-hero .st-btn.glass', 0], ['class', '.daily .st-btn', 0], ['season', '.st-room .st-btn.primary', 0],
+SPOTS = WANTED or [['home', '.st-hero .st-btn.primary', 0], ['home', '.st-hero .st-btn.glass', 0], ['class', '.daily .st-btn', 0], ['courses', '.bar .st-tabs a[href="#play"]', 1],
          ['lesson-zero-goal', '.fd-bar .st-btn', 1], ['designer', '#ds-men button[aria-pressed="false"]', 1]]
 
 # a small program for the pointer: "m 100 200" moves it, "d" presses and "u" lets go
@@ -50,7 +50,7 @@ window.addEventListener("load", () => setTimeout(async () => {
 def app():
     with open(os.path.join(painted.ROOT, 'tools', 'state.json'), encoding='utf-8') as f: student = f.read()
     before = open(os.environ['BEFORE'], encoding='utf-8').read() if os.environ.get('BEFORE') else ''
-    files = build.site(); files['js/mac-test.js'] = TOUR.replace('SPOTS', json.dumps(SPOTS)).replace('BEFORE', json.dumps(before)).replace('STUDENT', student).encode()
+    files = build.site(); files['js/mac-test.js'] = TOUR.replace('SPOTS', json.dumps([[p, sel, int(press)] for p, sel, press in SPOTS])).replace('BEFORE', json.dumps(before)).replace('STUDENT', student).encode()
     files['index.html'] = files['index.html'].replace(b'</body>', b'<script src="js/mac-test.js"></script></body>'); return build.pack(painted.moving(files), '1.0.0', '2026-01-01')
 
 def main():
