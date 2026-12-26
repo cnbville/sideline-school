@@ -5,7 +5,8 @@ painted. The web engine of a Mac can leave out parts of a page without an error,
 python3 mac/build.py && python3 mac/painted.py [part/parts]     needs Pillow and NumPy
 
 One part of three takes about seven minutes. out/pictures/ gets sheets with small pictures of everything it saw, and a large one of every place where
-something is missing. LOOK=home-0,you-1 also keeps large pictures of these stops. The pages come from tools/pages.js, the student from tools/state.json."""
+something is missing. LOOK=home-0,you-1 also keeps large pictures of these stops. The pages come from tools/pages.js, the student from tools/state.json.
+GitHub's Macs are set to "Reduce motion", most others are not. The walk sees the normal movement, CALM=1 the reduced one."""
 import json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build, test
@@ -55,6 +56,12 @@ window.addEventListener("load", () => setTimeout(async () => {
 }, 700));
 """
 
+def moving(files):
+    """The same files on a Mac that is not set to "Reduce motion": their question whether it is gets a no."""
+    for name in files:
+        if name.endswith(('.css', '.js')): files[name] = re.sub(rb'prefers-reduced-motion: ?reduce\)', b'prefers-reduced-motion: reduce) and (max-width: 1px)', files[name])
+    return files
+
 def app():
     """The app that build.py made, with the walk in its page."""
     text = {}
@@ -63,7 +70,7 @@ def app():
     pages = re.search(r'^module\.exports = (.*?);\n', text['pages.js'], re.S | re.M)[1]
     tour = TOUR.replace('PAGES', pages).replace('PARTS', str(PARTS)).replace('PART', str(PART)).replace('STUDENT', text['state.json'])
     files = build.site(); files['js/mac-test.js'] = tour.encode(); files['index.html'] = files['index.html'].replace(b'</body>', b'<script src="js/mac-test.js"></script></body>')
-    return build.pack(files, '1.0.0', '2026-01-01')
+    return build.pack(files if os.environ.get('CALM') else moving(files), '1.0.0', '2026-01-01')
 
 def picture():
     path = test.HOME + '/screen.png'; subprocess.run(['screencapture', '-x', path], check=True)
