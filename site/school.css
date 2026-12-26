@@ -12,6 +12,8 @@ html{scroll-padding:84px 0 16px}
 body{margin:0;min-height:100vh;overflow-x:clip}
 a{color:inherit}
 .st h1:focus{outline:none}
+/* rows that roll sideways show no bar. An engine of October 2024 left a small white pill in the corner of a row that was told so in both ways */
+@supports selector(::-webkit-scrollbar){.st :is(.st-chips,.st-rail,.st-cards,.arg-roll){scrollbar-width:auto}}
 .st :is(button,textarea,input[type="text"],input[type="search"],input[type="number"],input[type="url"]){-webkit-appearance:none;appearance:none}
 .st a.st-btn,.st a.st-poster,.st a.st-row,.st a.courserow,.st a.drillcard,.st a.daily{text-decoration:none;color:inherit}
 .st a.st-btn.primary{color:var(--on-fg)}
