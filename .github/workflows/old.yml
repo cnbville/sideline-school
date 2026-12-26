@@ -1,0 +1,33 @@
+name: Old Safari
+on:
+  push:
+    branches: ['old/**']
+permissions:
+  contents: read
+concurrency:
+  group: old-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mac:
+    name: Rows that roll sideways in two older engines
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      PAGES: call-drive,library,courses
+      LOOK: call-drive-0,library-0,courses-0
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 -m pip install -q --break-system-packages pillow numpy
+      - run: |
+          for v in 1.48.2 1.49.1; do
+            export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/$v"; npx -y playwright@$v install webkit 2>&1 | grep -v "|" | tail -1
+            export ENGINE="$(ls -d "$PLAYWRIGHT_BROWSERS_PATH"/webkit-* | head -1)"
+            for w in before now; do
+              if [ $w = now ]; then cp site/school.css /tmp/school.css; cat mac/after.css >> site/school.css; fi
+              python3 mac/build.py > /dev/null; python3 mac/painted.py 1/1 "$PAGES" || true; mv out/pictures "out/$v-$w"
+              if [ $w = now ]; then cp /tmp/school.css site/school.css; fi
+            done
+          done
+          defaults read -g AppleShowScrollBars || true
+      - if: always()
+        run: for d in out/1.*; do for f in $d/look*; do echo "PICTURE $(basename $d)-$(basename "$f")"; base64 -i "$f" | tr -d '\n' | fold -w 2000; echo; echo "END"; done; done

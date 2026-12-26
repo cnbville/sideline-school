@@ -1,0 +1,1 @@
+@supports selector(::-webkit-scrollbar){.st :is(.st-chips,.st-rail,.st-cards,.arg-roll){scrollbar-width:auto}}
