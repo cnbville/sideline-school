@@ -1,0 +1,1 @@
+.st .st-btn{transition:transform .18s,background .18s!important}.st .st-btn:hover{transform:scale(1.04)!important}.st .st-btn:active{transform:scale(.98)!important}.st .st-btn.primary::before{display:none!important}.st .st-btn.primary:active:not(:disabled){background:var(--fg)!important}.st .st-tabs a{transition:background .2s,color .2s!important}
