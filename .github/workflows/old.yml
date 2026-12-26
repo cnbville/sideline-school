@@ -27,6 +27,7 @@ jobs:
       - run: |
           mkdir "$RUNNER_TEMP/old" && cd "$RUNNER_TEMP/old" && npm init -y > /dev/null && npm i --no-fund --no-audit playwright@1.48.2
           npx playwright install --with-deps webkit && echo "PLAYWRIGHT=$RUNNER_TEMP/old/node_modules/playwright" >> "$GITHUB_ENV"
+      - run: cp -r site "$RUNNER_TEMP/before" && git show 6aed837:site/school.css > "$RUNNER_TEMP/before/school.css" 2> /dev/null || (git fetch -q origin 6aed837 && git show FETCH_HEAD:site/school.css > "$RUNNER_TEMP/before/school.css"); node tools/t/rules.js "$RUNNER_TEMP/before" webkit || true
       - run: node tools/t/rules.js site webkit
       - if: always()
         run: (node tools/serve.js site 8099 &) && sleep 1 && node tools/t/pages.js webkit desk
