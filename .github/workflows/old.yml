@@ -6,13 +6,16 @@ permissions:
   contents: read
 jobs:
   mac:
-    name: Glass in the engine of Safari 18.2
+    name: The app in the engine of Safari 18.2
     runs-on: macos-15
     timeout-minutes: 15
+    env:
+      PAGES: home,play,drill-coverage,lesson-zero-goal,class,season
+      LOOK: home-0,play-0,drill-coverage-0,lesson-zero-goal-0,lesson-zero-goal-1,class-0,season-0
     steps:
       - uses: actions/checkout@v6
-      - run: sw_vers; python3 -m pip install -q --break-system-packages pillow numpy playwright==1.49.1 && python3 -m playwright install webkit
-      - run: npm run build && mkdir -p before && cp -R site/. before/ && if [ -f mac/after.css ]; then cat mac/after.css >> site/school.css; fi
-      - run: python3 mac/oldtry.py home play drill-coverage lesson-zero-goal class season
+      - run: sw_vers; python3 -m pip install -q --break-system-packages pillow numpy && npx -y playwright@1.49.1 install webkit && ls ~/Library/Caches/ms-playwright && echo "ENGINE=$(ls -d ~/Library/Caches/ms-playwright/webkit-*)" >> "$GITHUB_ENV"
+      - run: ls "$ENGINE"; python3 mac/build.py && (python3 mac/painted.py 1/1 "$PAGES" || true); mv out/pictures out/before
+      - run: cat mac/after.css >> site/school.css; python3 mac/build.py && (python3 mac/painted.py 1/1 "$PAGES" || true)
       - if: always()
-        run: for f in out/pictures/*.png; do echo "PICTURE $(basename "$f")"; base64 -i "$f" | tr -d '\n' | fold -w 2000; echo; echo "END"; done
+        run: for d in before pictures; do for f in out/$d/*; do echo "PICTURE $d-$(basename "$f")"; base64 -i "$f" | tr -d '\n' | fold -w 2000; echo; echo "END"; done; done

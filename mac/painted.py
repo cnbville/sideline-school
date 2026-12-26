@@ -2,11 +2,12 @@
 """Walks through every page of the school in the finished app on this Mac and looks at the screen itself: each text that the page says is there has to be
 painted. The web engine of a Mac can leave out parts of a page without an error, and a test that only asks the page does not see that.
 
-python3 mac/build.py && python3 mac/painted.py [part/parts]     needs Pillow and NumPy
+python3 mac/build.py && python3 mac/painted.py [part/parts] [only,these,pages]     needs Pillow and NumPy
 
 One part of three takes about seven minutes. out/pictures/ gets sheets with small pictures of everything it saw, and a large one of every place where
 something is missing. LOOK=home-0,you-1 also keeps large pictures of these stops. The pages come from tools/pages.js, the student from tools/state.json.
-GitHub's Macs are set to "Reduce motion", most others are not. The walk sees the normal movement, CALM=1 the reduced one."""
+GitHub's Macs are set to "Reduce motion", most others are not. The walk sees the normal movement, CALM=1 the reduced one. They also have the newest web engine,
+and many others do not: with ENGINE the app runs on an older one (see test.py)."""
 import json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build, test
@@ -14,6 +15,7 @@ import numpy as np
 from PIL import Image
 
 PART, PARTS = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '1/1').split('/')]
+ONLY = sys.argv[2].split(',') if len(sys.argv) > 2 else []
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # The page walks through the school by itself. At every stop it says where its texts are and stands still for a picture. When it moves on it says "go", with the
@@ -22,7 +24,8 @@ TOUR = r"""
 window.addEventListener("load", () => setTimeout(async () => {
   const tell = s => webkit.messageHandlers.update.postMessage("note " + s), wait = ms => new Promise(f => setTimeout(f, ms));
   if (!localStorage.getItem("tour")) { localStorage.setItem("tour", "1"); const S = STUDENT; for (const k in S) localStorage.setItem(k, typeof S[k] === "string" ? S[k] : JSON.stringify(S[k])); return location.reload(); }
-  window.addEventListener("error", e => tell("ERROR " + e.message));
+  window.addEventListener("error", e => tell("ERROR " + e.message)); window.addEventListener("unhandledrejection", e => tell("ERROR " + e.reason));
+  tell("engine " + (CSS.supports("text-wrap", "pretty") ? "of Safari 26 or newer" : window.Iterator && Iterator.prototype.map ? "of Safari 18.4 or newer" : "older than Safari 18.4"));
   // something that is cut off on purpose, like a word only for screen readers
   const cut = (e, x, y) => {
     for (; e && e !== document.body; e = e.parentElement) {
@@ -43,7 +46,7 @@ window.addEventListener("load", () => setTimeout(async () => {
   };
   // where the page is on the screen: one picture of a page in one color
   const mark = document.body.appendChild(document.createElement("div")); mark.style.cssText = "position:fixed;inset:0;z-index:99999;background:#f0f"; await wait(1200); tell("mark " + innerHeight); await wait(2500); mark.remove();
-  for (const page of (PAGES)().filter((_, i) => i % PARTS === PART - 1)) {
+  const only = CHOSEN; for (const page of (PAGES)().filter((x, i) => only.length ? only.includes(x) : i % PARTS === PART - 1)) {
     location.hash = page; await wait(1000);
     for (let k = 0; k < 6; k++) {
       const y = Math.round(k * innerHeight * .8), end = document.documentElement.scrollHeight - innerHeight; if (k && y - innerHeight * .8 >= end) break;
@@ -68,7 +71,7 @@ def app():
     for name in ('state.json', 'pages.js'):
         with open(os.path.join(ROOT, 'tools', name), encoding='utf-8') as f: text[name] = f.read()
     pages = re.search(r'^module\.exports = (.*?);\n', text['pages.js'], re.S | re.M)[1]
-    tour = TOUR.replace('PAGES', pages).replace('PARTS', str(PARTS)).replace('PART', str(PART)).replace('STUDENT', text['state.json'])
+    tour = TOUR.replace('PAGES', pages).replace('PARTS', str(PARTS)).replace('PART', str(PART)).replace('CHOSEN', json.dumps(ONLY)).replace('STUDENT', text['state.json'])
     files = build.site(); files['js/mac-test.js'] = tour.encode(); files['index.html'] = files['index.html'].replace(b'</body>', b'<script src="js/mac-test.js"></script></body>')
     return build.pack(files if os.environ.get('CALM') else moving(files), '1.0.0', '2026-01-01')
 
@@ -105,7 +108,7 @@ def main():
             quiet = time.time()
             while 'page: done' not in a.said():
                 time.sleep(.03); said = a.said(); stop = standing(said)
-                if not where and 'page: mark ' in said: where = X, Y, Z = place(int(said.split('page: mark ')[1].split('\n')[0])); print(f'the page begins at {X}, {Y}, and one of its pixels is {Z:.2f} on the screen', flush=True)
+                if not where and 'page: mark ' in said: print('the engine is ' + said.split('page: engine ')[1].split('\n')[0]); where = X, Y, Z = place(int(said.split('page: mark ')[1].split('\n')[0])); print(f'the page begins at {X}, {Y}, and one of its pixels is {Z:.2f} on the screen', flush=True)
                 if time.time() - quiet > 60: bad.append('the walk stopped'); break
                 if not stop or stop == last: continue
                 last = stop; quiet = time.time(); im = picture()
