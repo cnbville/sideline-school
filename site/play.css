@@ -17,7 +17,8 @@
 dialog.ask{position:fixed;inset:16px 16px 16px auto;width:min(480px, calc(100vw - 32px));height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:var(--radius-2xl);overflow:hidden;color:var(--fg);background:var(--raised);box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 0 0 1px var(--edge)}
 dialog.ask[open]{animation:ask-in .4s var(--ease) both}
 @keyframes ask-in{from{transform:translateX(40px);opacity:0}}
-dialog.ask::backdrop{background:var(--scrim)}
+/* the colors of --scrim, written out: before Safari 17.4 a ::backdrop does not know the variables of the page */
+dialog.ask::backdrop{background:rgba(0,0,0,.5)}:root[data-theme="light"] dialog.ask::backdrop{background:rgba(20,20,26,.32)}
 .ask-in{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px;padding:18px 20px 16px}
 .ask-in header{display:flex;align-items:center;justify-content:space-between}.ask-in h2{font-size:22px}
 .ask-about{grid-row:2;display:flex;gap:10px;align-items:center;font-size:14px;min-width:0}.ask-about b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ask-about:empty{display:none}
