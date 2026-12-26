@@ -14,7 +14,7 @@
 .ask-btn svg{width:18px;height:18px}
 .st-btn.small.ask-btn{gap:8px;padding-inline:16px}
 @media (max-width:1080px){.ask-btn span{display:none}.st-btn.small.ask-btn{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;justify-content:center}}
-dialog.ask{position:fixed;inset:16px 16px 16px auto;width:min(480px, calc(100vw - 32px));height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:var(--radius-2xl);overflow:hidden;color:var(--fg);background:color-mix(in oklab, var(--raised) 94%, transparent);backdrop-filter:blur(var(--blur-xl)) saturate(1.8);-webkit-backdrop-filter:blur(var(--blur-xl)) saturate(1.8);box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 0 0 1px var(--edge)}
+dialog.ask{position:fixed;inset:16px 16px 16px auto;width:min(480px, calc(100vw - 32px));height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:var(--radius-2xl);overflow:hidden;color:var(--fg);background:var(--raised);box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 0 0 1px var(--edge)}
 dialog.ask[open]{animation:ask-in .4s var(--ease) both}
 @keyframes ask-in{from{transform:translateX(40px);opacity:0}}
 dialog.ask::backdrop{background:var(--scrim)}

@@ -13,6 +13,7 @@ A school for American football: a static site in `site/`, the lesson texts in `c
 - Never rename what progress hangs on: the storage keys that start with `sideline-`, the address `sideline://localhost/` and the app's id `school.sideline.mac`. People would lose their progress.
 - The installed app can be older than the pages in it. A page has to ask whether something in the app is there before it uses it (`mac/README.md`).
 - No CSS columns with glass cards in them: Safari does not draw the second column.
+- No blur behind anything (`backdrop-filter`). The web engine of the first Safari 18 paints a see-through white surface with a blur solid white when it lies in another one with a blur (bugs.webkit.org 282581), and the light text on it is gone. The Mac app uses the engine of the Mac it runs on, and a Mac without updates keeps an old one. `site/school.css` takes the blur of the Showtime parts away, `tools/t/pages.js` looks for a new one.
 - A canvas that becomes a file needs `willReadFrequently: true`. Without it the file is empty on a Mac without a graphics chip.
 - The look follows the Showtime design system. `site/showtime.css` is its stylesheet: use its parts, do not edit it.
 - One class name, one use. Put new style rules under the page they belong to. A name that was used twice once squeezed every drill into a narrow strip, and one that was changed in the page but not in the code let a tool take over all buttons. `tools/t/boxes.js` and `tools/t/parts.js` find both.

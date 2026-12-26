@@ -1,7 +1,8 @@
 name: Painted
 
 # A walk through every page of the school in the app on a real Mac: each text has to be on the screen. The web engine of a Mac can leave out parts of a page
-# without an error. It runs when the look changes, and by hand. The pictures are in the log: gh api repos/OWNER/REPOSITORY/actions/jobs/JOB/logs | python3 tools/pictures.py FOLDER
+# without an error, or paint them wrong. It runs when the look changes, and by hand, in the newest engine and in one of October 2024, the time of Safari 18.2: a Mac
+# that never got its updates has such an engine, and it painted the glass buttons solid white under light text. The pictures are in the log: gh api repos/OWNER/REPOSITORY/actions/jobs/JOB/logs | python3 tools/pictures.py FOLDER
 on:
   push:
     branches: [main, 'try/**', 'look/**']
@@ -17,18 +18,22 @@ concurrency:
 
 jobs:
   mac:
-    name: Part ${{ matrix.part }}
-    runs-on: macos-latest
+    name: ${{ matrix.engine == 'old' && 'Old engine, part' || 'Part' }} ${{ matrix.part }}
+    runs-on: ${{ matrix.engine == 'old' && 'macos-15' || 'macos-latest' }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
+        engine: [old, new]
         part: [1/3, 2/3, 3/3]
     env:
       LOOK: home-0,lesson-zero-goal-1,you-0,drill-box-0,season-0,library-tools-0,call-drive-0,class-0
     steps:
       - uses: actions/checkout@v6
       - run: python3 mac/build.py && python3 -m pip install -q --break-system-packages pillow numpy
+      - if: matrix.engine == 'old'
+        run: npx -y playwright@1.48.2 install webkit && echo "ENGINE=$(ls -d ~/Library/Caches/ms-playwright/webkit-*)" >> "$GITHUB_ENV"
       - run: python3 mac/painted.py ${{ matrix.part }}
       - name: Pictures, for tools/pictures.py
         if: always()

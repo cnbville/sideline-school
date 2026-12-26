@@ -32,7 +32,7 @@ Every push to `main` becomes a new version. GitHub tests it, builds it, tries it
 | `content/` | The lessons as text, one file per course, plus words, number tables, films and the interview |
 | `tools/` | Format description, build step, tests, and in `data/` the scripts that computed the numbers from NFL play data |
 | `mac/` | The Mac app, which updates itself |
-| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`), every page of the app as it is painted on the screen (`painted.yml`), films of buttons under the real pointer (`film.yml`), and after a release an installed app that has to pick it up by itself (`arrives.yml`) |
+| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`), every page of the app as it is painted on the screen, in the newest web engine and in an old one (`painted.yml`), films of buttons under the real pointer (`film.yml`), and after a release an installed app that has to pick it up by itself (`arrives.yml`) |
 
 ## What is where in `site/js/`
 
@@ -122,7 +122,7 @@ node tools/t/press.js site             # type into a field, then press a button 
 node tools/t/desk.js                   # installing as an app, with a stand-in for the Claude app
 node tools/t/webkit.js site out/safari 1280x900 [learn,draw,two,files,voice,pages]   # on a Mac, in the real Safari. On Linux: xvfb-run -a in front (needs webkit2gtk-driver)
 python3 mac/build.py && python3 mac/test.py   # on a Mac: build the app and try it. Your own progress is left alone
-python3 mac/build.py && python3 mac/painted.py   # on a Mac: every page of the app, and whether each text is really painted
+python3 mac/build.py && python3 mac/painted.py   # on a Mac: every page of the app, and whether each text is really painted. ENGINE=folder does it in an older web engine (npx playwright@1.48.2 install webkit, the one of October 2024)
 python3 mac/build.py && python3 mac/film.py   # on a Mac: films of single buttons while the pointer comes, presses and goes (no test, somebody has to look)
 ```
 

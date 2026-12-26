@@ -17,6 +17,7 @@ const look = sel => {
     // walk down to what is really behind it: a full color, a color gradient (the middle of its full colors), or the ground of a big picture. A photo or a drawing behind the text is left out
     const L = []; let x = e, ground = null, picture = false; for (; x; x = x.parentElement) { const s = getComputedStyle(x), c = rgba(s.backgroundColor), i = s.backgroundImage;
       if (i !== "none") { const full = (i.match(/(?:rgba?|oklab|oklch|color|lab|lch|hsla?)\([^()]*\)/g) || []).map(rgba).filter(c => c[3] > .97); if (/url\(/.test(i) && !full.length) picture = true; else if (full.length) { ground = [0, 1, 2].map(k => full.reduce((a, c) => a + c[k], 0) / full.length); L.push([[0, 0, 0, 0], +s.opacity]); } if (picture || ground) break; }
+      if (s.backdropFilter !== "none" && s.backdropFilter) { ground = [255, 255, 255]; L.push([c, +s.opacity]); break; } // the engine of Safari 18 paints white behind a surface with a blur
       L.push([c, +s.opacity]); if (c[3] > .97 && +s.opacity === 1) break; if (x.matches(".st-hero, .st-moment")) { ground = rgba(s.getPropertyValue("--ground").trim() || "#07080b").slice(0, 3); break; }
       if ([...x.children].some(k => !k.contains(e) && /absolute/.test(getComputedStyle(k).position) && k.offsetWidth >= x.clientWidth * .9 && k.offsetHeight >= x.clientHeight * .9 && !k.matches("a, button"))) { picture = true; break; } } if (picture) continue;
     if (!ground) ground = rgba(getComputedStyle(document.body).backgroundColor).slice(0, 3);
