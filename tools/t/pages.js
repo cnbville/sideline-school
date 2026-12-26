@@ -1,4 +1,4 @@
-// Opens every page of the school and looks for errors, pages that are too wide, dead links, broken words and unnamed buttons.
+// Opens every page of the school and looks for errors, pages that are too wide, texts at the edge of the window, dead links, broken words and unnamed buttons.
 // node pages.js [url] [desk|air|frame|tablet|phone|small] [--part=1/3] [--only=regex]     Needs a server that serves site/ (see README.md).
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
 const args = process.argv.slice(2), url = args.find(a => /^http/.test(a)) || "http://localhost:8099/index.html", size = args.find(a => /^(desk|air|frame|tablet|phone|small)$/.test(a)) || "desk", opt = n => (args.find(a => a.startsWith(`--${n}=`)) || "").split("=")[1];
@@ -13,6 +13,11 @@ const [part, parts] = (opt("part") || "1/1").split("/").map(Number), only = opt(
     const h = list.shift(); n++; p.errs.length = 0; await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(h.startsWith("call-") || h.startsWith("watch-") ? 420 : 140);
     const r = await p.evaluate(() => {
       const out = [], v = document.querySelector("main") || document.body, t = v.innerText, W = document.documentElement.scrollWidth - innerWidth; if (W > 1) { const e = [...v.querySelectorAll("*")].filter(x => x.getBoundingClientRect().right > innerWidth + 1 && !x.closest(".st-rail,.st-chips,.scroll,table,[class*=scroll],svg")).slice(-1)[0]; out.push(`too wide by ${W}: ${e ? e.tagName + "." + e.className : ""}`); }
+      // a text at the edge of the window stands outside the frame of its page. Rows that roll and small boxes that cut something off are fine
+      const walk = document.createTreeWalker(v, NodeFilter.SHOW_TEXT), range = document.createRange(), wide = document.documentElement.clientWidth; for (let n; n = walk.nextNode();) {
+        const e = n.parentElement; if (n.data.trim().length < 2 || e.closest("svg, .sr, [aria-hidden=true]") || !e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+        let free = true; for (let x = e; x && x !== v; x = x.parentElement) { const s = getComputedStyle(x); if (s.position === "fixed" || /auto|scroll/.test(s.overflowX) && x.scrollWidth > x.clientWidth + 2 || /hidden|clip/.test(s.overflowX) && x.clientWidth < wide - 28) free = false; } if (!free) continue;
+        range.selectNodeContents(n); if ([...range.getClientRects()].some(q => q.width > 2 && (q.left < 8 || q.right > wide - 8))) { out.push(`at the edge of the window: "${n.data.trim().slice(0, 40)}"`); break; } }
       const w = t.match(/.{0,30}(undefined|\bNaN\b|\[object|\bnull\b|\$\{).{0,30}/); if (w) out.push("broken word: " + w[0]); if (!v.querySelector("h1")) out.push("no main heading"); if (t.trim().length < 60) out.push("nearly empty: " + t.trim());
       v.querySelectorAll("#g-stage .fd-pic,.round .fd-pic,.fieldspot .fd-pic").forEach(e => { const w = e.getBoundingClientRect().width, P = e.parentElement.getBoundingClientRect().width; if (w && w < 290 && w < P * .7) out.push(`small field: ${Math.round(w)} of ${Math.round(P)}`); });
       const ids = {}; document.querySelectorAll("[id]").forEach(e => { ids[e.id] = (ids[e.id] || 0) + 1; }); const twice = Object.keys(ids).filter(k => ids[k] > 1 && !/^of-/.test(k)); if (twice.length) out.push("id used twice: " + twice.slice(0, 5));

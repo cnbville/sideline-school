@@ -188,7 +188,7 @@ function told2(S) {
 function page() {
   const v = St.season.v, S = v.cur; document.body.classList.remove("at-table"); pg().light(...COLOR); window.Ask.item = null; if (!S || again) return start(v); if (S.step === "over") { window.Ask.item = { kind: "season", name: `Season ${S.no}`, get text() { return `The student has finished season ${S.no} as ${ROLES[S.role].toLowerCase()} of the invented Dunmore Geese: ${recordOf(S.end)}, ${S.end.title ? "champions" : `finished ${PLACES[S.end.place]}`}. ${S.end.pc}% of the calls matched the coach. Games: ${S.mine.map(m => `${E.weekName(m.w)} against the ${E.nameOf(m.opp)} ${m.us} to ${m.them}, ${m.pc}% good calls`).join("; ")}.`; }, ask: ["What should I work on next?", "What did I do well?"] }; return over(S); }
   window.Ask.item = { kind: "season", name: title(S), get text() { return told2(cur() || S); }, ask: S.step === "report" ? ["How do I read this table?", "Why does the league's number matter?"] : S.step === "practice" ? ["What beats this defense?", "How do coaches choose what to practice?"] : ["What should I watch for in this game?", "What are they good at?"] };
-  ({ report, practice, game: gameday, monday })[S.step](S); const room = $(".sea-room"); if (room) { room.insertAdjacentHTML("beforeend", foot); bindFoot(S); }
+  ({ report, practice, game: gameday, monday })[S.step](S); const room = $(".sea-room .inner"); if (room) { room.insertAdjacentHTML("beforeend", foot); bindFoot(S); }
 }
 function redraw() { page(); scrollTo(0, 0); const h = $("h1", pg().view); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 // news from another device: only when the season has moved on there
