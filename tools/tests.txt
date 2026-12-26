@@ -1,6 +1,7 @@
 # The tests of the school. Part 1 is quick: GitHub runs it on every push (npm test), and a new version only goes out when it passes.
 # The other parts look closer. Run them after larger changes: npm run test:all, or tools/test.sh 3 for one part. What each test does is in README.md.
 # part name | command
+1 rules | node tools/t/rules.js site chromium
 1 pages-desk-1 | node tools/t/pages.js desk --part=1/2
 1 pages-desk-2 | node tools/t/pages.js desk --part=2/2
 1 pages-phone-1 | node tools/t/pages.js phone --part=1/2

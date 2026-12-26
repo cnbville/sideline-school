@@ -32,7 +32,7 @@ Every push to `main` becomes a new version. GitHub tests it, builds it, tries it
 | `content/` | The lessons as text, one file per course, plus words, number tables, films and the interview |
 | `tools/` | Format description, build step, tests, and in `data/` the scripts that computed the numbers from NFL play data |
 | `mac/` | The Mac app, which updates itself |
-| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`), every page of the app as it is painted on the screen, in the newest web engine and in an old one (`painted.yml`), films of buttons under the real pointer (`film.yml`), and after a release an installed app that has to pick it up by itself (`arrives.yml`) |
+| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`), every page of the app as it is painted on the screen (`painted.yml`), every rule of the look and every page in the Safari of October 2024 (`old.yml`), films of buttons under the real pointer (`film.yml`), and after a release an installed app that has to pick it up by itself (`arrives.yml`) |
 
 ## What is where in `site/js/`
 
@@ -89,6 +89,7 @@ The list is `tools/tests.txt`. A test that fails gets a second try on its own, b
 
 ```
 node tools/t/pages.js                  # every page on computer, phone and small phone: errors, dead links, too wide, a text at the edge of the window (also --part=1/3)
+node tools/t/rules.js site webkit      # every rule of the look, put to a browser: does it know it? PLAYWRIGHT=<folder of playwright@1.48.2> asks the Safari of October 2024
 node tools/t/clicks.js 40 1 [phone]    # random clicks on the pages around the games and lessons
 node tools/t/links.js                  # linked words open the meaning they have in that sentence
 node tools/t/parts.js                  # code that asks a missing part of the page for its buttons, on every page

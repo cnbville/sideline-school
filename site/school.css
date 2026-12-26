@@ -203,8 +203,8 @@ a.courserow:hover{transform:translateY(-4px)}
 .st-table td.nb{white-space:nowrap}
 @media (max-width:520px){.st-table :is(td,th){padding-inline:9px}}
 .goals{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--fg2);font-size:14px}.goals.big{font-size:16px;max-width:60ch}.goals b{color:var(--fg)}
-/* a word with a meaning */
-.st button.gl{display:inline;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--fg);text-align:inherit;text-decoration:underline dotted color-mix(in oklab, var(--fg) 55%, transparent);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+/* a word with a meaning. The line, its kind and its color each on their own: Safari before 26.2 leaves out a rule that says them in one step */
+.st button.gl{display:inline;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--fg);text-align:inherit;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:color-mix(in oklab, var(--fg) 55%, transparent);text-decoration-thickness:1.5px;text-underline-offset:.22em}
 .st button.gl.soft{font-weight:inherit;color:inherit}.st .gl gl-end{display:inline-block;text-decoration:none}
 .st button.gl:hover,.st button.gl[aria-expanded]{text-decoration-style:solid}
 .meaning{position:absolute;z-index:80;transition:none;padding:14px 16px;border-radius:var(--radius-md);background:var(--lift);color:var(--fg);box-shadow:0 20px 50px rgba(0,0,0,.5), inset 0 0 0 1px var(--edge);display:grid;gap:4px;font-size:15px;line-height:1.45;animation:st-rise .25s var(--ease) both}

@@ -1,0 +1,34 @@
+name: Old Safari
+
+# The school in the Safari of October 2024: a Mac that never got its updates has such an engine, and the Mac app uses the one of the Mac it runs on. A browser
+# leaves out what it does not know without a word, so every rule of the look is put to it first, then every page is opened. It needs no Mac and does not hold up a
+# release. What only a real Mac draws wrong is not found here: painted.yml walks through the app in the same engine when it is started by hand.
+on:
+  push:
+    branches: [main, 'try/**', 'old/**']
+    paths: ['site/**', tools/pages.js, tools/t/rules.js, tools/t/pages.js, .github/workflows/old.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: old-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  old:
+    name: Every rule and every page
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm run build
+      - run: |
+          mkdir "$RUNNER_TEMP/old" && cd "$RUNNER_TEMP/old" && npm init -y > /dev/null && npm i --no-fund --no-audit playwright@1.48.2
+          npx playwright install --with-deps webkit && echo "PLAYWRIGHT=$RUNNER_TEMP/old/node_modules/playwright" >> "$GITHUB_ENV"
+      - run: node tools/t/rules.js site webkit
+      - if: always()
+        run: (node tools/serve.js site 8099 &) && sleep 1 && node tools/t/pages.js webkit desk
+      - if: always()
+        run: node tools/t/pages.js webkit phone
