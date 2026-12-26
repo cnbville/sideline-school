@@ -57,7 +57,7 @@ dialog.ask::backdrop{background:var(--scrim)}
 .wk-grid td.g{background:color-mix(in oklab, var(--good) 30%, transparent)}.wk-grid td.o{background:color-mix(in oklab, var(--gold) 26%, transparent)}.wk-grid td.b{background:color-mix(in oklab, var(--live) 34%, transparent)}
 .st a.post-row{grid-template-columns:52px minmax(0,1fr) auto auto;text-decoration:none;padding:12px 18px 12px 12px;gap:14px}
 .pr-text{display:grid;gap:3px;min-width:0}.pr-who{display:flex;gap:10px;align-items:baseline;min-width:0}.pr-who b{font-size:17px}.pr-who small{white-space:nowrap}
-.pr-q{font-size:15px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pr-q{font-size:15px;line-height:1.35;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 
 .post-row > svg{width:20px;height:20px;color:var(--fg2)}
 .vote-bar{padding-top:4px}.vote-bar .st-btn{min-height:56px}
@@ -125,7 +125,7 @@ dialog.ask.sheet[open]{animation:st-fade .25s both}
 .begun .w-start{display:none}
 .watch-room:not(.begun) .w-bar{opacity:.45}
 .w-bar{display:flex;gap:10px;align-items:center;transition:opacity .3s}
-.w-bar input{flex:1;min-width:60px;height:32px;margin:0;accent-color:#fff}.w-bar button:disabled{opacity:.35;cursor:default}
+.w-bar input{flex:1;min-width:60px;height:32px;margin:0;accent-color:#fff}.w-bar button:disabled{opacity:.5;cursor:default}
 .st .w-bar .st-btn.small{min-width:58px;font-size:15px;font-variant-numeric:tabular-nums}
 .w-bar [data-w="play"]{background:var(--fg);color:var(--on-fg)}
 .w-band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 36px;align-items:start;min-height:150px;padding-top:4px}

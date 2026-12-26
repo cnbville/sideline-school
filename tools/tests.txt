@@ -14,6 +14,8 @@
 1 clicks | node tools/t/clicks.js 20 1
 1 game-full | node tools/monkey.js full 10
 1 game-phone | node tools/monkey.js two 10 phone
+1 game-mirror | node tools/monkey.js mirror 8
+1 habits | node tools/t/habits.js
 1 odd | node tools/t/odd.js 10 1
 1 scouting | node tools/t/scouting.js
 1 ask | node tools/t/ask.js
@@ -42,18 +44,21 @@
 2 back | node tools/t/back.js site
 2 back-phone | node tools/t/back.js site phone
 2 press | node tools/t/press.js site
+2 answers | node tools/t/answers.js
+2 buttons-1 | node tools/t/buttons.js states --part=1/2
+2 buttons-2 | node tools/t/buttons.js states --part=2/2
 3 clicks-long | node tools/t/clicks.js 40 2
 3 clicks-phone | node tools/t/clicks.js 40 1 phone
+3 buttons-clicks | node tools/t/buttons.js clicks
 3 game-long | node tools/monkey.js full 25
 3 game-off | node tools/monkey.js off 20
 3 game-def | node tools/monkey.js def 20
 3 game-cup | node tools/monkey.js cup 20
 3 game-any | node tools/monkey.js any 20
-3 game-mirror | node tools/monkey.js mirror 20
+3 game-mirror-long | node tools/monkey.js mirror 20
 3 odd-long | node tools/t/odd.js 25 2
 3 playbook | node tools/t/playbook.js
 3 plan | node tools/t/plan.js
-3 habits | node tools/t/habits.js
 3 desk-app | node tools/t/desk.js
 4 season-both | node tools/t/season.js both 1
 4 season-off | node tools/t/season.js off 1

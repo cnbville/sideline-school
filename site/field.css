@@ -29,7 +29,7 @@
 .ly-r,.ly-z{transition:opacity .35s}.moving .ly-r{opacity:.4}.moving .ly-z{opacity:.28}
 .fd-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
 .fd-bar input{width:100%;accent-color:var(--fg);height:28px;margin:0}
-.fd-bar [aria-pressed="true"]{background:var(--fg);color:var(--on-fg)}
+.st .fd-bar .st-btn[aria-pressed="true"]{background:var(--fg);color:var(--on-fg)}
 /* the play as artwork */
 .art3{display:block;perspective:900px;--aw:300px}
 .slab{display:block;width:var(--aw);transform:rotateX(44deg) rotateZ(-21deg);transform-style:preserve-3d;border-radius:calc(var(--aw) * .05);overflow:hidden;box-shadow:0 calc(var(--aw) * .16) calc(var(--aw) * .24) rgba(0,0,0,.55), 0 calc(var(--aw) * .022) 0 #0b3a22, 0 calc(var(--aw) * .034) 0 #3a2718}

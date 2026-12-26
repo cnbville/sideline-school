@@ -93,6 +93,8 @@ node tools/t/clicks.js 40 1 [phone]    # random clicks on the pages around the g
 node tools/t/links.js                  # linked words open the meaning they have in that sentence
 node tools/t/parts.js                  # code that asks a missing part of the page for its buttons, on every page
 node tools/t/boxes.js air phone        # text that does not fit its box, is cut off or touches another one, on every page, in every drill and lesson check (also desk window tablet narrow small, --part=1/3)
+node tools/t/buttons.js states         # every button on every page in every state (under the mouse, pressed, chosen, switched off), dark and light: can its text be read? clicks = the same after random clicks
+node tools/t/answers.js --seed=1       # the next question comes onto the screen with all its answers, on a small phone and in the smallest window of the Mac app
 node tools/t/online.js                 # the link of the online school, and that nothing private is in the source
 node tools/t/update.js                 # updates in the Mac app: what the page shows, and when it switches
 node tools/t/who.js                    # the help for somebody who has never seen a game

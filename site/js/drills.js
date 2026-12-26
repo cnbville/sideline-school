@@ -1,7 +1,7 @@
 /* Training drills. A drill makes questions; run() plays a round of them and shows the score. */
 (function () {
 "use strict";
-const PL = window.Plays, FT = window.Fits, M = window.Model, G = window.Game, { $, $$, esc, md, pct, num, plural, score, icon, say, nameAnswers, downText, clockText } = window.UI;
+const PL = window.Plays, FT = window.Fits, M = window.Model, G = window.Game, { $, $$, esc, md, pct, num, plural, score, icon, say, nameAnswers, downText, clockText, onto, goOn } = window.UI;
 const pickFrom = (a, r) => a[Math.floor(r() * a.length)], int = (a, b, r) => a + Math.floor(r() * (b - a + 1));
 const shuffled = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // the right answer among others, in a random order
@@ -99,7 +99,7 @@ function ask(el, id, q, o) {
     const i = +b.dataset.i, ok = i === q.answer; $$("[data-i]", el).forEach(x => { x.disabled = true; x.classList.add(+x.dataset.i === q.answer ? "right" : x === b ? "wrong" : "rest"); });
     if (q.run) window.Field.mount($(".art", el), q.run, { auto: true }); else if (q.artAfter) $(".art", el).innerHTML = q.artAfter; if (!o.replay) window.Store.answer(id, ok); o.done(ok);
     $(".after", el).innerHTML = `<div class="feedback"><p><b>${ok ? "Right." : "Not this time."}</b> ${md(q.why)}</p>${q.after || ""}</div><div class="st-actions"><button type="button" class="st-btn primary" data-next>${o.nextLabel}</button></div>`;
-    const n = $("[data-next]", el); n.onclick = o.next; n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" });
+    goOn(el, o.next);
   });
 }
 // items: functions (el, opts) that show one question and report done(points 0..1). so far: { marks, mark } to pick up a round that was left
@@ -107,7 +107,7 @@ function round(root, title, items, finish, soFar) {
   const marks = soFar ? soFar.marks : [], inside = root.contains(document.activeElement); let i = marks.length; if (i >= items.length) return finish(marks);
   root.innerHTML = `<div class="stack round"><div class="roundbar"><span class="marks" role="img"></span><span class="count"></span></div><div class="slot"></div></div>`;
   const bar = () => { const m = $(".marks", root); m.innerHTML = items.map((_, k) => `<i class="${k < marks.length ? (marks[k] === 1 ? "y" : marks[k] ? "h" : "n") : k === i ? "on" : ""}"></i>`).join(""); m.setAttribute("aria-label", `Question ${i + 1} of ${items.length}`); $(".count", root).textContent = `${Math.min(i + 1, items.length)} / ${items.length}`; };
-  const step = () => { bar(); const s = $(".slot", root); s.className = "slot"; s.innerHTML = ""; const box = document.createElement("section"); s.append(box); items[i](box, { head: "", nextLabel: i + 1 < items.length ? "Next" : "See your score", done: p => { marks.push(p === true ? 1 : p === false ? 0 : p); if (soFar) soFar.mark(marks[marks.length - 1]); bar(); }, next: () => { i++; if (i < items.length) { step(); first(root); root.scrollIntoView({ block: "start" }); } else finish(marks); } }); };
+  const step = () => { bar(); const s = $(".slot", root); s.className = "slot"; s.innerHTML = ""; const box = document.createElement("section"); s.append(box); items[i](box, { head: "", nextLabel: i + 1 < items.length ? "Next" : "See your score", done: p => { marks.push(p === true ? 1 : p === false ? 0 : p); if (soFar) soFar.mark(marks[marks.length - 1]); bar(); }, next: () => { i++; if (i < items.length) { step(); first(root); onto(root); } else finish(marks); } }); };
   step(); if (inside) first(root);
 }
 const result = (root, o) => {
@@ -164,12 +164,12 @@ function placement(root, courses, finish) {
     const step = () => {
       const inside = root.contains(document.activeElement);
       root.innerHTML = `<div class="stack round"><div class="roundbar"><span class="marks" role="img" aria-label="Course ${k + 1} of ${courses.length}">${courses.map((_, x) => `<i class="${x < k ? "y" : x === k ? "on" : ""}"></i>`).join("")}</span><span class="count">Question ${asked + 1}</span></div><section></section></div>`;
-      window.Lesson.quiz($("section", root), qs[i], { head: " ", nextLabel: "Next", done: ok => { asked++; if (ok) right++; }, next: () => { i++; if (i - right >= 2) return finish(k, asked); if (right >= 2) { k++; return k < courses.length ? course() : finish(courses.length, asked); } step(); root.scrollIntoView({ block: "start" }); } });
+      window.Lesson.quiz($("section", root), qs[i], { head: " ", nextLabel: "Next", done: ok => { asked++; if (ok) right++; }, next: () => { i++; if (i - right >= 2) return finish(k, asked); if (right >= 2) { k++; return k < courses.length ? course() : finish(courses.length, asked); } step(); onto(root); } });
       if (inside) first(root);
     };
     step();
   };
-  course(); root.scrollIntoView({ block: "start" });
+  course(); onto(root);
 }
 // Today's five asks only about what somebody has learned: a drill counts from its lesson on and a decision from the end of its course. Until there are enough of
 // them, questions from the lessons fill the gaps. On a given date everybody at the same point gets the same five

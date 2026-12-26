@@ -2,7 +2,7 @@
    The questions and the clauses are in content/interview.js. One of the seven questions is a real snap, built here and graded by the coach. */
 (function () {
 "use strict";
-const { $, $$, esc, md, num, plural, score, icon, toast, say, gradePill, nameAnswers, downText, spotText } = window.UI, St = window.Store, PL = window.Plays, FT = window.Fits, G = window.Game, Co = window.Coach, F = window.Field, pages = window.PAGES = window.PAGES || [], pg = () => window.Page, B = window.School.interview;
+const { $, $$, esc, md, num, plural, score, icon, toast, say, gradePill, nameAnswers, downText, spotText, onto } = window.UI, St = window.Store, PL = window.Plays, FT = window.Fits, G = window.Game, Co = window.Coach, F = window.Field, pages = window.PAGES = window.PAGES || [], pg = () => window.Page, B = window.School.interview;
 const KEY = "sideline-interview", SIGN = "sideline-signature", PASS = 10, FULL = 14, POINTS = { best: 2, ok: 1, mistake: 0 };
 const ROLE = { off: "Offensive coordinator", def: "Defensive coordinator", head: "Head coach" }, SIDES = ["off", "def"], jobs = () => St.s.jobs, has = s => jobs()[s][0] > 0, hiredFor = () => SIDES.filter(has);
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, write = (k, v) => { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch (e) {} };
@@ -87,6 +87,8 @@ const points = () => J.picks.reduce((t, p, k) => t + POINTS[question(J.list[k]).
 const marks = () => `<span class="marks" role="img" aria-label="Question ${Math.min(7, J.picks.length + 1)} of 7">${J.list.map((x, k) => { const p = J.picks[k], g = p == null ? "" : question(x).a[p][0]; return `<i class="${g === "best" ? "y" : g === "ok" ? "h" : g ? "n" : k === J.picks.length ? "on" : ""}"></i>`; }).join("")}</span>`;
 
 /* ---------- the room ---------- */
+// on a small screen the picture makes room, so that the question is there with all its answers
+const seat = () => { const v = $(".iv"); if (v) onto(v); else scrollTo(0, 0); };
 function run() {
   const k = J.now != null ? J.now : J.picks.length; if (k >= 7) return end(); const q = question(J.list[k]), done = J.picks[k] != null; pg().light("#c2571a", "#1d3f66");
   pg().view.innerHTML = pg().room(`<div class="iv"><div class="iv-side"><div class="iv-pic">${office(done ? q.a[J.picks[k]][0].replace("best", "good") : "wait", k + (done ? 1 : 0))}</div><div class="roundbar">${marks()}<span class="count">${k + 1} / 7</span></div></div>
@@ -95,7 +97,7 @@ function run() {
   const show = (i, quiet) => {
     const [g, , line] = q.a[i]; $$("[data-i]", el).forEach(b => { const j = +b.dataset.i, gg = q.a[j][0]; b.disabled = true; b.classList.add(gg === "best" ? "right" : j === i ? (gg === "ok" ? "fine" : "wrong") : "rest"); });
     const l = pg().byId[q.read]; $(".after", el).innerHTML = `<blockquote class="iv-line"><p>${esc(line)}</p><footer>Ida Brick</footer></blockquote><div class="feedback"><div>${gradePill(g)}<p>${md(q.why)}${l ? ` <a href="#lesson-${l.id}">Lesson: ${esc(l.title)}</a>` : ""}</p></div></div><div class="st-actions"><button type="button" class="st-btn primary" data-next>${k < 6 ? "Next question" : "Hear her decision"}</button></div>`;
-    $("[data-next]", el).onclick = () => { delete J.now; write(KEY, J); run(); const f = $("#iv-say") || $("[data-a]"); if (f) { f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); } scrollTo(0, 0); }; if (!quiet) { const n = $("[data-next]", el); n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" }); }
+    $("[data-next]", el).onclick = () => { delete J.now; write(KEY, J); run(); const f = $("#iv-say") || $("[data-a]"); if (f) { f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); } seat(); }; if (!quiet) { const n = $("[data-next]", el); n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" }); }
   };
   if (done) show(J.picks[k], true); else $$("[data-i]", el).forEach(b => b.onclick = () => { const i = +b.dataset.i; J.picks[k] = i; J.now = k; write(KEY, J); $(".iv-pic").innerHTML = office(q.a[i][0].replace("best", "good"), k + 1); $(".iv-side .marks").outerHTML = marks(); show(i); });
 }
@@ -106,7 +108,7 @@ function end() {
   const line = ok ? WORDS.find(w => p >= w[0])[1] : p >= 7 ? "\"You chart the film and draw other people's plays. Many coordinators started there. Come back when you are bored.\"" : "\"Thank you for coming. The door is where you left it.\" She will not call. Read the lessons below, and try again.";
   pg().view.innerHTML = pg().room(`<div class="st-moment inline iv-end"><div class="st-reveal"><span class="st-kicker">${ok ? J.first && both ? "The second contract" : "You are hired" : p >= 7 ? "She offers you another job" : "She says she will call you"}</span>${ok ? crest("crest big") : `<span class="st-outline net">${p}/${FULL}</span>`}<h2>${ok ? ROLE[side] : p >= 7 ? "Quality control" : "Not hired"}</h2><div class="st-verdict">${ok ? `<b>${p}/${FULL}</b>` : ""}<span>${esc(line)}</span></div>${ok && both ? '<p class="note">You now hold both jobs. Mr. Pell has noticed, and he only wants to pay one person: there is a <b>head coach</b> contract on the table.</p>' : ""}<div class="st-actions">${ok ? '<a class="st-btn primary" href="#contract" data-a>Read the contract</a>' : '<button type="button" class="st-btn primary" data-a="again">Try again</button>'}<button type="button" class="st-btn glass" data-a="door">${ok ? "Another interview" : "Leave the building"}</button></div></div></div>
     <section class="st-glass st-panel"><h2>What you said in there</h2><ol class="iv-list">${again}</ol></section>`, "page-room");
-  const b = $('[data-a="again"]'); if (b) b.onclick = () => { begin(side); scrollTo(0, 0); }; $('[data-a="door"]').onclick = () => { if (ok) { J = null; write(KEY, null); door(); } else { J = null; write(KEY, null); pg().go("home"); } }; say(`${ok ? "You are hired: " + ROLE[side] : "Not hired"}. ${p} of ${FULL} points.`);
+  const b = $('[data-a="again"]'); if (b) b.onclick = () => { begin(side); seat(); }; $('[data-a="door"]').onclick = () => { if (ok) { J = null; write(KEY, null); door(); } else { J = null; write(KEY, null); pg().go("home"); } }; say(`${ok ? "You are hired: " + ROLE[side] : "Not hired"}. ${p} of ${FULL} points.`);
 }
 function door() {
   const C = pg().CORE, open = C.every(c => St.s.certs[c.id]) || St.s.job, left = C.filter(c => !St.s.certs[c.id]), have = hiredFor(); pg().light("#c2571a", "#1d3f66"); window.Ask.item = null;
@@ -115,7 +117,7 @@ function door() {
   }
   const card = (s, text) => `<button type="button" class="jobc" data-side="${s}"><span class="art">${F.art(s === "off" ? "yankee" : "def:c1")}</span><b>${ROLE[s]}</b><small>${text}</small>${has(s) ? `<span class="st-pill">You have this job · ${jobs()[s][1]}/${FULL}</span>` : ""}</button>`;
   pg().view.innerHTML = pg().room(`<div class="iv-door"><div class="iv-pic">${office("wait", 0)}</div><div class="stack"><header class="page-head slim"><h1>The interview</h1><p>Ida Brick runs the Dunmore Geese. Last season they won two games. She has a glass of water for you, and seven questions.</p></header><p class="note">A strong answer counts 2 points, a fair one 1. With ${PASS} of ${FULL} you get the job. The questions change when you come back.</p><h2 class="iv-h">${have.length ? "Which chair do you want now?" : "Which chair do you want?"}</h2><div class="chairs2" role="group" aria-label="Which job">${card("off", "You call the plays when we have the ball.")}${card("def", "You call the answer when they have it.")}</div>${have.length ? '<div class="st-actions"><a class="st-btn glass" href="#contract">Your contract</a></div>' : ""}</div></div>`, "page-room wide");
-  $$("[data-side]").forEach(b => b.onclick = () => { begin(b.dataset.side); scrollTo(0, 0); });
+  $$("[data-side]").forEach(b => b.onclick = () => { begin(b.dataset.side); seat(); });
 }
 
 /* ---------- the contract ---------- */

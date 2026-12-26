@@ -2,7 +2,7 @@
    Layout: frosted bar, one hero or one lit room per page in the subject's colours, chalked plays on tilted grass as the bright objects. */
 :root{--accent:#17804a;--accent-2:#a71930;--miss:color-mix(in oklab, var(--live) 26%, transparent)}
 *{box-sizing:border-box}
-html{scroll-padding-top:84px}
+html{scroll-padding:84px 0 16px}
 @media (max-width:760px){html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 body{margin:0;min-height:100vh;overflow-x:clip}
 a{color:inherit}
@@ -12,6 +12,8 @@ a{color:inherit}
 /* the base sheet resets the type of every button; these keep the type their component asks for */
 .st button.st-btn{font-weight:700;font-size:16px}
 .st button.st-btn.small{font-size:13px}
+/* the base sheet makes a button pale when it is switched off, and dark text on a pale white button can hardly be read. It turns to glass instead */
+.st .st-btn.primary:disabled{opacity:1;background:var(--fill-2);color:var(--fg2)}.st .st-btn.glass:disabled{opacity:.6}
 .inner{max-width:1160px;margin-inline:auto;width:100%;min-width:0}
 .stack{display:grid;gap:var(--space-5);min-width:0;grid-template-columns:minmax(0,1fr)}
 .pair > .stack{align-content:start}.stack.tight{gap:16px}.stack.loose{gap:var(--space-7)}
@@ -24,8 +26,8 @@ a{color:inherit}
 .pbar i{display:block;height:100%;border-radius:9px;background:#fff}
 .st-pill.miss{background:var(--miss);color:color-mix(in oklab, var(--live) 45%, var(--fg))}
 @media (prefers-reduced-motion: reduce){.st *,.st *::before,.st *::after{animation-delay:0s!important;transition-property:none!important}}
-.skip{position:fixed;left:14px;top:-80px;z-index:90;padding:12px 18px;border:0;border-radius:999px;background:#fff;color:#0b0c10;font:600 15px/1 var(--font-sans)}.skip:focus{top:12px}
-.bar .st-brand span{color:#8c919c}
+.st .skip{position:fixed;left:14px;top:-80px;z-index:90;padding:12px 18px;border:0;border-radius:999px;background:#fff;color:#0b0c10;font:600 15px/1 var(--font-sans)}.st .skip:focus{top:12px}
+.bar .st-brand span{color:#8c919c}:root[data-theme="light"] .bar .st-brand span{color:var(--fg3)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #toast{position:fixed;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:90;display:grid;place-items:center;pointer-events:none}
 
@@ -229,6 +231,9 @@ a.courserow:hover{transform:translateY(-4px)}
 .st-room.narrow .inner{max-width:760px}
 .art{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .roundbar{display:flex;justify-content:space-between;align-items:center}
+/* where a new question stops (UI.onto): one that is a little too tall may lose its margin and its heading under the bar at the top, but not its picture */
+.slot>section,.round>section,.iv>section{scroll-margin:-18px 0 -10px}#check>section{scroll-margin:-76px 0 -10px}
+@media (min-width:761px){.iv>section{scroll-margin:-36px 0 -24px}}
 /* a question: the picture and the text, then the answers. On a wide screen they stand side by side, so that nobody has to scroll */
 .qa-l,.qa-r{display:contents}
 .round .fd-pic{width:100%;margin-inline:auto}
@@ -254,8 +259,7 @@ a.courserow:hover{transform:translateY(-4px)}
 .st-verdict b{flex:none}.st-verdict span b{font-size:inherit;font-stretch:inherit;font-weight:700;letter-spacing:inherit;line-height:inherit;color:var(--fg)}
 
 /* ---------- practice table ---------- */
-.play-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:var(--space-5);align-items:start;scroll-margin-top:84px}
-#drill{scroll-margin-top:84px}
+.play-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:var(--space-5);align-items:start}
 @media (max-width:960px){.play-grid{grid-template-columns:minmax(0,1fr)}}
 .st-now{padding:16px 22px;grid-template-columns:minmax(0,1fr) auto}
 .st-now .st-mark{--s:58px;--accent:var(--felt)}

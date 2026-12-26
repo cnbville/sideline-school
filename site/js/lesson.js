@@ -1,7 +1,7 @@
 /* Turns course data into lesson pages: content blocks, pictures of the field, decisions and the end-of-lesson check. */
 (function () {
 "use strict";
-const { $, $$, esc, md, score, gradePill, nameAnswers } = window.UI;
+const { $, $$, esc, md, score, gradePill, nameAnswers, onto, goOn } = window.UI;
 
 const cap = c => c ? `<p class="note">${md(c)}</p>` : "";
 const TONE = { tip: ["good", "Tip"], warn: ["gold", "Common mistake"], rule: ["", "Remember"], example: ["", "Example"] };
@@ -111,7 +111,7 @@ function quiz(el, q, opts) {
     $$("[data-i]", el).forEach(x => { x.disabled = true; x.classList.add(+x.dataset.i === q.answer ? "right" : x === b ? "wrong" : "rest"); });
     $(".after", el).innerHTML = `<div class="feedback"><p><b>${ok ? "Right." : "Not quite."}</b> ${md(q.why)}</p></div>${opts.next ? `<div class="st-actions"><button type="button" class="st-btn primary" data-next>${opts.nextLabel || "Next"}</button></div>` : ""}`;
     if (opts.done) opts.done(ok);
-    if (opts.next) { const n = $("[data-next]", el); n.onclick = opts.next; n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" }); }
+    if (opts.next) goOn(el, opts.next);
   });
 }
 
@@ -131,7 +131,7 @@ function spot(el, s, opts) {
     $(".after", el).innerHTML = `<div class="feedback verdicts">${order.map(k => `<div class="${k === i ? "yours" : ""}">${gradePill(s.options[k].grade)}<p><b>${esc(s.options[k].label)}${k === i ? " (your choice)" : ""}.</b> ${md(s.options[k].why)}</p></div>`).join("")}</div>${opts.next ? `<div class="st-actions"><button type="button" class="st-btn primary" data-next>${opts.nextLabel || "Next"}</button></div>` : ""}`;
     window.Store.spot(s.id, g); if (g === "mistake") window.Store.missed("spot:" + s.id);
     if (opts.done) opts.done(g);
-    if (opts.next) { const n = $("[data-next]", el); n.onclick = opts.next; n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" }); }
+    if (opts.next) goOn(el, opts.next);
   });
 }
 
@@ -139,7 +139,7 @@ function spot(el, s, opts) {
 function check(el, lesson, onDone) {
   const Q = lesson.check; let i = 0, right = 0; const marks = [], missed = [];
   const dots = () => `<span class="marks" aria-hidden="true">${Q.map((_, k) => `<i class="${k < marks.length ? (marks[k] ? "y" : "n") : k === i ? "on" : ""}"></i>`).join("")}</span>`;
-  const show = () => quiz(el, Q[i], { head: `<h2>Lesson check <small>Question ${i + 1} of ${Q.length}</small></h2>${dots()}`, nextLabel: i + 1 < Q.length ? "Next question" : "See my result", done: ok => { marks.push(ok); if (ok) right++; else { missed.push(`Question ${i + 1}: ${Q[i].q}`); window.Store.missed(lesson.id + ":" + i); } const m = $(".marks", el); if (m) m.outerHTML = dots(); }, next: () => { i++; if (i < Q.length) { show(); const f = $("[data-i]", el); if (f) f.focus({ preventScroll: true }); } else onDone(Math.round(right / Q.length * 100), right, Q.length, missed); } });
+  const show = () => quiz(el, Q[i], { head: `<h2>Lesson check <small>Question ${i + 1} of ${Q.length}</small></h2>${dots()}`, nextLabel: i + 1 < Q.length ? "Next question" : "See my result", done: ok => { marks.push(ok); if (ok) right++; else { missed.push(`Question ${i + 1}: ${Q[i].q}`); window.Store.missed(lesson.id + ":" + i); } const m = $(".marks", el); if (m) m.outerHTML = dots(); }, next: () => { i++; if (i < Q.length) { show(); const f = $("[data-i]", el); if (f) f.focus({ preventScroll: true }); onto(el.parentElement); } else onDone(Math.round(right / Q.length * 100), right, Q.length, missed); } });
   show();
 }
 // a word of the list as a button that explains it, or nothing when the list does not have it

@@ -61,7 +61,7 @@ const toastLater = msg => { if ($("#toast").firstChild) setTimeout(() => toastLa
 const say = text => { const el = $("#say"); el.textContent = ""; setTimeout(() => { el.textContent = String(text).replace(/\*\*/g, ""); }, 80); };
 // the answers are a group named after the picture and the question, so both are read on the way in
 let partId = 0;
-const nameAnswers = el => { const o = $(".opts", el); o.setAttribute("role", "group"); o.setAttribute("aria-labelledby", $$(":scope > :is(.art,.spot-top,.sb,.q)", el).map(x => x.id = "part-" + ++partId).join(" ")); };
+const nameAnswers = el => { const o = $(".opts", el); o.setAttribute("role", "group"); o.setAttribute("aria-labelledby", $$(":scope > :is(.art,.spot-top,.sb,.q)", el).map(x => x.id = x.id || "part-" + ++partId).join(" ")); };
 /* ---------- the meaning of a word, next to the word ---------- */
 let tip = null;
 function closeTip(focus) { if (!tip) return; const t = tip; tip = null; t.el.remove(); t.at.removeAttribute("aria-expanded"); t.gone.disconnect(); document.removeEventListener("pointerdown", t.out, true); document.removeEventListener("keydown", t.key, true); if (focus) t.at.focus({ preventScroll: true }); }
@@ -128,5 +128,11 @@ const calm = (key, f) => { if (!pressing) return f(); waiting.set(key, f); if (!
 const freed = () => { pressing = false; if (waiting.size) setTimeout(flush); };
 window.addEventListener("pointerdown", () => { pressing = true; }, true); for (const t of ["pointerup", "pointercancel"]) window.addEventListener(t, freed, true);
 window.addEventListener("blur", freed); window.addEventListener("pointermove", e => { if (pressing && !e.buttons) freed(); }, true);
-window.UI = { calm, goOnline, stayOn, $, $$, esc, md, pct, num, plural, capital, score, clockText, spotText, downText, ORD, art: (id, cls) => F.art(id, cls), icon, toast, toastLater, say, nameAnswers, meter, gradePill, meaning, closeTip, setFace };
+// something new comes onto the screen now, and once more when its words have got their meanings: they can need another line
+const see = f => { f(); requestAnimationFrame(f); };
+// a new question: its frame under the bar at the top, and then the question with all its answers. One that is too tall begins under the bar
+const onto = root => see(() => { root.scrollIntoView({ block: "start" }); const q = $(".slot > section, .round > section", root) || $(":scope > section", root); if (q) q.scrollIntoView({ block: "nearest" }); });
+// the button that goes on: it has the keyboard, and it is there
+const goOn = (el, f) => { const n = $("[data-next]", el); n.onclick = f; n.focus({ preventScroll: true }); see(() => n.scrollIntoView({ block: "nearest" })); };
+window.UI = { onto, goOn, calm, goOnline, stayOn, $, $$, esc, md, pct, num, plural, capital, score, clockText, spotText, downText, ORD, art: (id, cls) => F.art(id, cls), icon, toast, toastLater, say, nameAnswers, meter, gradePill, meaning, closeTip, setFace };
 })();

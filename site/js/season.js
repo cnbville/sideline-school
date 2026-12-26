@@ -2,7 +2,7 @@
    with its questions, the practice plan, the game (games.js, kind "season") and Monday. The league itself is in league.js, Ida's lines in content/season.js. */
 (function () {
 "use strict";
-const { $, $$, esc, md, plural, icon, ORD, clockText, toast } = window.UI, E = window.SeasonEngine, PL = window.Plays, G = window.Game, F = window.Field, Co = window.Coach, Sn = window.Snaps, St = window.Store, Gm = window.Games, B = window.School.season;
+const { $, $$, esc, md, plural, icon, ORD, clockText, toast, goOn } = window.UI, E = window.SeasonEngine, PL = window.Plays, G = window.Game, F = window.Field, Co = window.Coach, Sn = window.Snaps, St = window.Store, Gm = window.Games, B = window.School.season;
 const pages = window.PAGES = window.PAGES || [], pg = () => window.Page, US = E.US, pct = x => Math.round(x * 100) + "%", cap = t => t.charAt(0).toUpperCase() + t.slice(1), low = t => t.charAt(0).toLowerCase() + t.slice(1);
 const COLOR = ["#c2571a", "#1d3f66"], cur = () => St.season.v.cur, short = id => E.nameOf(id).split(" ").pop();
 let mine = 0; const put = f => { mine = 1; St.season.change(v => { if (v.cur) { f(v.cur, v); if (v.cur) v.cur.at = Date.now(); } else f(null, v); }); mine = 0; };
@@ -66,8 +66,10 @@ const picOf = id => F.thumb(PL.play(id) ? id : "def:" + id), optCard = (id, i) =
 function report(S) {
   const L = quizOf(S), k = S.quiz.length, side = L[Math.min(k, L.length - 1)].side; pg().view.innerHTML = pg().room(`${head(S)}${ida(S.w < E.WEEKS ? S.w ? B.week[S.w] : B.week[0] : B.play[S.w])}
     <div class="sea-two"><section class="st-glass st-panel" id="sea-film"><h2>The scouting report <small>four games of the ${esc(short(E.foe(S)))}</small></h2>${tables(S, side, true)}</section><section class="st-glass st-panel sea-q" id="sea-q"></section></div>${below(S)}`, "page-room sea-room");
-  const turn = bindTables($("#sea-film")); ask(S, turn);
+  const turn = bindTables($("#sea-film")); ask(S, turn); follow($("#sea-q"));
 }
+// the card beside the film stays in sight while somebody scrolls. One that is taller than the window goes up a little, so that its button can be reached
+const fit = el => { el.style.top = `${Math.min(82, innerHeight - el.offsetHeight - 16)}px`; }, follow = el => new ResizeObserver(() => fit(el)).observe(el);
 function ask(S, turn) {
   const el = $("#sea-q"), L = quizOf(S), k = S.quiz.length, mark = (row, cls, side) => { $$("#sea-film tr").forEach(r => r.classList.remove("now", "hot")); if (row) $$(`#sea-film [data-tab-of="${side}"] tr[data-row="${row}"]`).forEach(r => r.classList.add(cls)); }; if (!el) return;
   if (k >= L.length) {
@@ -79,7 +81,7 @@ function ask(S, turn) {
   $$("[data-i]", el).forEach(b => b.onclick = () => {
     const i = +b.dataset.i, ok = i === q.answer; $$("[data-i]", el).forEach(x => { x.disabled = true; x.classList.add(+x.dataset.i === q.answer ? "right" : x === b ? "wrong" : "rest"); }); put(c => { c.quiz.push(ok ? 1 : 0); }); if (ok) St.addXp(3); if (q.kind === "tell") mark(q.row, "hot", q.side);
     $(".after", el).innerHTML = `<div class="feedback"><p><b>${ok ? "Right." : `Not quite.${q.plays ? ` ${esc(q.options[q.answer])}.` : ""}`}</b> ${md(q.why)}</p></div><div class="st-actions"><button type="button" class="st-btn primary" data-next>${k + 1 < L.length ? "Next question" : "Close the report"}</button></div>`;
-    const n = $("[data-next]", el); n.onclick = () => { ask(cur(), turn); el.scrollIntoView({ block: "nearest" }); }; n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" });
+    fit(el); goOn(el, () => { ask(cur(), turn); fit(el); el.scrollIntoView({ block: "nearest" }); });
   });
 }
 
@@ -97,7 +99,7 @@ function practice(S) {
     el.innerHTML = `<h2>This week's practice</h2><ol class="sea-slots">${n.o ? slot(pick.o, n.o, "Play") : ""}${n.d ? slot(pick.d, n.d, "Defense") : ""}</ol><p class="note">What you practice works a little better in the game. Choose what fits the report, and what you will really call.</p><div class="st-actions"><button type="button" class="st-btn primary" id="sea-lock" ${left ? "disabled" : ""}>${left ? `${left} to go` : "That is the plan"}</button></div>`;
     $$("[data-out]", el).forEach(b => b.onclick = () => toggle(b.dataset.out)); $("#sea-lock").onclick = () => { put(c => { c.prac = [...pick.o, ...pick.d]; c.step = "game"; }); pick = null; redraw(); };
   };
-  $$(".sheet [data-tab]").forEach(b => b.onclick = () => { ptab = b.dataset.tab; cards(); }); cards(); slots();
+  $$(".sheet [data-tab]").forEach(b => b.onclick = () => { ptab = b.dataset.tab; cards(); }); cards(); slots(); follow($("#sea-plan"));
 }
 
 /* ---------- step 3: game day ---------- */
@@ -147,7 +149,7 @@ function tapeRoom(S) {
     if (at >= L.length) { el.innerHTML = `<h2>The film room</h2><p>You have been through the calls that cost the most. Every snap of the game is still there if you want to see it again.</p><div class="st-rows">${L.map(q => Gm.snapRow(q.y, `#snap-${q.y.no}`)).join("")}</div>`; return; }
     const q = L[at], s = q.y.s, off = q.y.me === "off"; el.innerHTML = `<h2>The film room <small>${at + 1} of ${L.length}</small></h2>${window.UI.score({ ...s, side: off ? "" : "def" })}<p class="q" id="tape-ask">You called <b>${esc(Co.nameOf(q.mine))}</b>. ${off ? q.y.d ? `They were in ${esc(PL.DEF[q.y.d].name)}.` : "" : `They ran ${esc(Co.nameOf(q.y.o))}.`} Knowing only the down and their habits: what would the coach call here?</p><div class="opts three sea-opts" role="group" aria-labelledby="tape-ask">${q.options.map(callCard).join("")}</div><div class="after" aria-live="polite"></div>`;
     $$("[data-i]", el).forEach(b => b.onclick = () => { const v = q.options[+b.dataset.i], ok = v === q.best; $$("[data-i]", el).forEach(x => { x.disabled = true; const o = q.options[+x.dataset.i]; x.classList.add(o === q.best ? "right" : x === b ? "wrong" : "rest"); }); if (ok) St.addXp(3); put(c => { c.seen = at + 1; }); at++;
-      $(".after", el).innerHTML = `<div class="feedback"><p><b>${ok ? "Right." : `The coach likes ${esc(Co.nameOf(q.best))}.`}</b> ${esc((q.y.l || []).slice(1).join(" "))}</p></div><div class="st-actions"><button type="button" class="st-btn primary" data-next>${at < L.length ? "Next snap" : "Done"}</button><a class="st-btn glass" href="#snap-${q.y.no}">Watch the snap</a></div>`; const n = $("[data-next]", el); n.onclick = () => { show(); el.scrollIntoView({ block: "nearest" }); }; n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" }); });
+      $(".after", el).innerHTML = `<div class="feedback"><p><b>${ok ? "Right." : `The coach likes ${esc(Co.nameOf(q.best))}.`}</b> ${esc((q.y.l || []).slice(1).join(" "))}</p></div><div class="st-actions"><button type="button" class="st-btn primary" data-next>${at < L.length ? "Next snap" : "Done"}</button><a class="st-btn glass" href="#snap-${q.y.no}">Watch the snap</a></div>`; goOn(el, () => { show(); el.scrollIntoView({ block: "nearest" }); }); });
   }; show();
 }
 
