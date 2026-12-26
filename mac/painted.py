@@ -108,7 +108,7 @@ def main():
             quiet = time.time()
             while 'page: done' not in a.said():
                 time.sleep(.03); said = a.said(); stop = standing(said)
-                if not where and 'page: mark ' in said: print('the engine is ' + said.split('page: engine ')[1].split('\n')[0]); where = X, Y, Z = place(int(said.split('page: mark ')[1].split('\n')[0])); print(f'the page begins at {X}, {Y}, and one of its pixels is {Z:.2f} on the screen', flush=True)
+                if not where and 'page: mark ' in said: print('the engine is ' + said.split('page: engine ')[1].split('\n')[0]); [print('  process ' + x.strip()[:260]) for x in subprocess.run(['ps', '-axo', 'pid,args'], capture_output=True, text=True).stdout.split('\n') if 'com.apple.WebKit.' in x]; [print('  loaded ' + x.split()[-1]) for p in a.pids() for x in subprocess.run(['lsof', '-p', str(p)], capture_output=True, text=True).stdout.split('\n') if 'WebKit.framework' in x or 'WebCore' in x]; where = X, Y, Z = place(int(said.split('page: mark ')[1].split('\n')[0])); print(f'the page begins at {X}, {Y}, and one of its pixels is {Z:.2f} on the screen', flush=True)
                 if time.time() - quiet > 60: bad.append('the walk stopped'); break
                 if not stop or stop == last: continue
                 last = stop; quiet = time.time(); im = picture()

@@ -4,18 +4,29 @@ on:
     branches: ['old/**']
 permissions:
   contents: read
+concurrency:
+  group: old-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   mac:
-    name: The app in the engine of Safari 18.2
+    name: The app of 1.6.13 in four older engines
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 18
     env:
-      PAGES: home,play,drill-coverage,lesson-zero-goal,class,season
-      LOOK: home-0,play-0,drill-coverage-0,lesson-zero-goal-0,lesson-zero-goal-1,class-0,season-0
+      PAGES: drill-coverage,lesson-zero-goal
+      LOOK: drill-coverage-0,lesson-zero-goal-0,lesson-zero-goal-1
     steps:
       - uses: actions/checkout@v6
-      - run: sw_vers; python3 -m pip install -q --break-system-packages pillow numpy && npx -y playwright@1.49.1 install webkit && ls ~/Library/Caches/ms-playwright && echo "ENGINE=$(ls -d ~/Library/Caches/ms-playwright/webkit-*)" >> "$GITHUB_ENV"
-      - run: ls "$ENGINE"; python3 mac/build.py && (python3 mac/painted.py 1/1 "$PAGES" || true); mv out/pictures out/before
-      - run: cat mac/after.css >> site/school.css; python3 mac/build.py && (python3 mac/painted.py 1/1 "$PAGES" || true)
+      - run: sw_vers; python3 -m pip install -q --break-system-packages pillow numpy && python3 mac/build.py
+      - run: |
+          for v in 1.45.3 1.47.2 1.48.2 1.49.1 1.50.1; do
+            echo "==== playwright $v"; export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/$v"
+            npx -y playwright@$v install webkit 2>&1 | grep -v "|" | tail -3 || true
+            if ! ls "$PLAYWRIGHT_BROWSERS_PATH" 2> /dev/null | grep -q webkit; then PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=mac14-arm64 npx -y playwright@$v install webkit 2>&1 | grep -v "|" | tail -3 || true; fi
+            engine="$(ls -d "$PLAYWRIGHT_BROWSERS_PATH"/webkit* | head -1)"; ls "$engine" | tr '\n' ' '; echo
+            defaults read "$engine/WebKit.framework/Resources/Info" CFBundleVersion || true
+            ENGINE="$engine" python3 mac/painted.py 1/1 "$PAGES" || true
+            mv out/pictures "out/$v" || true
+          done
       - if: always()
-        run: for d in before pictures; do for f in out/$d/*; do echo "PICTURE $d-$(basename "$f")"; base64 -i "$f" | tr -d '\n' | fold -w 2000; echo; echo "END"; done; done
+        run: for d in out/1.*; do for f in $d/look*; do echo "PICTURE $(basename $d)-$(basename "$f")"; base64 -i "$f" | tr -d '\n' | fold -w 2000; echo; echo "END"; done; done
