@@ -14,6 +14,11 @@ a{color:inherit}
 .st button.st-btn.small{font-size:13px}
 /* the base sheet makes a button pale when it is switched off, and dark text on a pale white button can hardly be read. It turns to glass instead */
 .st .st-btn.primary:disabled{opacity:1;background:var(--fill-2);color:var(--fg2)}.st .st-btn.glass:disabled{opacity:.6}
+/* The base sheet lets a button grow under the mouse. A Mac then enlarges the finished picture of it: the text turns soft and jumps by a pixel. So the text stands still, and only the white surface grows.
+   It is no box-shadow, because a Mac leaves a thin grey line between a button and its shadow */
+.st .st-btn{transition:background .18s}.st .st-btn:is(:hover,:active){transform:none}
+.st .st-btn.primary{position:relative;isolation:isolate}.st .st-btn.primary:not(:disabled)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:inherit;transition:inset .18s}
+.st .st-btn.primary:hover:not(:active)::before{inset:-2px}.st .st-btn.primary:active:not(:disabled){background:color-mix(in oklab, var(--fg) 88%, var(--on-fg))}
 .inner{max-width:1160px;margin-inline:auto;width:100%;min-width:0}
 .stack{display:grid;gap:var(--space-5);min-width:0;grid-template-columns:minmax(0,1fr)}
 .pair > .stack{align-content:start}.stack.tight{gap:16px}.stack.loose{gap:var(--space-7)}
@@ -95,7 +100,7 @@ html.mac .lesson-side{top:calc(86px + var(--strip))}
 .st-ranked > .st-outline{margin-right:-14px}
 .drillcard{position:relative;display:grid;align-content:end;width:236px;aspect-ratio:4/3;border-radius:var(--radius-lg);overflow:hidden;background:linear-gradient(165deg, var(--accent), color-mix(in oklab, var(--accent) 34%, #000) 85%);box-shadow:var(--shadow-card);transition:transform .35s var(--ease)}
 .st a.drillcard{color:#fff}
-.drillcard:hover{transform:scale(1.03)}
+.drillcard:hover{transform:translateY(-4px)}
 
 .drillcard .dc-text{position:relative;display:grid;gap:3px;padding:22px 16px 15px;background:linear-gradient(transparent, rgba(0,0,0,.72) 60%)}
 

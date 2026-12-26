@@ -89,8 +89,8 @@ figure > div > .st-label{letter-spacing:.02em;text-transform:none;font-size:14px
 .sheet .st-chips button{font-size:14px;padding:6px 14px;min-height:36px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill, minmax(118px, 1fr));gap:9px}
 .pgrid.small{grid-template-columns:repeat(auto-fill, minmax(96px, 1fr));gap:7px;max-height:212px;overflow-y:auto;padding:2px}
-.pcard{display:grid;gap:6px;align-content:start;justify-items:stretch;padding:7px 7px 9px;border:0;border-radius:14px;background:var(--fill-1);text-align:center;transition:background .18s,transform .18s,box-shadow .18s;min-width:0}
-.st button.pcard{color:var(--fg);font-size:13.500px;line-height:1.2}.pcard:hover,.pcard:focus-visible{background:var(--fill-3)}.pcard:active{transform:scale(.98)}
+.pcard{display:grid;gap:6px;align-content:start;justify-items:stretch;padding:7px 7px 9px;border:0;border-radius:14px;background:var(--fill-1);text-align:center;transition:background .18s,box-shadow .18s;min-width:0}
+.st button.pcard{color:var(--fg);font-size:13.500px;line-height:1.2}.pcard:hover,.pcard:focus-visible{background:var(--fill-3)}.pcard:active{background:var(--fill-2)}
 .pcard .tb{aspect-ratio:1.656;border-radius:9px;background:linear-gradient(180deg, #1a7446, #125535)}.pcard b{font-weight:700;text-wrap:balance}
 .pcard small{margin-top:-3px;font-size:12px;line-height:1.25;color:var(--fg2);text-wrap:balance}
 .pcard.tipped{box-shadow:inset 0 0 0 2px var(--gold)}

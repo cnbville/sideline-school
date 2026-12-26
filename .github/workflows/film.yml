@@ -1,0 +1,24 @@
+name: Film
+
+# Buttons of the app on a real Mac with normal movement, while the pointer comes, presses and goes (mac/film.py). It runs by hand, or for a branch film/...
+# With mac/before.css on that branch every button is filmed twice, first with those rules added. The films are in the log: gh api repos/OWNER/REPOSITORY/actions/jobs/JOB/logs | python3 tools/pictures.py FOLDER && python3 tools/reel.py films.png FOLDER/film-*.mov
+on:
+  push:
+    branches: ['film/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: Films
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 mac/build.py && python3 -m pip install -q --break-system-packages pillow numpy
+      - run: if [ -f mac/before.css ]; then export BEFORE=mac/before.css; fi; python3 mac/film.py
+      - name: Films, for tools/pictures.py
+        if: always()
+        run: for f in out/pictures/*.mov; do echo "PICTURE $(basename "$f")"; base64 -i "$f" | tr -d '\n' | fold -w 2000; echo; echo "END"; done

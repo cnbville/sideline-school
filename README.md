@@ -32,7 +32,7 @@ Every push to `main` becomes a new version. GitHub tests it, builds it, tries it
 | `content/` | The lessons as text, one file per course, plus words, number tables, films and the interview |
 | `tools/` | Format description, build step, tests, and in `data/` the scripts that computed the numbers from NFL play data |
 | `mac/` | The Mac app, which updates itself |
-| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`), every page of the app as it is painted on the screen (`painted.yml`), and after a release an installed app that has to pick it up by itself (`arrives.yml`) |
+| `.github/workflows/` | What GitHub does with a push: test, build, try on Macs, release (`release.yml`), more kinds of Mac (`macs.yml`), every page in the real Safari (`safari.yml`), every page of the app as it is painted on the screen (`painted.yml`), films of buttons under the real pointer (`film.yml`), and after a release an installed app that has to pick it up by itself (`arrives.yml`) |
 
 ## What is where in `site/js/`
 
@@ -123,9 +123,10 @@ node tools/t/desk.js                   # installing as an app, with a stand-in f
 node tools/t/webkit.js site out/safari 1280x900 [learn,draw,two,files,voice,pages]   # on a Mac, in the real Safari. On Linux: xvfb-run -a in front (needs webkit2gtk-driver)
 python3 mac/build.py && python3 mac/test.py   # on a Mac: build the app and try it. Your own progress is left alone
 python3 mac/build.py && python3 mac/painted.py   # on a Mac: every page of the app, and whether each text is really painted
+python3 mac/build.py && python3 mac/film.py   # on a Mac: films of single buttons while the pointer comes, presses and goes (no test, somebody has to look)
 ```
 
-GitHub runs the last three on its Macs, the second one with macOS 15 and 26, Apple silicon and Intel. `tools/pages.js` is the list of pages for the tests that open them all.
+GitHub runs the last four on its Macs: Safari and the pages after a change, the app with macOS 15 and 26, Apple silicon and Intel, and the films for a branch `film/...` or by hand. Its Macs are set to "Reduce motion", so the last two take that answer away from the school: most people see it move. `tools/pages.js` is the list of pages for the tests that open them all.
 
 Not tried at all: an iPhone, a real screen reader, real answers from Claude, the real voice of the online school, and several real accounts in one class.
 
