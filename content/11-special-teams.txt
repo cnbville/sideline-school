@@ -23,7 +23,7 @@ A single punt moves the chances less than a long pass. But there are many of the
 B: How much one play changes the expected points, on average | points | Pass=0.96;up or down | Field goal=0.76 | Run=0.56 | Punt=0.48 | Kickoff=0.21
 cap: Computed from NFL games, 2025 and 2026.
 Ten yards of field are worth about **half a point**. First and ten on your own 25 is worth a bit over one point, on your own 35 one and a half. Now compare the best and the worst punting teams: 43.7 yards after the runback against 38.8.
-X: Points per game = 3.6 * 4.9 / 10 * 0.5 :: 3.6 punts a game ;; 4.9 yards better each time ;; half a point for every ten yards ;; nearly a point a game, from one unit
+X: Points per game = 3.6 × 4.9 ÷ 10 × 0.5 :: 3.6 punts a game ;; 4.9 yards better each time ;; half a point for every ten yards ;; nearly a point a game, from one unit
 Six units, a little better each: that is a field goal every Sunday. Coaches call these **hidden yards**, because no headline ever mentions them.
 W: field-position
 H: Who are these men?
@@ -181,7 +181,7 @@ B: What happens to punts | % | Returned=41 | Fair catch=31 | Downed by the kicki
 cap: Computed from NFL games. Returned: 2021 to 2026. The others: 2026. Rounded, so they do not add up to 100.
 H: Is running worth it?
 Returns bring 9.9 yards on average, but the middle one is 9. One in 11 goes for 20 yards or more, one in 131 for a touchdown. And in 100 returns the ball is lost almost three times.
-X: What 100 returns bring = 100*9.9*0.05-2.8*4.1 :: 100 returns of 9.9 yards at 0.05 points a yard ;; minus 2.8 lost balls at 4.1 points each ;; about 38 points for 100 returns
+X: What 100 returns bring = 100 × 9.9 × 0.05 − 2.8 × 4.1 :: 100 returns of 9.9 yards at 0.05 points a yard ;; minus 2.8 lost balls at 4.1 points each ;; about 38 points for 100 returns
 So a normal return is worth a third of a point. A lost ball costs four. That is why a safe catcher plays before a fast one.
 H: The dropped ball
 A returner who touches the ball and never has it under control has **muffed** it. The kicking team may take it, but may not run with it. If he had it and loses it, it is a **fumble**, and they may run with it into the end zone.
@@ -350,7 +350,7 @@ Answers, and fast ones: "The wind is with us. From here he is good from the 45, 
 Your own call sheet has six short lists: for each unit two or three calls, what triggers them, and who comes in.
 H: The Monday number
 Add it all up: net punting, starts after kickoffs, returns, blocks, penalties and missed kicks. Turn it into points with one rule: ten yards are half a point.
-X: Hidden points = (4 * 3 + 5 * 2 + 6) / 10 * 0.5 :: 4 punts, each 3 yards better than normal ;; 5 kickoffs, each 2 yards better ;; 6 yards more on returns ;; a point and a half, and nobody on TV said a word
+X: Hidden points = (4 × 3 + 5 × 2 + 6) ÷ 10 × 0.5 :: 4 punts, each 3 yards better than normal ;; 5 kickoffs, each 2 yards better ;; 6 yards more on returns ;; a point and a half, and nobody on TV said a word
 Q: Your third safety plays on four units. He gets hurt in the first quarter. What is your problem? | None, he is a backup | *You need a new man on four units at once | You must take a starter out of the game :: That is why coordinators keep a chain for every core player.
 C: What is the most common mistake on special teams? | A wrong block | *The wrong number of men on the field | A bad kick :: Eleven. Count them.
 C: What do you plan for first? | A new trick | *Their best man on each unit | The weather in two weeks :: One gunner or one returner decides most games between two units.

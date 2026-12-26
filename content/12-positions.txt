@@ -78,7 +78,7 @@ H: The pocket
 Edge rushers run a circle around the tackles. The deeper he stands, the shorter their way. So he moves up, not back: two hands on the ball, small steps, eyes down the field. The guards keep that spot free for him.
 Leaving the pocket is a last resort. From inside it 67% of the passes are caught, outside 51%.
 And sacks belong to him too. Charting blames 31% of all sacks on the quarterback: he held the ball or ran into it.
-X: Sacks saved = 40 * 0.31 :: 40 sacks in a season ;; 31% of them are his ;; about 12 that no lineman could have stopped
+X: Sacks saved = 40 × 0.31 :: 40 sacks in a season ;; 31% of them are his ;; about 12 that no lineman could have stopped
 H: Grade the throw, not the catch
 Coaches grade every pass before they look at the result. Three questions:
 1. Right man? :: Given the coverage, was this the throw the play wants?

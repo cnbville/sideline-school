@@ -62,7 +62,7 @@ function parse(text, file) {
     else if ((m = L.match(/^W: (\S+)\s*(.*)/))) B().push({ t: "widget", id: m[1], ...(m[2] ? js(m[2]) : {}) });
     else if ((m = L.match(/^B: (.*)/))) { const p = bar(m[1]), b = { t: "bars", title: p[0], unit: p[1] || "", rows: [] }; p.slice(2).forEach(x => { const k = x.lastIndexOf("="); const [v, n] = cut(x.slice(k + 1), ";"); b.rows.push({ label: x.slice(0, k).trim(), v: +v, ...(n ? { note: n } : {}) }); if (!isFinite(+v)) bad("bar value " + x); }); B().push(b); }
     else if ((m = L.match(/^SIT: (.*)/))) { const [a, c1] = cut(m[1], "::"); B().push({ t: "score", sit: sit(a), ...(c1 ? { caption: c1 } : {}) }); }
-    else if ((m = L.match(/^X: (.*)/))) { const [a, b] = cut(m[1], "::"), [name, expr] = cut(a, "="); B().push({ t: "formula", name, expr, lines: b.split(";;").map(x => x.trim()).filter(Boolean) }); }
+    else if ((m = L.match(/^X: (.*)/))) { const [a, b] = cut(m[1], "::"), [name, expr] = cut(a, "="); if (/[\d)] ?\*(?!\*)| \/ |\d-\d.*[×÷]/.test(m[1])) bad("write ×, ÷ and − in a formula: " + m[1].slice(0, 60)); B().push({ t: "formula", name, expr, lines: b.split(";;").map(x => x.trim()).filter(Boolean) }); }
     else if ((m = L.match(/^Q: (.*)/))) B().push({ t: "quiz", ...quiz(m[1]) });
     else if ((m = L.match(/^C: (.*)/))) l.check.push(quiz(m[1]));
     else if ((m = L.match(/^SPOT: (.*)/))) { const [title, side] = bar(m[1]); const [s, k] = spotOf(lines, i + 1, { id: `${l.id}-in${B().filter(b => b.t === "spot").length + 1}`, title, side }); B().push({ t: "spot", ...s }); i = k - 1; }

@@ -31,7 +31,7 @@ After the lesson head every line is one block. An empty line does nothing.
 | `W: widget-id {options}` | A small tool. The ids are in `site/js/widgets*.js`, some options below |
 | `B: Title \| unit \| label=value;note \| ...` | A bar chart, then `cap: source` |
 | `SIT: ... :: caption` | A scoreboard (see below) |
-| `X: name = expression :: line ;; line` | A formula, worked out line by line |
+| `X: name = expression :: line ;; line` | A formula, worked out line by line. Write ×, ÷ and −, with a space on both sides |
 | `Q: question \| wrong \| *right \| wrong :: why` | A question inside the lesson. A `[sit]` or `{field}` may stand before the question |
 | `C: ...` | The same for the check at the end, 3 to 6 per lesson. The exam draws from these |
 | `S: id \| Title \| off \| difficulty` | A graded decision of the course (`off`, `def` or `head`) |

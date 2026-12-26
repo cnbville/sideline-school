@@ -66,7 +66,7 @@ H: What is so good about it?
 That last point changed football. Lombardi called it **running to daylight**: the defender chooses, and the runner goes where he is not. Every zone run of today works like that.
 H: Answers inside one play
 Because they had one play, they had time to solve everything that could happen to it. The end crashes inside? The fullback has a rule for it. The linebacker runs over the top? The guard has a rule for that. The defense cheats to the sideline? The same start, and the halfback throws.
-X: Repeats per play in a week = 160 snaps in practice / plays in the plan :: 160 / 80 plays = 2 tries each ;; 160 / 20 plays = 8 tries each ;; the team with 20 plays has seen every problem before Sunday
+X: Repeats per play in a week = 160 snaps in practice ÷ plays in the plan :: 160 ÷ 80 plays = 2 tries each ;; 160 ÷ 20 plays = 8 tries each ;; the team with 20 plays has seen every problem before Sunday
 T(rule) Depth before width :: Three plays with five answers each beat fifteen plays with one answer. Write that on your own call sheet.
 Q: The defense knows the sweep is coming. Why can it still work? | It is a secret who gets the ball | *The runner reacts to what the defenders do, so there is no single right answer for them | The guards are faster than linebackers :: Take away the outside, and the hole is inside.
 C: What does "run to daylight" mean? | Run only in the afternoon | *The runner goes where the block opens a gap instead of to a fixed hole | Always run to the sideline :: The blocker lets the defender choose, and the runner makes him wrong.
