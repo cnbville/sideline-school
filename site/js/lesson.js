@@ -44,8 +44,9 @@ function link(text, g, soft) {
   x.onclick = () => { window.UI.meaning(x, g); if (x.closest("#w-band")) window.Watch.hold(); }; // a film waits meanwhile
   x.onmousedown = e => e.preventDefault(); return x; // the mouse does not take the keyboard away from the page: space still goes on with a film or a game
 }
-// a line never starts with the comma or the period after a word: it moves into the word, without the dots under it
-function hold(x) { const n = x.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,:;!?)]+/); if (!m) return; const i = document.createElement("i"); i.textContent = m[0]; n.data = n.data.slice(m[0].length); x.append(i); }
+// a line never starts with the comma or the period after a word: it moves into the word, without the dots under it. It has a tag of its own,
+// because many lists make a sign out of every <i> in them: in the play designer a green dot lay over the end of a sentence
+function hold(x) { const n = x.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,:;!?)]+/); if (!m) return; const i = document.createElement("gl-end"); i.textContent = m[0]; n.data = n.data.slice(m[0].length); x.append(i); }
 // links the first use of each known word in these passages; "seen" holds the words that need no link any more
 function softLinks(parts, seen, left, skip) {
   const keys = finder ? [] : [...glossary().keys()].filter(k => !EVERYDAY.has(k)); if (!finder && !keys.length) return;

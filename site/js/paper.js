@@ -22,11 +22,13 @@ async function page(draw, zoom) {
   try { await Promise.all([400, 600, 700, 800, 900].map(w => document.fonts.load(`${w} 20px Archivo`))); } catch (e) {}
   const c = document.createElement("canvas"); c.width = W * z; c.height = H * z; const x = c.getContext("2d", { willReadFrequently: true }); x.scale(z, z); x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.fillStyle = "#111"; x.textBaseline = "alphabetic"; await draw(x, W, H); return c;
 }
-const picture = c => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("no picture")), "image/png"));
+// the file of a picture. Not with toBlob: Chrome does that only when it has nothing else to do, and on a busy computer the file came seconds later
+function bytes(c, type, quality) { const t = atob(c.toDataURL(type, quality).split(",")[1] || ""), b = new Uint8Array(t.length); if (!t.length) throw new Error("no picture"); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b; }
+const picture = async c => new Blob([bytes(c, "image/png")], { type: "image/png" });
 // one picture on every page: the smallest PDF that every program opens. list: canvases, or functions that draw one, so that only one large canvas exists at a time
 async function pdf(list) {
   list = Array.isArray(list) ? list : [list]; const enc = new TextEncoder(), parts = [], at = [], jpgs = []; let n = 0;
-  for (const one of list) { const c = typeof one === "function" ? await page(one) : one; jpgs.push({ w: c.width, h: c.height, b: new Uint8Array(await (await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("no picture")), "image/jpeg", .93))).arrayBuffer()) }); if (typeof one === "function") c.width = c.height = 1; }
+  for (const one of list) { const c = typeof one === "function" ? await page(one) : one; jpgs.push({ w: c.width, h: c.height, b: bytes(c, "image/jpeg", .93) }); if (typeof one === "function") c.width = c.height = 1; }
   const put = b => { b = typeof b === "string" ? enc.encode(b) : b; parts.push(b); n += b.length; }, obj = (i, head, body) => { at[i] = n; put(`${i} 0 obj\n${head}\n`); if (body) { put("stream\n"); put(body); put("\nendstream\n"); } put("endobj\n"); };
   const draw = enc.encode("q 595.28 0 0 841.89 0 0 cm /Im0 Do Q"); put("%PDF-1.4\n"); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
   obj(1, "<< /Type /Catalog /Pages 2 0 R >>"); obj(2, `<< /Type /Pages /Kids [${jpgs.map((_, i) => `${3 + i * 3} 0 R`).join(" ")}] /Count ${jpgs.length} >>`);
