@@ -2,9 +2,8 @@
    Layout: a dark bar, one hero or one lit room per page in the subject's colours, chalked plays on tilted grass as the bright objects. */
 :root{--accent:#17804a;--accent-2:#a71930;--miss:color-mix(in oklab, var(--live) 26%, transparent)}
 *{box-sizing:border-box}
-/* Nothing here blurs what lies behind it. The web engine of the first Safari 18, which a Mac with macOS 15 has until its updates, paints a see-through white
-   surface with a blur solid white when it lies in another one with a blur (bugs.webkit.org 282581), and the light text on it is gone. That was every glass
-   button on a glass panel, on every page. The newer Macs at GitHub never showed it */
+/* Nothing here blurs what lies behind it. A Mac with macOS 15.2 painted every glass button on a glass panel solid white, and the light text on it was gone. It
+   fits bugs.webkit.org 282581: a blur inside another blur was taken for opaque until November 2024. GitHub's Macs never show it, not even with an engine of that time */
 *,*::before,*::after,::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 :root{--chrome:#0c0d11}:root[data-theme="light"]{--chrome:#fafafc}
 .st .st-poster .st-pill{background:rgba(0,0,0,.62)}.st .st-sheet{background:var(--raised)}
@@ -13,7 +12,7 @@ html{scroll-padding:84px 0 16px}
 body{margin:0;min-height:100vh;overflow-x:clip}
 a{color:inherit}
 .st h1:focus{outline:none}
-.st button{-webkit-appearance:none;appearance:none}
+.st :is(button,textarea,input[type="text"],input[type="search"],input[type="number"],input[type="url"]){-webkit-appearance:none;appearance:none}
 .st a.st-btn,.st a.st-poster,.st a.st-row,.st a.courserow,.st a.drillcard,.st a.daily{text-decoration:none;color:inherit}
 .st a.st-btn.primary{color:var(--on-fg)}
 /* the base sheet resets the type of every button; these keep the type their component asks for */
