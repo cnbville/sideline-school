@@ -71,7 +71,7 @@ function defenseMix(s, style, form) {
   if (s.yl <= 12) { w.c4 = (w.c4 || 0) * .8; w.load *= 1.2; }
   const far = s.hs < 25 && s.yl > 40 && (s.gs > 1800 || s.diff < 0) || s.gs < 90 && s.diff <= -9 || s.down >= 3 && s.dist >= 18; if (far) { for (const d in w) w[d] *= .35; w.prevent = .5; w.drop8 = (w.drop8 || 0) + .1; } else if (s.gs < 120 && s.diff < 0 && s.diff >= -8) { w.prevent = .07; w.c0 = (w.c0 || 0) * .7; }
   if (s.gs < 150 && s.diff > 0 && s.gs > 0) { w.load = (w.load || 0) * 3 + .3; w.c0 = (w.c0 || 0) * 2 + .05; } // they must stop the run and get the ball back
-  for (const d in st.w) if (w[d]) w[d] *= st.w[d]; if (st.tells && !far && s.gs > 150) st.tells.forEach(t => { if (t.b.includes(bucket(s))) { for (const d in t.w) if (w[d]) w[d] *= t.w[d]; hold(w, t.to, t.to[1] > .5); } }); return norm(w);
+  for (const d in st.w) if (w[d]) w[d] *= st.w[d]; if (st.tells && !far && s.gs > 150) st.tells.forEach(t => { if (t.b.includes(bucket(s))) { for (const d in t.w) if (w[d]) w[d] *= t.w[d]; if (t.to) hold(w, t.to, t.to[1] > .5); } }); return norm(w);
 }
 /* what the defense shows. Honest most of the time; otherwise the safeties stand somewhere else */
 const HONEST = { c3: "c3", c1: "c1", blitz1: "c1", fire: "c3", load: "load", c2: "c2", t2: "c2", c4: "c4", c6: "c4", m2: "c2", sim: "c4", drop8: "c4", c0: "c0", goal: "goal", prevent: "prevent" };
