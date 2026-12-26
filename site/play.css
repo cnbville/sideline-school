@@ -125,7 +125,7 @@ dialog.ask.sheet[open]{animation:st-fade .25s both}
 .begun .w-start{display:none}
 .watch-room:not(.begun) .w-bar{opacity:.45}
 .w-bar{display:flex;gap:10px;align-items:center;transition:opacity .3s}
-.w-bar input{flex:1;min-width:60px;height:32px;margin:0;accent-color:#fff}.w-bar button:disabled{opacity:.5;cursor:default}
+.w-bar input{flex:1;min-width:60px;height:32px;margin:0}.w-bar button:disabled{opacity:.5;cursor:default}
 .st .w-bar .st-btn.small{min-width:58px;font-size:15px;font-variant-numeric:tabular-nums}
 .w-bar [data-w="play"]{background:var(--fg);color:var(--on-fg)}
 .w-band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 36px;align-items:start;min-height:150px;padding-top:4px}

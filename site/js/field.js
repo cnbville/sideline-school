@@ -117,7 +117,7 @@ function mount(el, s, o) {
     const F = TR.at(ready(), t); tokens.forEach((g, i) => g.setAttribute("transform", `translate(${X(F[i][0])} ${Y(F[i][1])})${size}`)); const p = F[T.n], k = 1 + F.high * .22; ball.setAttribute("transform", `translate(${X(p[0])} ${Y(p[1])})`); inner.setAttribute("transform", `translate(0 ${f1(-F.high * 5)}) scale(${f1(k * 10) / 10})`);
     // the picture follows a long gain
     const over = s.unit && s.unit !== "fg" ? 0 : Math.max(0, p[1] - (y1 - 5)), c = over; if (Math.abs(c - camera) > .05) { camera = c; pic.setAttribute("viewBox", `${X(v.x0)} ${Y(y1 + c)} ${X(v.x1 - v.x0)} ${X(y1 - y0)}`); if (c > 0 && !pic.dataset.long) { pic.dataset.long = 1; const los = losOf(s), big = document.createElementNS("http://www.w3.org/2000/svg", "g"); big.innerHTML = turf({ ...v, y1: Math.min(112 - los, Math.max(y1 + 5, top() + 6)) }, los, { togo: s.togo }); pic.insertBefore(big, pic.querySelector(".ly-z")); } }
-    pic.classList.toggle("moving", t > .05); if (range) range.value = Math.round(t / T.dur * 1000);
+    pic.classList.toggle("moving", t > .05); if (range) window.UI.slideTo(range, Math.round(t / T.dur * 1000));
   }
   const paint = () => { pic.classList.toggle("on", on); if (btn) { const done = T && t >= T.dur - .01; btn.innerHTML = ic(on ? "pause" : done ? "again" : "play"); btn.setAttribute("aria-label", on ? "Pause" : done ? "Run it again" : "Run the play"); } };
   function step(now) { if (!on) return; if (!wrap.isConnected) return stop(); t = Math.min(T.dur, t + Math.min(.05, (now - last) / 1000) * rate); last = now; draw(); if (t >= T.dur) { on = false; live.delete(api); paint(); if (o.onEnd) o.onEnd(); return; } raf = requestAnimationFrame(step); }

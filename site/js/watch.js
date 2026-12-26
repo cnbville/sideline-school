@@ -88,7 +88,7 @@ function band() {
 }
 function bar() {
   const p = P; if (!p) return; const on = p.run && !p.waits, s = p.x.steps[p.j]; p.el.classList.toggle("begun", p.begun); const b = $('.w-bar [data-w="play"]', p.el), v = $('[data-w="sound"]', p.el), r = $('[data-w="rate"]', p.el), at = $("#w-at", p.el);
-  b.innerHTML = icon(on ? "pause" : "play"); b.setAttribute("aria-label", on ? "Pause" : p.ended ? "Watch again" : p.waits ? "Hear the question again" : "Play"); at.value = p.ended ? p.n : p.j; at.setAttribute("aria-valuetext", p.ended ? "The end" : `Step ${p.j + 1} of ${p.n}${s.ask ? ", a question" : ""}`);
+  b.innerHTML = icon(on ? "pause" : "play"); b.setAttribute("aria-label", on ? "Pause" : p.ended ? "Watch again" : p.waits ? "Hear the question again" : "Play"); window.UI.slideTo(at, p.ended ? p.n : p.j); at.setAttribute("aria-valuetext", p.ended ? "The end" : `Step ${p.j + 1} of ${p.n}${s.ask ? ", a question" : ""}`);
   $('[data-w="prev"]', p.el).disabled = !p.j && !p.ended; $('[data-w="next"]', p.el).disabled = p.ended; v.hidden = !V.button; v.innerHTML = icon(V.sounds ? "sound" : "mute"); v.setAttribute("aria-label", V.sounds ? "Turn the voice off" : "Turn the voice on"); r.textContent = V.rate + "×"; r.setAttribute("aria-label", `Speed ${V.rate}. Change`);
   let n = $(".w-note", p.el); if (p.note && !n) { n = document.createElement("p"); n.className = "note w-note"; $("#w-band", p.el).after(n); } if (n) { n.textContent = p.note; n.hidden = !p.note; }
 }

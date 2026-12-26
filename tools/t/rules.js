@@ -4,7 +4,7 @@
 // GitHub asks that one after every change (.github/workflows/old.yml). It comes from the poker school (cnbville/showdown-poker)
 const fs = require("fs"), path = require("path"), dir = path.resolve(process.argv[2] || "site"), kind = process.argv[3] || "chromium", engine = require(process.env.PLAYWRIGHT || "playwright")[kind], PAGES = require("../pages.js"), serve = require("../serve.js"), student = JSON.parse(fs.readFileSync(path.join(__dirname, "../state.json"), "utf8"));
 // these only make something nicer. Where they are not known, nothing is missing
-const NICE = /^(text-wrap|text-wrap-style|field-sizing|interpolate-size|overscroll-behavior|-webkit-|-moz-)/;
+const NICE = /^(user-select|text-wrap|text-wrap-style|field-sizing|interpolate-size|overscroll-behavior|-webkit-|-moz-)/;
 const strip = t => t.replace(/\/\*[\s\S]*?\*\//g, " ");
 // cuts a text at a sign, but not inside of brackets or quotation marks
 const cut = (t, sign) => { const out = []; let deep = 0, q = "", from = 0; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === "\\") i++; else if (c === q) q = ""; } else if (c === '"' || c === "'") q = c; else if ("([".includes(c)) deep++; else if (")]".includes(c)) deep--; else if (c === sign && !deep) { out.push(t.slice(from, i)); from = i + 1; } } out.push(t.slice(from)); return out.map(x => x.trim()).filter(Boolean); };

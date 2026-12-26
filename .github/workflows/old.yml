@@ -1,12 +1,13 @@
 name: Old Safari
 
 # The school in the Safari of October 2024: a Mac that never got its updates has such an engine, and the Mac app uses the one of the Mac it runs on. A browser
-# leaves out what it does not know without a word, so every rule of the look is put to it first, then every page is opened. It needs no Mac and does not hold up a
-# release. What only a real Mac draws wrong is not found here: painted.yml walks through the app in the same engine when it is started by hand.
+# leaves out what it does not know without a word, so every rule of the look is put to it first, then every page is opened. The second job uses the school with
+# mouse and keyboard in the WebKit of spring 2024, where a page once froze for good, and of December 2024 (tools/older.sh). It all needs no Mac and does not hold
+# up a release. What only a real Mac draws wrong is not found here: painted.yml walks through the app in the same engine when it is started by hand.
 on:
   push:
     branches: [main, 'try/**', 'old/**']
-    paths: ['site/**', tools/pages.js, tools/t/rules.js, tools/t/pages.js, .github/workflows/old.yml]
+    paths: ['site/**', tools/pages.js, tools/t/rules.js, tools/t/pages.js, tools/t/webkit.js, tools/older.sh, .github/workflows/old.yml]
   workflow_dispatch:
 
 permissions:
@@ -32,3 +33,17 @@ jobs:
         run: (node tools/serve.js site 8099 &) && sleep 1 && node tools/t/pages.js webkit desk
       - if: always()
         run: node tools/t/pages.js webkit phone
+
+  used:
+    name: Used in WebKit ${{ matrix.version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['2.44', '2.46']
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm run build
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq --no-install-recommends webkit2gtk-driver xvfb
+      - run: sudo -E env "PATH=$PATH" timeout 900 bash tools/older.sh ${{ matrix.version }} xvfb-run -a node tools/t/webkit.js site

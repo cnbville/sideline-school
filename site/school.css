@@ -6,6 +6,9 @@
    fits bugs.webkit.org 282581: a blur inside another blur was taken for opaque until November 2024. GitHub's Macs never show it, not even with an engine of that time */
 *,*::before,*::after,::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 :root{--chrome:#0c0d11}:root[data-theme="light"]{--chrome:#fafafc}
+/* these three are one step darker than in showtime.css, which nobody sees. A channel of 255 or 0 lies on the edge of what a screen can show, and when the Safari of spring 2024
+   mixes such a color (color-mix in oklab), it looks for the way back in without an end: the page is dead. tools/older.sh 2.44 shows it */
+:root{--live:#fe375f;--gold:#fed60a}:root[data-theme="light"]{--gold:#a67c01}
 .st .st-poster .st-pill{background:rgba(0,0,0,.62)}.st .st-sheet{background:var(--raised)}
 html{scroll-padding:84px 0 16px}
 @media (max-width:760px){html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
@@ -75,7 +78,7 @@ html.mac .lesson-side{top:calc(86px + var(--strip))}
 .st-hero-line{max-width:44ch;color:rgba(255,255,255,.9)}
 .st-hero-copy{z-index:1}
 :root[data-theme="light"]{--shadow-card:0 10px 22px rgba(0,0,0,.16)}
-:root[data-theme="light"] :is(.st-room,.st-hero,.st-moment,.daily){--good:#30d158;--gold:#ffd60a;--live:#ff375f}
+:root[data-theme="light"] :is(.st-room,.st-hero,.st-moment,.daily){--good:#30d158;--gold:#fed60a;--live:#fe375f}
 :root[data-theme="light"] .st-hero + .st-wrap{padding-top:28px}
 :root[data-theme="light"] .st-hero{--ground:#07080b;--fg:#f4f5f7;--fg2:#b1b6c0;--fg3:#8d929c;--on-fg:#08090c;--fill-1:rgba(255,255,255,.06);--fill-2:rgba(255,255,255,.14);--fill-3:rgba(255,255,255,.22);--glass:rgba(255,255,255,.075);--edge:rgba(255,255,255,.14);--hair:rgba(255,255,255,.10)}
 .hero-fan{position:absolute;right:max(3vw, calc(50vw - 580px));top:50%;translate:0 -54%;rotate:7deg;--fw:calc(clamp(187px, 26vw, 360px) / var(--wide));z-index:0}
@@ -309,7 +312,15 @@ a.courserow:hover{transform:translateY(-4px)}
 .st-chips a[aria-current]{background:var(--fg);color:var(--on-fg);border-color:var(--fg)}
 .slide{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:15px;font-weight:600}
 .slide output{font-stretch:68%;font-weight:800;font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
-.slide input{grid-column:1/-1;width:100%;height:28px;accent-color:var(--fg);margin:0}
+.slide input{grid-column:1/-1;width:100%;height:28px;margin:0}
+/* every slider is drawn here, because every engine has its own: in the Safari of 2024 it is a small grey dot on a line that nobody sees. --at says how far the knob is, from 0 to 1 (js/ui.js) */
+.st input[type="range"]{-webkit-appearance:none;appearance:none;background:none;border-radius:10px;cursor:pointer;--knob:22px;--line:linear-gradient(90deg,var(--fg) calc(var(--at,0)*(100% - var(--knob)) + var(--knob)/2),var(--fill-3) 0)}
+.st input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--line)}
+.st input[type="range"]::-moz-range-track{height:6px;border-radius:9px;background:var(--line)}
+.st input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--knob);height:var(--knob);margin-top:calc(3px - var(--knob)/2);border-radius:50%;background:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.st input[type="range"]::-moz-range-thumb{width:var(--knob);height:var(--knob);border:0;border-radius:50%;background:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+@media (pointer:coarse){.st input[type="range"]{--knob:28px}}
+@media (forced-colors:active){.st input[type="range"]{forced-color-adjust:none;--fg:ButtonText;--fill-3:GrayText}}
 .st-tiles div{align-content:start}
 
 .stepper{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}

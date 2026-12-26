@@ -2,7 +2,7 @@
    This file holds the frame, the shared pieces and the tools for the first two courses. */
 (function () {
 "use strict";
-const { $, $$, esc, md, pct, num, plural, score, spotText, clockText, ORD, say } = window.UI, M = window.Model, G = window.Game, C = window.Chart;
+const { $, $$, esc, md, pct, num, plural, score, spotText, clockText, ORD, say, along, slideTo } = window.UI, M = window.Model, G = window.Game, C = window.Chart;
 let uidN = 0;
 const W = {}, TITLE = {};
 // title and note may depend on the settings of the tool
@@ -16,8 +16,8 @@ const onChips = (box, f) => $$("button", box).forEach(b => b.onclick = () => { p
 // sliders: [{ k, label, min, max, step, v, fmt }]; calls back with all values
 function sliders(el, defs, draw) {
   const v = {}; el.innerHTML = defs.map(d => { const i = id(); v[d.k] = d.v; return `<label class="slide" for="${i}"><span>${esc(d.label)}</span><output>${esc(d.fmt ? d.fmt(d.v) : d.v)}</output><input type="range" id="${i}" data-k="${d.k}" min="${d.min}" max="${d.max}" step="${d.step || 1}" value="${d.v}"></label>`; }).join("");
-  $$("input", el).forEach((i, n) => i.addEventListener("input", () => { const d = defs[n]; v[d.k] = +i.value; i.previousElementSibling.textContent = d.fmt ? d.fmt(+i.value) : i.value; draw(v); }));
-  return { v, set(k, x) { const i = $(`[data-k="${k}"]`, el), d = defs.find(q => q.k === k); i.value = x; v[k] = +i.value; i.previousElementSibling.textContent = d.fmt ? d.fmt(+i.value) : i.value; }, limit(k, max) { const i = $(`[data-k="${k}"]`, el); i.max = max; if (v[k] > max) this.set(k, max); } };
+  $$("input", el).forEach((i, n) => { along(i); i.addEventListener("input", () => { const d = defs[n]; v[d.k] = +i.value; i.previousElementSibling.textContent = d.fmt ? d.fmt(+i.value) : i.value; draw(v); }); });
+  return { v, set(k, x) { const i = $(`[data-k="${k}"]`, el), d = defs.find(q => q.k === k); slideTo(i, x); v[k] = +i.value; i.previousElementSibling.textContent = d.fmt ? d.fmt(+i.value) : i.value; }, limit(k, max) { const i = $(`[data-k="${k}"]`, el); i.max = max; if (v[k] > max) this.set(k, max); else along(i); } };
 }
 const big = (value, label) => `<div><b>${value}</b><small>${label}</small></div>`;
 const tiles = (...x) => `<div class="st-tiles ${x.length === 3 ? "three" : ""}">${x.join("")}</div>`;

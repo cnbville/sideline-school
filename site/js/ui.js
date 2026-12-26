@@ -134,5 +134,9 @@ const see = f => { f(); requestAnimationFrame(f); };
 const onto = root => see(() => { root.scrollIntoView({ block: "start" }); const q = $(".slot > section, .round > section", root) || $(":scope > section", root); if (q) q.scrollIntoView({ block: "nearest" }); });
 // the button that goes on: it has the keyboard, and it is there
 const goOn = (el, f) => { const n = $("[data-next]", el); n.onclick = f; n.focus({ preventScroll: true }); see(() => n.scrollIntoView({ block: "nearest" })); };
-window.UI = { onto, goOn, calm, goOnline, stayOn, $, $$, esc, md, pct, num, plural, capital, score, clockText, spotText, downText, ORD, art: (id, cls) => F.art(id, cls), icon, toast, toastLater, say, nameAnswers, meter, gradePill, meaning, closeTip, setFace };
+// sliders are drawn in school.css, and the light part of their line has to know how far the knob is (--at, from 0 to 1). A script that draws a slider calls
+// along for it, and one that moves a slider does it with slideTo
+const along = i => i.style.setProperty("--at", i.max - i.min ? (i.value - i.min) / (i.max - i.min) : 1), slideTo = (i, v) => { i.value = v; along(i); };
+document.addEventListener("input", e => { if (e.target.type === "range") along(e.target); }, true);
+window.UI = { along, slideTo, onto, goOn, calm, goOnline, stayOn, $, $$, esc, md, pct, num, plural, capital, score, clockText, spotText, downText, ORD, art: (id, cls) => F.art(id, cls), icon, toast, toastLater, say, nameAnswers, meter, gradePill, meaning, closeTip, setFace };
 })();
